@@ -31,15 +31,15 @@ This plugin connects your site to **Metricet** (https://www.metricet.com), the a
 
 **Connecting (metricet.com).** When you press "Connect to Metricet", the plugin first reads your own home page to see whether Metricet code is already on it. Your browser then opens metricet.com, where you log in or sign up and choose a site. That link carries your site's address, the address of the settings page to come back to, a one-time code, and the numbers of any Metricet sites found on your home page. Your server then exchanges the code for a site key. The key is stored in your WordPress database and never printed in a page.
 
-**Tracking visitors (analytics.metricet.com).** Only after you turn tracking on in Metricet → Settings, your pages load a script from Metricet's analytics server. For each page view it sends:
+**Tracking visitors (analytics.metricet.com and metricet.com).** Only after you turn tracking on in Metricet → Settings, your pages load a script from Metricet's analytics server, which loads its other parts from metricet.com. For each page view they send:
 
 * the page address and title, and the page the visitor came from;
 * the browser, device, screen size and language;
 * the visitor's IP address, from which an approximate location is worked out;
-* a random visitor id, kept in a cookie on your own domain;
+* random visitor ids, kept in a cookie and in the browser's storage on your own domain;
 * for logged-in visitors, an id made from their account number by a one-way hash. It does not contain the name, the username or the email address.
 
-If heatmaps or session recordings are on (premium), the same script also sends clicks, scrolling and movements on the page. Administrators are not tracked unless you choose so.
+Page views go to analytics.metricet.com and, for funnels, also to metricet.com. If heatmaps or session recordings are on (premium), metricet.com also gets clicks, scrolling and movements on the page, what the page shows and what visitors type on it, except passwords. Administrators are not tracked unless you choose so.
 
 **WooCommerce orders (metricet.com).** Only with tracking on. Product views, category views and cart contents (SKU, name, category, price, quantity) go with the page views. When an order becomes Processing or Completed, your server sends it once: the order number, totals, items, time and the address of the order page without its secret key. To connect the order to a visit it also sends the visitor id, the buyer's IP address and browser, and a one-way hash made from the buyer's account, email address or phone number. Names, addresses, email addresses and phone numbers themselves are not sent.
 
@@ -76,7 +76,7 @@ Deactivating stops tracking and keeps the connection, so reactivating continues 
 
 = Does it work with my cookie banner? =
 
-Yes, if the banner supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/). The visitor's browser then loads nothing from Metricet and sends nothing until the visitor agrees to statistics cookies, and stops when they withdraw it. The plugin sends orders of visitors who did not agree without anything about the buyer. Without the WP Consent API, visitors are tracked as soon as you turn tracking on, so check what the law asks of you.
+Yes, if the banner supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/). The visitor's browser then loads nothing from Metricet and sends nothing until the visitor agrees to statistics cookies. When they withdraw it, page views stop at once, and a heatmap or session recording that is already running ends when they leave the page. The plugin sends orders of visitors who did not agree without anything about the buyer. Without the WP Consent API, visitors are tracked as soon as you turn tracking on, so check what the law asks of you.
 
 = Does it help with privacy requests? =
 
@@ -110,6 +110,7 @@ Administrators, and any roles you choose in Metricet → Settings.
 * Fixed: a finished order no longer counts as one more abandoned cart.
 * Fixed: a product or category with "&" in its name is counted under one name, not two.
 * Fixed: "Open in Metricet" opens your site's dashboard.
+* Fixed: the settings and the privacy text now say exactly what a session recording contains.
 * Fixed: the screens no longer keep loading forever when Metricet cannot be reached.
 
 = 1.0.1 =

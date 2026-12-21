@@ -349,7 +349,7 @@ class Metricet_Admin {
 						<div class="mtp-opt" data-metricet-toggle-row="recording_enabled">
 							<div>
 								<h3><label for="metricet-recording"><?php esc_html_e( 'Session recordings', 'metricet' ); ?></label> <span class="mtp-lock-note" data-metricet-lock-note hidden><?php echo self::lock_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><?php esc_html_e( 'Premium', 'metricet' ); ?></span></h3>
-								<p><?php esc_html_e( 'Watch a visit like a video. Passwords and payment fields are never recorded.', 'metricet' ); ?></p>
+								<p><?php esc_html_e( 'Watch a visit like a video. Passwords are hidden; anything else visitors type on the page can be seen.', 'metricet' ); ?></p>
 							</div>
 							<span class="mtp-switch"><input type="checkbox" id="metricet-recording" data-metricet-toggle="recording_enabled" disabled><span aria-hidden="true"></span></span>
 						</div>

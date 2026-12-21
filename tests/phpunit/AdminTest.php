@@ -158,6 +158,32 @@ class AdminTest extends WP_UnitTestCase {
 		do_action( 'admin_init' );
 		$texts = wp_list_pluck( WP_Privacy_Policy_Content::get_suggested_policy_text(), 'policy_text', 'plugin_name' );
 		$this->assertStringContainsString( 'https://wp.metricet.com/privacy/', $texts['Metricet'] );
+		$this->assertStringContainsString( 'storage', $texts['Metricet'], 'Funnels keep a second id there.' );
+		$this->assertStringContainsString( 'what you type on it, except passwords', $texts['Metricet'] );
+	}
+
+	/**
+	 * Metricet's recorder hides passwords only.
+	 */
+	public function test_nothing_promises_that_payment_fields_are_not_recorded() {
+		$this->connect();
+		$html = get_echo( array( $this->admin, 'render_settings' ) );
+		$this->assertStringContainsString( 'Passwords are hidden', $html );
+		$this->assertStringNotContainsString( 'payment fields', $html );
+	}
+
+	public function test_consent_plugins_hear_about_everything_kept_in_the_browser() {
+		if ( ! function_exists( 'wp_get_cookie_info' ) ) {
+			$this->markTestSkipped( 'Needs the WP Consent API.' );
+		}
+		( new Metricet_Privacy() )->describe_cookies();
+		$kept = wp_get_cookie_info();
+		$this->assertSame( 'LOCALSTORAGE', $kept['metricet_*']['type'] );
+		$this->assertSame( Metricet_Privacy::CATEGORY, $kept['metricet_*']['category'] );
+		foreach ( array( '_pk_id.*', '_pk_ses.*', '_pk_ref.*', 'mtm_consent_removed' ) as $cookie ) {
+			$this->assertArrayHasKey( $cookie, $kept );
+		}
+		$this->assertSame( 'functional', $kept['mtm_consent_removed']['category'], 'Set by a refusal, so it cannot need a yes.' );
 	}
 
 	public function test_the_logo_is_the_one_of_metricet() {
