@@ -57,7 +57,7 @@
 .mtp-head { background: var(--mtp-surface); border-block-end: 1px solid var(--mtp-line); padding: 14px 22px 0; }
 .mtp-head-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block-end: 12px; }
 .mtp-logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; }
-.mtp-logo svg { width: 28px; height: 28px; flex: none; }
+.mtp-logo img { width: 28px; height: 28px; flex: none; }
 .mtp-site { color: var(--mtp-muted); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
 .mtp-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mtp-good); box-shadow: 0 0 0 3px var(--mtp-good-soft); }
 .mtp-spacer { flex: 1 1 auto; }

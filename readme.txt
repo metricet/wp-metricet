@@ -12,7 +12,7 @@ Lightweight website analytics with heatmaps and session recordings, right in you
 
 == Description ==
 
-Metricet shows who visits your site, where they come from and what they do there. This plugin connects your WordPress site to [Metricet](https://www.metricet.com) in one click and adds:
+Metricet shows who visits your site, where they come from and what they do there. This plugin connects your WordPress site to [Metricet](https://wp.metricet.com/) in one click and adds:
 
 * **Tracking that survives theme changes.** The tracker is added from the plugin, not pasted into the theme, so switching or updating the theme never removes it.
 * **A dashboard widget** with the last 7 days of visits and visitors, who is online now and your top source.
@@ -47,7 +47,9 @@ If heatmaps or session recordings are on (premium), the same script also sends c
 
 **Disconnecting (metricet.com).** When you disconnect or delete the plugin, your server tells Metricet to revoke the site key.
 
-Metricet privacy policy: https://www.metricet.com/privacy-policy
+* Terms of service: https://wp.metricet.com/terms/
+* Privacy policy for this plugin and the service: https://wp.metricet.com/privacy/
+* General privacy policy of metricet.com (in Persian): https://www.metricet.com/privacy-policy
 
 == Installation ==
 

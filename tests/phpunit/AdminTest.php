@@ -156,7 +156,31 @@ class AdminTest extends WP_UnitTestCase {
 		( new Metricet_Privacy() )->register();
 		do_action( 'admin_init' );
 		$texts = wp_list_pluck( WP_Privacy_Policy_Content::get_suggested_policy_text(), 'policy_text', 'plugin_name' );
-		$this->assertStringContainsString( 'metricet.com/privacy-policy', $texts['Metricet'] );
+		$this->assertStringContainsString( 'https://wp.metricet.com/privacy/', $texts['Metricet'] );
+	}
+
+	public function test_the_logo_is_the_one_of_metricet() {
+		$html = get_echo( array( $this->admin, 'render_summary' ) );
+		$this->assertStringContainsString( METRICET_URL . 'assets/icon.svg', $html );
+		$mark = file_get_contents( METRICET_DIR . 'assets/icon.svg' );
+		$this->assertStringContainsString( '#077bff', $mark );
+
+		$this->admin->menus();
+		$prefix = 'data:image/svg+xml;base64,';
+		$icon   = array_column( $GLOBALS['menu'], 6, 2 )['metricet'];
+		$this->assertStringStartsWith( $prefix, $icon );
+		$svg = base64_decode( substr( $icon, strlen( $prefix ) ) );
+		$this->assertNotFalse( simplexml_load_string( $svg ) );
+		$this->assertStringNotContainsString( 'stroke', $svg, 'WordPress does not recolour strokes.' );
+		preg_match_all( '/<circle[^>]+>/', $mark, $dots );
+		$this->assertCount( 4, $dots[0] );
+		$this->assertStringContainsString( implode( '', $dots[0] ), $svg, 'The same mark in the menu.' );
+	}
+
+	public function test_the_connect_screen_links_to_the_terms_and_the_privacy_policy() {
+		$html = get_echo( array( $this->admin, 'render_summary' ) );
+		$this->assertStringContainsString( 'href="https://wp.metricet.com/terms/"', $html );
+		$this->assertStringContainsString( 'href="https://wp.metricet.com/privacy/"', $html );
 	}
 
 	public function test_updates_come_only_from_metricet_and_match_their_checksum() {

@@ -90,7 +90,7 @@ class Metricet_Privacy {
 		foreach ( $paragraphs as $text ) {
 			$html .= '<p>' . esc_html( $text ) . '</p>';
 		}
-		$html .= '<p><a href="https://www.metricet.com/privacy-policy">' . esc_html__( 'Metricet privacy policy', 'metricet' ) . '</a></p>';
+		$html .= '<p><a href="https://wp.metricet.com/privacy/">' . esc_html__( 'Metricet privacy policy', 'metricet' ) . '</a></p>';
 		wp_add_privacy_policy_content( 'Metricet', $html );
 	}
 

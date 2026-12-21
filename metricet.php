@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Metricet
- * Plugin URI:        https://www.metricet.com/wordpress
+ * Plugin URI:        https://wp.metricet.com/
  * Description:       Website analytics, heatmaps and session recordings from Metricet, inside your WordPress dashboard. Requires a free Metricet account.
  * Version:           1.1.0
  * Requires at least: 6.0

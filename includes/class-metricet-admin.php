@@ -24,6 +24,11 @@ class Metricet_Admin {
 	const SETTINGS_SLUG = 'metricet-settings';
 
 	/**
+	 * The mark of assets/icon.svg without its tile. Fills only: WordPress gives those the menu's colour, not strokes.
+	 */
+	const MENU_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 3.25 28 28" fill="#a7aaad"><circle cx="6.18" cy="24.22" r="2.67"/><circle cx="11.83" cy="16.79" r="2.67"/><circle cx="18.81" cy="21.51" r="2.67"/><circle cx="25.72" cy="10.29" r="2.67"/><path d="M7.09 24.91 12.74 17.48 10.92 16.1 5.27 23.53zM11.19 17.74 18.17 22.46 19.45 20.56 12.47 15.84zM19.78 22.11 26.69 10.89 24.75 9.69 17.84 20.91z"/></svg>';
+
+	/**
 	 * Hooks into the admin.
 	 */
 	public function register() {
@@ -56,7 +61,7 @@ class Metricet_Admin {
 			return;
 		}
 		// 'read' + our own role check: viewers do not need manage_options.
-		add_menu_page( __( 'Metricet', 'metricet' ), __( 'Metricet', 'metricet' ), 'read', self::SUMMARY_SLUG, array( $this, 'render_summary' ), 'dashicons-chart-area', 3 );
+		add_menu_page( __( 'Metricet', 'metricet' ), __( 'Metricet', 'metricet' ), 'read', self::SUMMARY_SLUG, array( $this, 'render_summary' ), 'data:image/svg+xml;base64,' . base64_encode( self::MENU_ICON ), 3 ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- The format add_menu_page() asks for.
 		add_submenu_page( self::SUMMARY_SLUG, __( 'Summary', 'metricet' ), __( 'Summary', 'metricet' ), 'read', self::SUMMARY_SLUG, array( $this, 'render_summary' ) );
 		add_submenu_page( self::SUMMARY_SLUG, __( 'Full dashboard', 'metricet' ), __( 'Full dashboard', 'metricet' ), 'read', self::FULL_SLUG, array( $this, 'render_full' ) );
 		add_submenu_page( self::SUMMARY_SLUG, __( 'Settings', 'metricet' ), __( 'Settings', 'metricet' ), 'manage_options', self::SETTINGS_SLUG, array( $this, 'render_settings' ) );
@@ -309,7 +314,7 @@ class Metricet_Admin {
 								<div>
 									<h3><label for="metricet-enable-tracking"><?php esc_html_e( 'Send this site\'s visits to Metricet', 'metricet' ); ?></label></h3>
 									<p><?php esc_html_e( 'When on, a small script on your pages sends page views (address, referrer, device, approximate location) to Metricet. Nothing is sent before you turn this on.', 'metricet' ); ?>
-										<a href="https://www.metricet.com/privacy-policy" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'metricet' ); ?></a></p>
+										<a href="https://wp.metricet.com/privacy/" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'metricet' ); ?></a></p>
 									<p class="mtp-ask"><strong><?php esc_html_e( 'Did you add the Metricet code to this site before, by hand or with Google Tag Manager?', 'metricet' ); ?></strong>
 										<?php esc_html_e( 'Remove that copy: the plugin adds the code itself from now on, and your past numbers stay. A copy in the theme is found on its own; one in Google Tag Manager cannot be seen from here, so turn that tag off in Tag Manager.', 'metricet' ); ?></p>
 								</div>
@@ -549,7 +554,8 @@ class Metricet_Admin {
 				<a class="mtp-btn mtp-btn-ghost" href="<?php echo esc_url( $base . '/contact' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Contact Metricet', 'metricet' ); ?></a>
 			</div>
 			<p class="mtp-hint mtp-privacy"><?php esc_html_e( 'Metricet is an external service: connecting sends this site\'s address to metricet.com.', 'metricet' ); ?>
-				<a href="https://www.metricet.com/privacy-policy" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'metricet' ); ?></a></p>
+				<a href="https://wp.metricet.com/terms/" target="_blank" rel="noopener"><?php esc_html_e( 'Terms of service', 'metricet' ); ?></a> ·
+				<a href="https://wp.metricet.com/privacy/" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'metricet' ); ?></a></p>
 		</div>
 		<?php
 		$this->close();
@@ -784,7 +790,7 @@ class Metricet_Admin {
 		?>
 		<div class="mtp-head">
 			<div class="mtp-head-row">
-				<span class="mtp-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="f-accent"/><path d="M8 21.5V13l5 5.5 6-8 5 6.5v4.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><?php esc_html_e( 'Metricet', 'metricet' ); ?></span>
+				<span class="mtp-logo"><img src="<?php echo esc_url( METRICET_URL . 'assets/icon.svg' ); ?>" width="28" height="28" alt=""><?php esc_html_e( 'Metricet', 'metricet' ); ?></span>
 				<?php if ( $connected ) : ?>
 					<span class="mtp-site"><span class="mtp-dot" aria-hidden="true"></span><bdi><?php echo esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></bdi></span>
 				<?php endif; ?>
