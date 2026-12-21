@@ -417,7 +417,7 @@ class Metricet_Admin {
 							<dt><?php esc_html_e( 'Connected since', 'metricet' ); ?></dt><dd><?php echo esc_html( wp_date( get_option( 'date_format' ), (int) $c['connected_at'] ) ); ?></dd>
 							<dt><?php esc_html_e( 'Plan', 'metricet' ); ?></dt><dd data-metricet-plan-text>…</dd>
 						</dl>
-						<div class="mtp-save"><a class="mtp-btn mtp-btn-ghost" href="https://www.metricet.com/contact" target="_blank" rel="noopener"><?php esc_html_e( 'Support', 'metricet' ); ?></a></div>
+						<div class="mtp-save"><a class="mtp-btn mtp-btn-ghost" href="https://wp.metricet.com/support/" target="_blank" rel="noopener"><?php esc_html_e( 'Support', 'metricet' ); ?></a></div>
 					</div>
 
 					<div class="mtp-card mtp-pad mtp-danger">

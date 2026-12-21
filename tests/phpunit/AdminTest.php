@@ -76,6 +76,7 @@ class AdminTest extends WP_UnitTestCase {
 		$html = get_echo( array( $this->admin, 'render_settings' ) );
 		$this->assertStringContainsString( 'href="https://metricet.test/panel/matomo/dashboard?site_id=5"', $html, 'This very site, not the one last opened in the panel.' );
 		$this->assertStringNotContainsString( '/panel"', $html, 'There is no such page.' );
+		$this->assertStringContainsString( 'href="https://wp.metricet.com/support/"', $html, 'Help in English.' );
 
 		Metricet_Options::save_connection( array(), self::key() );
 		$this->assertSame( 'https://metricet.test/panel/dashboard', Metricet_Api_Client::panel_url() );
@@ -216,8 +217,13 @@ class AdminTest extends WP_UnitTestCase {
 		set_site_transient(
 			Metricet_Updater::CACHE,
 			array(
-				'version'   => '9.9.9',
-				'changelog' => array( 'en' => array( '<script>new' ) ),
+				'version'      => '9.9.9',
+				'package'      => 'https://metricet.test/m.zip',
+				'requires'     => '6.0',
+				'requires_php' => '7.4',
+				'tested'       => '6.9',
+				'released'     => '2026-12-21',
+				'changelog'    => array( 'en' => array( '<script>new' ) ),
 			)
 		);
 		$offer = array( Metricet_Updater::plugin_file() => (object) array( 'new_version' => '9.9.9' ) );
@@ -231,6 +237,8 @@ class AdminTest extends WP_UnitTestCase {
 		$ours  = $shown( $admin, 'toplevel_page_metricet' );
 		$this->assertStringContainsString( '9.9.9', $ours );
 		$this->assertStringContainsString( '&lt;script&gt;new', $ours );
+		$details = ( new Metricet_Updater() )->details( false, 'plugin_information', (object) array( 'slug' => 'metricet' ) );
+		$this->assertSame( 'https://wp.metricet.com/', $details->homepage );
 		$this->assertSame( '', $shown( $admin, 'dashboard' ) );
 		$this->assertSame( '', $shown( self::factory()->user->create( array( 'role' => 'editor' ) ), 'toplevel_page_metricet' ) );
 	}
