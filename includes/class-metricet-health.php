@@ -1,6 +1,6 @@
 <?php
 /**
- * Is tracking working? (wordpress-plugin/docs/wordpress-plugin-tasks.md WP-08, WP-28)
+ * Is tracking working?
  *
  * Once a day (and on demand from the settings page) the plugin loads its own
  * home page as a visitor would and counts our Matomo snippet: twice means
@@ -12,21 +12,40 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Checks that the tracker is on the site exactly once.
+ */
 class Metricet_Health {
 
 	const CRON_HOOK = 'metricet_daily_health';
 	const LOCAL     = 'metricet_health_local';
 
+	/**
+	 * Hooks the daily check.
+	 */
 	public function register() {
-		add_action( self::CRON_HOOK, array( $this, 'run' ) );
+		add_action( self::CRON_HOOK, array( $this, 'daily' ) );
 	}
 
+	/**
+	 * The daily check; the answer is cached for the settings page.
+	 */
+	public function daily() {
+		$this->run( true );
+	}
+
+	/**
+	 * Schedules the daily check.
+	 */
 	public static function schedule() {
 		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON_HOOK );
 		}
 	}
 
+	/**
+	 * Removes the daily check.
+	 */
 	public static function unschedule() {
 		wp_clear_scheduled_hook( self::CRON_HOOK );
 	}
@@ -34,6 +53,9 @@ class Metricet_Health {
 	/**
 	 * Counts our snippet in a page's HTML: setSiteId with this site's id,
 	 * written by the plugin (JSON quotes) or pasted by hand (single quotes).
+	 *
+	 * @param string $html           HTML of a page.
+	 * @param int    $matomo_site_id Id of this site in Matomo.
 	 */
 	public static function count_snippets( $html, $matomo_site_id ) {
 		$id = preg_quote( (string) (int) $matomo_site_id, '/' );
@@ -43,12 +65,21 @@ class Metricet_Health {
 	/** Option (autoloaded, read on every page view): an older copy of the code is on the site. */
 	const MANUAL = 'metricet_manual_code';
 
-	/** The page without the plugin's own tracker, so only other copies are left. */
+	/**
+	 * The page without the plugin's own tracker, so only other copies are left.
+	 *
+	 * @param string $html HTML of a page.
+	 */
 	public static function without_own_tracker( $html ) {
 		return (string) preg_replace( '#<script[^>]*\bid=["\']' . preg_quote( Metricet_Tracker::SCRIPT_ID, '#' ) . '["\'][^>]*>.*?</script>#is', '', (string) $html );
 	}
 
-	/** Copies of this site's Metricet code that the plugin did not print (theme, another plugin). */
+	/**
+	 * Copies of this site's Metricet code that the plugin did not print (theme, another plugin).
+	 *
+	 * @param string $html           HTML of a page.
+	 * @param int    $matomo_site_id Id of this site in Matomo.
+	 */
 	public static function count_manual( $html, $matomo_site_id ) {
 		return self::count_snippets( self::without_own_tracker( $html ), $matomo_site_id );
 	}
@@ -57,6 +88,7 @@ class Metricet_Health {
 	 * Metricet site ids in tracking code already on a page (WP-112), sent when
 	 * connecting so Metricet can offer that very site. Only for Metricet's code.
 	 *
+	 * @param string $html HTML of a page.
 	 * @return int[]
 	 */
 	public static function site_ids_on( $html ) {
@@ -68,7 +100,11 @@ class Metricet_Health {
 		return array_slice( array_values( array_unique( array_map( 'intval', $m[1] ) ) ), 0, 5 );
 	}
 
-	/** @return int[] site ids in Metricet code on the home page right now; [] if it cannot be read. */
+	/**
+	 * Metricet site ids in the code on the home page right now; empty if it cannot be read.
+	 *
+	 * @return int[]
+	 */
 	public static function home_page_site_ids() {
 		$response = wp_remote_get(
 			add_query_arg( 'metricet_check', time(), home_url( '/' ) ),
@@ -102,11 +138,16 @@ class Metricet_Health {
 	/**
 	 * Local check, then Metricet's verdict.
 	 *
+	 * @param bool $fresh Skip the cached answer.
 	 * @return array|WP_Error Metricet's health answer plus local findings.
 	 */
 	public function run( $fresh = true ) {
 		if ( ! Metricet_Options::is_connected() ) {
 			return new WP_Error( 'metricet_not_connected', __( 'This site is not connected to Metricet yet.', 'metricet' ) );
+		}
+		// A copy (staging, local) must not report "tracking is off" for the real site.
+		if ( Metricet_Options::address_changed() ) {
+			return new WP_Error( 'metricet_paused', __( 'Metricet has paused: this site is on a new address.', 'metricet' ) );
 		}
 		$local = self::refresh_local();
 
@@ -123,7 +164,11 @@ class Metricet_Health {
 		return $result + array( 'local' => $local );
 	}
 
-	/** @return array{found: int, checked_at: int, reachable: bool} */
+	/**
+	 * Reads the home page as a visitor and counts the tracking codes.
+	 *
+	 * @return array{found: int, manual: int, checked_at: int, reachable: bool}
+	 */
 	public static function check_home_page() {
 		$c        = Metricet_Options::connection();
 		$response = wp_remote_get(
@@ -131,7 +176,7 @@ class Metricet_Health {
 			array(
 				'timeout'    => 10,
 				'user-agent' => 'Metricet-WordPress-Health/' . METRICET_VERSION,
-				'cookies'    => array(), // as a logged-out visitor
+				'cookies'    => array(), // As a logged-out visitor.
 			)
 		);
 
@@ -147,7 +192,11 @@ class Metricet_Health {
 		);
 	}
 
-	/** @return array{found: int, checked_at: int, reachable: bool}|null */
+	/**
+	 * What the last check of the home page found.
+	 *
+	 * @return array{found: int, manual: int, checked_at: int, reachable: bool}|null
+	 */
 	public static function last_local() {
 		$value = get_option( self::LOCAL );
 		return is_array( $value ) ? $value : null;

@@ -1,0 +1,19 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 5
+	# Hooks can be handed anything, whatever their documentation promises.
+	treatPhpDocTypesAsCertain: false
+	phpVersion:
+		min: 70400
+		max: 80500
+	paths:
+		- metricet.php
+		- uninstall.php
+		- includes
+	dynamicConstantNames:
+		- METRICET_API_BASE
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php

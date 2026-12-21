@@ -7,11 +7,21 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Starts the parts of the plugin.
+ */
 final class Metricet_Plugin {
 
-	/** @var Metricet_Plugin|null */
+	/**
+	 * The one instance.
+	 *
+	 * @var Metricet_Plugin|null
+	 */
 	private static $instance = null;
 
+	/**
+	 * The one instance.
+	 */
 	public static function instance() {
 		if ( null === self::$instance ) {
 			self::$instance = new self();
@@ -19,12 +29,16 @@ final class Metricet_Plugin {
 		return self::$instance;
 	}
 
+	/**
+	 * Registers every part.
+	 */
 	public function boot() {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 
 		( new Metricet_Tracker() )->register();
 		( new Metricet_Compat() )->register();
 		( new Metricet_Health() )->register();
+		( new Metricet_Privacy() )->register();
 		// Also outside wp-admin: WordPress checks and auto-updates from wp-cron.
 		if ( class_exists( 'Metricet_Updater' ) ) {
 			( new Metricet_Updater() )->register();
@@ -53,11 +67,20 @@ final class Metricet_Plugin {
 		do_action( 'metricet_loaded' );
 	}
 
-	/** Needed while the plugin ships its own fa_IR files outside wordpress.org (own site, Zhaket). */
+	/**
+	 * Loads the bundled Persian translation. Newer WordPress finds it through the
+	 * Domain Path header; older versions need this call.
+	 */
 	public function load_textdomain() {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- See above.
 		load_plugin_textdomain( 'metricet', false, dirname( plugin_basename( METRICET_FILE ) ) . '/languages' );
 	}
 
+	/**
+	 * Adds a Settings link on the Plugins screen.
+	 *
+	 * @param string[] $links Links in the plugin row.
+	 */
 	public function action_links( $links ) {
 		$label = Metricet_Options::is_connected() ? __( 'Settings', 'metricet' ) : __( 'Connect', 'metricet' );
 		$url   = Metricet_Options::is_connected() ? admin_url( 'admin.php?page=' . Metricet_Admin::SETTINGS_SLUG ) : Metricet_Connect::page_url();
@@ -65,8 +88,11 @@ final class Metricet_Plugin {
 		return $links;
 	}
 
+	/**
+	 * Runs when the plugin is activated.
+	 */
 	public static function activate() {
-		Metricet_Identity::secret(); // WP-94
+		Metricet_Identity::secret(); // Creates it now (WP-94).
 		if ( Metricet_Options::is_connected() ) {
 			Metricet_Health::schedule();
 		}
@@ -75,5 +101,6 @@ final class Metricet_Plugin {
 	/** Deactivating stops tracking (nothing hooks wp_head any more) but keeps the key. */
 	public static function deactivate() {
 		Metricet_Health::unschedule();
+		wp_unschedule_hook( Metricet_Woo::RETRY_HOOK );
 	}
 }

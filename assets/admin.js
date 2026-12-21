@@ -6,7 +6,7 @@
  * come only from Metricet's /status: removing one here unlocks nothing,
  * because Metricet does not send premium data to a free plan.
  *
- * Look: phase V, direction A (wordpress-plugin/docs/wordpress-plugin-tasks.md).
+ * Look: phase V, direction A.
  * Charts are plain SVG drawn here; no chart library.
  */
 ( function () {
@@ -109,11 +109,13 @@
 	function isApiUrl( url ) {
 		try {
 			var u = new URL( url );
-			return u.origin === cfg.apiOrigin || u.host.replace( /^www\./, '' ) === new URL( cfg.apiOrigin ).host.replace( /^www\./, '' );
+			var api = new URL( cfg.apiOrigin );
+			return u.protocol === api.protocol && u.host.replace( /^www\./, '' ) === api.host.replace( /^www\./, '' );
 		} catch ( e ) {
 			return false;
 		}
 	}
+	cfg.isApiUrl = isApiUrl; // For embed.js.
 
 	function store( key, value ) {
 		try {
@@ -132,7 +134,7 @@
 	/** A "?" with an explanation. Opens on hover, keyboard focus, or a tap. */
 	function tip( text, title ) {
 		var wrap = el( 'span', { className: 'mtp-tip' } );
-		wrap.appendChild( el( 'button', { type: 'button', 'aria-label': t.whatIsThis || '?' }, '؟' ) );
+		wrap.appendChild( el( 'button', { type: 'button', 'aria-label': t.whatIsThis || '?' }, t.helpMark || '?' ) );
 		var body = el( 'span', { className: 'mtp-tip-body', role: 'tooltip' } );
 		if ( title ) {
 			body.appendChild( el( 'b', {}, title ) );
@@ -293,7 +295,6 @@
 		root.querySelectorAll( '[data-locked-range]' ).forEach( function ( btn ) {
 			var locked = state( ( status.features || {} )[ btn.getAttribute( 'data-locked-range' ) ] ) !== 'open';
 			btn.classList.toggle( 'is-locked', locked );
-			btn.setAttribute( 'title', locked ? t.locked : t.openFull );
 			btn.setAttribute( 'title', locked ? t.locked : '' );
 			btn.onclick = function () {
 				if ( locked && upgradeUrl( status ) ) {
@@ -324,7 +325,7 @@
 		};
 	}
 
-	// ------------------------------------------------------------ Jalali calendar (WP-108)
+	// ------------------------------------------------------------ calendars (WP-108)
 
 	/*
 	 * Jalali <-> Gregorian through the Julian day number, after the
@@ -393,8 +394,17 @@
 		}
 		return [ jy, 7 + idiv( k, 30 ), imod( k, 30 ) + 1 ];
 	}
-	function jMonthDays( jy, jm ) {
-		return jm <= 6 ? 31 : jm <= 11 ? 30 : ( jalCal( jy ).leap === 0 ? 30 : 29 );
+
+	// The admin's own calendar: Jalali in Persian, Gregorian in other languages.
+	var jalali = /^fa/i.test( lang );
+	var toCal = jalali ? d2j : d2g;
+	var fromCal = jalali ? j2d : g2d;
+	var weekStart = jalali ? 6 : Number( t.weekStart ) || 0; // 0 is Sunday
+	function monthDays( y, m ) {
+		return ( m === 12 ? fromCal( y + 1, 1, 1 ) : fromCal( y, m + 1, 1 ) ) - fromCal( y, m, 1 );
+	}
+	function monthName( m ) {
+		return jalali ? ( t.jMonths || [] )[ m - 1 ] : new Date( Date.UTC( 2024, m - 1, 1 ) ).toLocaleDateString( lang, { month: 'long', timeZone: 'UTC' } );
 	}
 	function todayJdn() {
 		var d = new Date();
@@ -408,21 +418,21 @@
 		var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec( iso || '' );
 		return m ? g2d( +m[ 1 ], +m[ 2 ], +m[ 3 ] ) : null;
 	}
-	function jLabel( jdn ) {
-		var j = d2j( jdn );
-		return digits( j[ 2 ] ) + ' ' + ( t.jMonths || [] )[ j[ 1 ] - 1 ];
+	function dayLabel( jdn ) {
+		var c = toCal( jdn );
+		return digits( c[ 2 ] ) + ' ' + monthName( c[ 1 ] );
 	}
-	function jLabelYear( jdn ) {
-		return jLabel( jdn ) + ' ' + digits( d2j( jdn )[ 0 ] );
+	function dayLabelYear( jdn ) {
+		return dayLabel( jdn ) + ' ' + digits( toCal( jdn )[ 0 ] );
 	}
 
 	/**
-	 * A small Jalali range picker: pick the first day, then the last, then
+	 * A small range picker: pick the first day, then the last, then
 	 * Apply. Shortcuts for this month and last month. Days after today and
 	 * ranges over a year cannot be applied (the server checks too).
 	 */
 	function rangePicker( box, onApply ) {
-		var today = todayJdn(), start = null, end = null, view = d2j( today );
+		var today = todayJdn(), start = null, end = null, view = toCal( today );
 		var MAX = 366;
 
 		function close() {
@@ -477,22 +487,22 @@
 			next.onclick = function () {
 				shift( 1 );
 			};
-			var first = j2d( view[ 0 ], view[ 1 ], 1 );
-			next.disabled = first + jMonthDays( view[ 0 ], view[ 1 ] ) > today;
+			var first = fromCal( view[ 0 ], view[ 1 ], 1 );
+			next.disabled = first + monthDays( view[ 0 ], view[ 1 ] ) > today;
 			head.appendChild( prev );
-			head.appendChild( el( 'strong', {}, ( t.jMonths || [] )[ view[ 1 ] - 1 ] + ' ' + digits( view[ 0 ] ) ) );
+			head.appendChild( el( 'strong', {}, monthName( view[ 1 ] ) + ' ' + digits( view[ 0 ] ) ) );
 			head.appendChild( next );
 			box.appendChild( head );
 
 			var grid = el( 'div', { className: 'mtp-pk-grid', role: 'grid' } );
-			( t.jWeekdays || [] ).forEach( function ( w ) {
-				grid.appendChild( el( 'span', { className: 'mtp-pk-wd' }, w ) );
-			} );
-			var lead = ( imod( first, 7 ) + 2 ) % 7; // Saturday first
+			for ( var w = 0; w < 7; w++ ) {
+				grid.appendChild( el( 'span', { className: 'mtp-pk-wd' }, ( t.weekdays || [] )[ ( weekStart + w ) % 7 ] ) );
+			}
+			var lead = ( imod( first, 7 ) + 8 - weekStart ) % 7;
 			for ( var b = 0; b < lead; b++ ) {
 				grid.appendChild( el( 'span' ) );
 			}
-			for ( var i = 0; i < jMonthDays( view[ 0 ], view[ 1 ] ); i++ ) {
+			for ( var i = 0; i < monthDays( view[ 0 ], view[ 1 ] ); i++ ) {
 				( function ( d ) {
 					var c = 'mtp-pk-day';
 					if ( d === today ) {
@@ -514,16 +524,16 @@
 			box.appendChild( grid );
 
 			var quick = el( 'div', { className: 'mtp-pk-quick' } );
-			var cur = d2j( today );
-			var thisFirst = j2d( cur[ 0 ], cur[ 1 ], 1 );
+			var cur = toCal( today );
+			var thisFirst = fromCal( cur[ 0 ], cur[ 1 ], 1 );
 			var lastY = cur[ 1 ] === 1 ? cur[ 0 ] - 1 : cur[ 0 ], lastM = cur[ 1 ] === 1 ? 12 : cur[ 1 ] - 1;
-			var lastFirst = j2d( lastY, lastM, 1 );
+			var lastFirst = fromCal( lastY, lastM, 1 );
 			[ [ t.thisMonth, thisFirst, today ], [ t.lastMonth, lastFirst, thisFirst - 1 ] ].forEach( function ( q ) {
 				var qb = el( 'button', { type: 'button', className: 'mtp-pk-chip' }, q[ 0 ] );
 				qb.onclick = function () {
 					start = q[ 1 ];
 					end = q[ 2 ];
-					view = d2j( q[ 1 ] );
+					view = toCal( q[ 1 ] );
 					draw();
 				};
 				quick.appendChild( qb );
@@ -532,7 +542,7 @@
 
 			var foot = el( 'div', { className: 'mtp-pk-foot' } );
 			var tooLong = start !== null && end !== null && end - start + 1 > MAX;
-			var note = start === null ? t.pickStart : end === null ? t.pickEnd : tooLong ? t.rangeTooLong : fmt( t.period, jLabelYear( start ), jLabelYear( end ) );
+			var note = start === null ? t.pickStart : end === null ? t.pickEnd : tooLong ? t.rangeTooLong : fmt( t.period, dayLabelYear( start ), dayLabelYear( end ) );
 			foot.appendChild( el( 'span', { className: 'mtp-pk-note' + ( tooLong ? ' is-bad' : '' ), role: 'status', dir: 'auto' }, note ) );
 			var cancel = el( 'button', { type: 'button', className: 'mtp-btn mtp-btn-ghost' }, t.cancel );
 			cancel.onclick = close;
@@ -551,7 +561,7 @@
 			open: function ( fromIso, toIso ) {
 				start = isoToJdn( fromIso );
 				end = isoToJdn( toIso );
-				view = d2j( end || today );
+				view = toCal( end || today );
 				draw();
 				box.hidden = false;
 				setTimeout( function () {
@@ -925,7 +935,7 @@
 			} );
 			if ( customLabel ) {
 				var a = isoToJdn( custom.from ), z = isoToJdn( custom.to );
-				customLabel.textContent = range === 'custom' && a && z ? fmt( t.period, jLabel( a ), jLabel( z ) ) : t.customRange;
+				customLabel.textContent = range === 'custom' && a && z ? fmt( t.period, dayLabel( a ), dayLabel( z ) ) : t.customRange;
 			}
 			remember( range );
 			root.classList.add( 'is-busy' );
@@ -1020,53 +1030,17 @@
 		if ( refresh ) {
 			refresh.addEventListener( 'click', function () {
 				refresh.disabled = true;
-				ajax( 'refresh_status', {}, 'POST' ).then( function () {
+				var done = function () {
 					refresh.disabled = false;
-					load( current );
-				} );
+					load( current ); // says so itself when Metricet cannot be reached
+				};
+				ajax( 'refresh_status', {}, 'POST' ).then( done, done );
 			} );
 		}
 		if ( current === 'custom' && ! ( isoToJdn( custom.from ) && isoToJdn( custom.to ) ) ) {
 			current = '30d';
 		}
 		load( current );
-	}
-
-	// ------------------------------------------------------------ embedded dashboard
-
-	/**
-	 * Height protocol (wordpress-plugin/docs/wordpress-plugin-tasks.md WP-12/WP-27): back to
-	 * 700px on every page load inside the iframe, then trust metricet:height.
-	 * Messages are accepted from the Metricet origin only.
-	 */
-	function initFrame( frame ) {
-		// WP-100: the outline stays until the dashboard inside says it is drawn
-		// (its first metricet:height); a slow or silent page still shows after 8s.
-		var stage = frame.closest( '[data-metricet-stage]' );
-		var ready = function () {
-			if ( stage ) {
-				stage.classList.remove( 'is-loading' );
-			}
-		};
-		setTimeout( ready, 8000 );
-		frame.addEventListener( 'load', function () {
-			frame.style.height = '700px';
-		} );
-		window.addEventListener( 'message', function ( e ) {
-			if ( e.origin !== cfg.apiOrigin || e.source !== frame.contentWindow || ! e.data || typeof e.data !== 'object' ) {
-				return;
-			}
-			if ( e.data.type === 'metricet:height' && isFinite( e.data.height ) ) {
-				frame.style.height = Math.max( 300, Math.min( 20000, Number( e.data.height ) ) ) + 'px';
-				ready();
-			} else if ( e.data.type === 'metricet:session-expired' ) {
-				ajax( 'embed_token', { page: frame.getAttribute( 'data-page' ) || 'dashboard' }, 'POST' ).then( function ( res ) {
-					if ( res.success && res.data && isApiUrl( res.data.url ) ) {
-						frame.src = res.data.url;
-					}
-				} );
-			}
-		} );
 	}
 
 	// ------------------------------------------------------------ settings
@@ -1153,8 +1127,15 @@
 		} );
 
 		var note = root.querySelector( '[data-metricet-toggle-note]' );
+		/** The switches stay off limits without a status, so say why. */
+		function noStatus( message ) {
+			if ( note ) {
+				note.textContent = message || t.error;
+			}
+		}
 		ajax( 'refresh_status', {}, 'POST' ).then( function ( res ) {
 			if ( ! res.success ) {
+				noStatus( res.data && res.data.message );
 				return;
 			}
 			var st = res.data.status;
@@ -1186,6 +1167,10 @@
 						}
 						box.checked = !! r.data[ field ];
 						note.textContent = fmt( t.saved, num( r.data.propagates_within_minutes || 5 ) );
+					} ).catch( function () {
+						box.disabled = false;
+						box.checked = ! box.checked;
+						note.textContent = t.error;
 					} );
 				} );
 			} );
@@ -1196,6 +1181,8 @@
 					note.appendChild( el( 'a', { href: upgradeUrl( st ), target: '_blank', rel: 'noopener' }, t.upgrade ) );
 				}
 			}
+		} ).catch( function () {
+			noStatus();
 		} );
 	}
 
@@ -1214,11 +1201,10 @@
 			if ( res.success ) {
 				renderPlan( null, res.data.status );
 			}
-		} );
+		} ).catch( function () {} ); // The badge stays as it was.
 	}
 
 	document.querySelectorAll( '[data-metricet-widget]' ).forEach( initWidget );
 	document.querySelectorAll( '[data-metricet-summary]' ).forEach( initSummary );
-	document.querySelectorAll( '[data-metricet-frame]' ).forEach( initFrame );
 	document.querySelectorAll( '[data-metricet-settings]' ).forEach( initSettings );
 }() );

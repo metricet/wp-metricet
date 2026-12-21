@@ -37,11 +37,15 @@ class Metricet_Updater {
 	const TTL       = 21600;
 	const ERROR_TTL = 1800;
 
+	/**
+	 * Hooks into the WordPress update system.
+	 */
 	public function register() {
 		add_filter( 'update_plugins_' . self::UPDATE_HOST, array( $this, 'offer' ), 10, 3 );
 		add_filter( 'plugins_api', array( $this, 'details' ), 10, 3 );
 		add_filter( 'upgrader_pre_download', array( $this, 'verified_download' ), 10, 2 );
 		add_action( 'upgrader_process_complete', array( $this, 'forget' ), 10, 0 );
+		add_action( 'admin_notices', array( $this, 'notice' ), 11 ); // After Metricet_Admin's own.
 	}
 
 	/** The main file as WordPress names it, e.g. "metricet/metricet.php". */
@@ -110,7 +114,11 @@ class Metricet_Updater {
 		);
 	}
 
-	/** An URL on the scheme, host and port of Metricet_Api_Client::base(), nothing else. */
+	/**
+	 * An URL on the scheme, host and port of Metricet_Api_Client::base(), nothing else.
+	 *
+	 * @param string $url URL to check.
+	 */
 	public static function same_server( $url ) {
 		$want = wp_parse_url( Metricet_Api_Client::base() );
 		$got  = wp_parse_url( (string) $url );
@@ -170,7 +178,7 @@ class Metricet_Updater {
 	 * Filter plugins_api: the "View version x details" window.
 	 *
 	 * @param false|object|array $result Another filter's answer.
-	 * @param string             $action plugin_information, …
+	 * @param string             $action Such as plugin_information.
 	 * @param object             $args   Has ->slug.
 	 * @return false|object|array
 	 */
@@ -200,7 +208,11 @@ class Metricet_Updater {
 		);
 	}
 
-	/** The changelog in the admin's language, as a list. */
+	/**
+	 * The changelog in the admin's language, as a list.
+	 *
+	 * @param array $info Update information from Metricet.
+	 */
 	public static function changelog_html( array $info ) {
 		$items = self::changelog( $info );
 		if ( ! $items ) {
@@ -213,7 +225,12 @@ class Metricet_Updater {
 		return $html . '</ul>';
 	}
 
-	/** @return string[] */
+	/**
+	 * The changelog lines in the admin's language.
+	 *
+	 * @param array $info Update information from Metricet.
+	 * @return string[]
+	 */
 	public static function changelog( array $info ) {
 		$fa  = 0 === strpos( (string) get_user_locale(), 'fa' );
 		$log = $info['changelog'];
@@ -254,5 +271,48 @@ class Metricet_Updater {
 	/** After any update, ask again next time instead of trusting the old answer. */
 	public function forget() {
 		delete_site_transient( self::CACHE );
+	}
+
+	/**
+	 * "Version x is out" on Metricet's own pages (WP-65), from the same list
+	 * WordPress uses for the plugins screen, so the button here and the one
+	 * there always agree. Nothing when up to date or the user cannot update.
+	 */
+	public function notice() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || false === strpos( (string) $screen->id, 'metricet' ) || ! current_user_can( 'update_plugins' ) ) {
+			return;
+		}
+		$file    = self::plugin_file();
+		$updates = get_site_transient( 'update_plugins' );
+		if ( ! is_object( $updates ) || empty( $updates->response[ $file ] ) ) {
+			return;
+		}
+		$offer   = (object) $updates->response[ $file ];
+		$version = isset( $offer->new_version ) ? (string) $offer->new_version : '';
+		if ( '' === $version || ! version_compare( $version, METRICET_VERSION, '>' ) ) {
+			return;
+		}
+
+		$info  = self::latest();
+		$items = ( $info && $info['version'] === $version ) ? array_slice( self::changelog( $info ), 0, 5 ) : array();
+		$list  = '';
+		foreach ( $items as $item ) {
+			$list .= '<li>' . esc_html( $item ) . '</li>';
+		}
+
+		$auto = function_exists( 'wp_is_auto_update_enabled_for_type' ) && wp_is_auto_update_enabled_for_type( 'plugin' )
+			&& in_array( $file, (array) get_site_option( 'auto_update_plugins', array() ), true );
+		$url  = wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . rawurlencode( $file ) ), 'upgrade-plugin_' . $file );
+
+		printf(
+			'<div class="notice notice-info metricet-update"><p><strong>%1$s</strong> %2$s</p>%3$s<p><a class="button button-primary" href="%4$s">%5$s</a></p></div>',
+			/* translators: 1: new version, 2: installed version */
+			esc_html( sprintf( __( 'Metricet %1$s is available (you have %2$s).', 'metricet' ), $version, METRICET_VERSION ) ),
+			esc_html( $auto ? __( 'Automatic updates are on, so WordPress will install it by itself within a few hours.', 'metricet' ) : __( 'Your settings and numbers stay as they are.', 'metricet' ) ),
+			$list ? '<ul class="metricet-update-log">' . $list . '</ul>' : '', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			esc_url( $url ),
+			esc_html__( 'Update now', 'metricet' )
+		);
 	}
 }
