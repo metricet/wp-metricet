@@ -39,6 +39,8 @@ msgfmt --check -o languages/metricet-fa_IR.mo languages/metricet-fa_IR.po
 3. Run the "Deploy to WordPress.org" workflow by hand. That is always a dry run.
 4. Publish a GitHub release tagged `v<version>`. The same workflow then sends the plugin and the pictures in `.wordpress-org/` to wordpress.org.
 
+Until wordpress.org has approved the plugin, that workflow sends nothing and says so. To send a release that is already on GitHub, turn it back into a draft and publish it again.
+
 To change only `readme.txt` or the pictures, merge to `main`. "Update readme and pictures on WordPress.org" sends them if the Stable tag is the version people can download today, and does nothing otherwise.
 
 Both workflows need the repository secrets `SVN_USERNAME` and `SVN_PASSWORD`.
