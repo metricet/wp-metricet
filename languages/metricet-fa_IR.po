@@ -1,0 +1,1173 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Metricet 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/metricet\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-17T07:24:52+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: fa_IR\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: metricet\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: metricet.php
+#: includes/class-metricet-admin.php:44
+#: includes/class-metricet-dashboard-widget.php:25
+msgid "Metricet"
+msgstr "متریکت"
+
+#. Plugin URI of the plugin
+#: metricet.php
+msgid "https://www.metricet.com/wordpress"
+msgstr "https://www.metricet.com/wordpress"
+
+#. Description of the plugin
+#: metricet.php
+msgid "Website analytics, heatmaps and session recordings from Metricet, inside your WordPress dashboard. Requires a free Metricet account."
+msgstr "آمار بازدید، هیت‌مپ و ضبط نشست متریکت، داخل پیشخوان وردپرس. به یک حساب رایگان متریکت نیاز دارد."
+
+#. Author URI of the plugin
+#: metricet.php
+msgid "https://www.metricet.com"
+msgstr "https://www.metricet.com"
+
+#: includes/class-metricet-admin.php:45
+#: includes/class-metricet-dashboard-widget.php:42
+msgid "Summary"
+msgstr "خلاصه"
+
+#: includes/class-metricet-admin.php:46
+#: includes/class-metricet-admin.php:468
+#: includes/class-metricet-dashboard-widget.php:43
+msgid "Full dashboard"
+msgstr "داشبورد کامل"
+
+#: includes/class-metricet-admin.php:47
+#: includes/class-metricet-plugin.php:57
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: includes/class-metricet-admin.php:84
+msgid "This site was disconnected from Metricet, so visits are not being recorded."
+msgstr "اتصال این سایت به متریکت قطع شده و بازدیدها ثبت نمی‌شوند."
+
+#: includes/class-metricet-admin.php:86
+msgid "Connect again"
+msgstr "اتصال دوباره"
+
+#: includes/class-metricet-admin.php:98
+msgid "Metricet summary"
+msgstr "خلاصه‌ی متریکت"
+
+#: includes/class-metricet-admin.php:102
+msgid "Date range"
+msgstr "بازه‌ی زمانی"
+
+#: includes/class-metricet-admin.php:103
+msgid "Today"
+msgstr "امروز"
+
+#: includes/class-metricet-admin.php:104
+msgid "Last 7 days"
+msgstr "۷ روز اخیر"
+
+#: includes/class-metricet-admin.php:105
+msgid "Last 30 days"
+msgstr "۳۰ روز اخیر"
+
+#: includes/class-metricet-admin.php:106
+msgid "Last 90 days"
+msgstr "۹۰ روز اخیر"
+
+#: includes/class-metricet-admin.php:107
+msgid "Custom range"
+msgstr "بازه‌ی دلخواه"
+
+#: includes/class-metricet-admin.php:109
+#: includes/class-metricet-dashboard-widget.php:39
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+#: includes/class-metricet-admin.php:112
+msgid "Top sources"
+msgstr "بیشترین ورودی‌ها"
+
+#: includes/class-metricet-admin.php:113
+msgid "Top pages"
+msgstr "پربازدیدترین صفحه‌ها"
+
+#: includes/class-metricet-admin.php:115
+msgid "Open the full dashboard"
+msgstr "باز کردن داشبورد کامل"
+
+#: includes/class-metricet-admin.php:116
+msgid "Refresh plan status"
+msgstr "به‌روزرسانی وضعیت اشتراک"
+
+#: includes/class-metricet-admin.php:133
+#: includes/class-metricet-admin.php:143
+msgid "Metricet dashboard"
+msgstr "داشبورد متریکت"
+
+#: includes/class-metricet-admin.php:135
+#: includes/class-metricet-admin.php:137
+msgid "The dashboard could not be opened."
+msgstr "داشبورد باز نشد."
+
+#: includes/class-metricet-admin.php:151
+#: includes/class-metricet-admin.php:266
+#: includes/class-metricet-admin.php:372
+#: includes/class-metricet-connect.php:186
+msgid "You are not allowed to do this."
+msgstr "اجازه‌ی این کار را ندارید."
+
+#: includes/class-metricet-admin.php:159
+msgid "Metricet settings"
+msgstr "تنظیمات متریکت"
+
+#: includes/class-metricet-admin.php:162
+msgid "Tracking"
+msgstr "ردیابی"
+
+#: includes/class-metricet-admin.php:167
+msgid "Send this site's visits to Metricet"
+msgstr "ارسال بازدیدهای این سایت به متریکت"
+
+#: includes/class-metricet-admin.php:169
+msgid "When on, a small script on your pages sends page views (address, referrer, device, approximate location) to Metricet. Nothing is sent before you turn this on."
+msgstr "وقتی روشن باشد، یک اسکریپت کوچک روی صفحه‌های سایت، بازدیدها (آدرس صفحه، ورودی، دستگاه و موقعیت تقریبی) را به متریکت می‌فرستد. تا وقتی روشنش نکنید چیزی ارسال نمی‌شود."
+
+#: includes/class-metricet-admin.php:170
+#: includes/class-metricet-admin.php:257
+msgid "Privacy policy"
+msgstr "حریم خصوصی"
+
+#: includes/class-metricet-admin.php:172
+#: includes/class-metricet-admin.php:206
+msgid "Save"
+msgstr "ذخیره"
+
+#: includes/class-metricet-admin.php:175
+msgid "Health"
+msgstr "سلامت ردیابی"
+
+#: includes/class-metricet-admin.php:176
+msgid "Checking…"
+msgstr "در حال بررسی…"
+
+#: includes/class-metricet-admin.php:177
+msgid "Check again"
+msgstr "بررسی دوباره"
+
+#: includes/class-metricet-admin.php:179
+msgid "Heatmaps and session recordings"
+msgstr "هیت‌مپ و ضبط نشست"
+
+#: includes/class-metricet-admin.php:181
+msgid "Heatmaps"
+msgstr "هیت‌مپ"
+
+#: includes/class-metricet-admin.php:182
+msgid "Session recordings"
+msgstr "ضبط نشست"
+
+#: includes/class-metricet-admin.php:186
+msgid "Who is counted and who can see the numbers"
+msgstr "چه کسانی شمرده شوند و چه کسانی آمار را ببینند"
+
+#: includes/class-metricet-admin.php:191
+msgid "Do not track these roles"
+msgstr "این نقش‌ها شمرده نشوند"
+
+#: includes/class-metricet-admin.php:196
+msgid "Can see Metricet (besides administrators)"
+msgstr "دسترسی به متریکت (علاوه بر مدیران)"
+
+#: includes/class-metricet-admin.php:209
+msgid "Connection"
+msgstr "اتصال"
+
+#. translators: %s: date the site was connected
+#: includes/class-metricet-admin.php:214
+#, php-format
+msgid "Connected since %s."
+msgstr "وصل از %s."
+
+#: includes/class-metricet-admin.php:216
+msgid "Support"
+msgstr "پشتیبانی"
+
+#: includes/class-metricet-admin.php:217
+msgid "Disconnect from Metricet? Visits will stop being recorded."
+msgstr "اتصال به متریکت قطع شود؟ دیگر بازدیدی ثبت نمی‌شود."
+
+#: includes/class-metricet-admin.php:220
+msgid "Disconnect"
+msgstr "قطع اتصال"
+
+#: includes/class-metricet-admin.php:229
+#: includes/class-metricet-admin.php:244
+#: includes/class-metricet-dashboard-widget.php:32
+msgid "Connect to Metricet"
+msgstr "اتصال به متریکت"
+
+#: includes/class-metricet-admin.php:231
+msgid "An administrator needs to connect this site to Metricet first."
+msgstr "اول باید یک مدیر این سایت را به متریکت وصل کند."
+
+#: includes/class-metricet-admin.php:238
+msgid "This site was disconnected from Metricet (the key was removed in the Metricet panel, or the site was deleted)."
+msgstr "اتصال این سایت به متریکت قطع شده است (کلید در پنل متریکت حذف شده یا سایت پاک شده)."
+
+#: includes/class-metricet-admin.php:240
+msgid "See your visitors, where they come from and what they do — without slowing your site. Log in or sign up on Metricet, pick the site, and you are back here in a minute."
+msgstr "ببینید چه کسانی به سایتتان می‌آیند، از کجا می‌آیند و چه می‌کنند؛ بدون اینکه سایت کند شود. در متریکت وارد شوید یا ثبت‌نام کنید، سایت را انتخاب کنید و یک دقیقه بعد همین‌جا برمی‌گردید."
+
+#: includes/class-metricet-admin.php:247
+msgid "I have a key"
+msgstr "کلید دارم"
+
+#: includes/class-metricet-admin.php:251
+msgid "Plugin key from the Metricet panel (tracking code page)"
+msgstr "کلید افزونه از پنل متریکت (صفحه‌ی کد رهگیری)"
+
+#: includes/class-metricet-admin.php:253
+msgid "Connect with this key"
+msgstr "اتصال با این کلید"
+
+#: includes/class-metricet-admin.php:256
+msgid "Metricet is an external service: connecting sends this site's address to metricet.com."
+msgstr "متریکت یک سرویس بیرونی است: با اتصال، آدرس این سایت به metricet.com فرستاده می‌شود."
+
+#: includes/class-metricet-admin.php:280
+msgid "Settings saved."
+msgstr "تنظیمات ذخیره شد."
+
+#: includes/class-metricet-admin.php:368
+msgid "Your session expired. Reload the page."
+msgstr "نشست شما منقضی شده. صفحه را دوباره بارگذاری کنید."
+
+#: includes/class-metricet-admin.php:378
+#: includes/class-metricet-api-client.php:173
+#: includes/class-metricet-health.php:50
+msgid "This site is not connected to Metricet yet."
+msgstr "این سایت هنوز به متریکت وصل نشده."
+
+#: includes/class-metricet-admin.php:450
+msgid "Visits"
+msgstr "بازدید"
+
+#: includes/class-metricet-admin.php:451
+msgid "Visitors"
+msgstr "بازدیدکننده"
+
+#: includes/class-metricet-admin.php:452
+msgid "Page views"
+msgstr "بازدید صفحه"
+
+#: includes/class-metricet-admin.php:453
+msgid "Online now"
+msgstr "آنلاین"
+
+#: includes/class-metricet-admin.php:454
+msgid "Bounce rate"
+msgstr "نرخ پرش"
+
+#: includes/class-metricet-admin.php:455
+msgid "Avg. visit"
+msgstr "میانگین مدت بازدید"
+
+#: includes/class-metricet-admin.php:456
+msgid "vs. previous period"
+msgstr "نسبت به دوره‌ی قبل"
+
+#: includes/class-metricet-admin.php:457
+msgid "No visits yet."
+msgstr "هنوز بازدیدی نیست."
+
+#: includes/class-metricet-admin.php:458
+msgid "Metricet is not answering; showing the last numbers we have."
+msgstr "متریکت جواب نمی‌دهد؛ آخرین آماری که داریم نمایش داده می‌شود."
+
+#: includes/class-metricet-admin.php:459
+msgid "Could not load numbers from Metricet."
+msgstr "آمار از متریکت دریافت نشد."
+
+#: includes/class-metricet-admin.php:460
+msgid "Free plan"
+msgstr "پلن رایگان"
+
+#: includes/class-metricet-admin.php:461
+msgid "Premium"
+msgstr "پریمیوم"
+
+#. translators: 1: page views used today, 2: daily limit
+#: includes/class-metricet-admin.php:463
+#, php-format
+msgid "%1$s of %2$s visits today"
+msgstr "%1$s از %2$s بازدید امروز"
+
+#: includes/class-metricet-admin.php:464
+msgid "No visit limit"
+msgstr "بدون سقف بازدید"
+
+#: includes/class-metricet-admin.php:465
+msgid "Today's free limit is reached; new visits are not recorded until tomorrow."
+msgstr "سقف بازدید امروز پلن رایگان پر شده؛ بازدیدهای جدید تا فردا ثبت نمی‌شوند."
+
+#: includes/class-metricet-admin.php:466
+msgid "Upgrade"
+msgstr "ارتقا"
+
+#: includes/class-metricet-admin.php:467
+msgid "Premium feature"
+msgstr "قابلیت پریمیوم"
+
+#: includes/class-metricet-admin.php:469
+#: includes/class-metricet-dashboard-widget.php:30
+msgid "Connect this site to Metricet to see its numbers here."
+msgstr "برای دیدن آمار این سایت در اینجا، آن را به متریکت وصل کنید."
+
+#: includes/class-metricet-admin.php:470
+#: includes/class-metricet-plugin.php:57
+msgid "Connect"
+msgstr "اتصال"
+
+#. translators: %s: minutes until the change reaches the site
+#: includes/class-metricet-admin.php:472
+#, php-format
+msgid "Saved. It can take up to %s minutes to apply on your site."
+msgstr "ذخیره شد. اعمال آن روی سایت تا %s دقیقه طول می‌کشد."
+
+#. translators: %s: date and time of the last check
+#: includes/class-metricet-admin.php:474
+#, php-format
+msgid "Last checked: %s"
+msgstr "آخرین بررسی: %s"
+
+#: includes/class-metricet-admin.php:475
+msgid "Heatmaps and session recordings are part of Metricet premium."
+msgstr "هیت‌مپ و ضبط نشست بخشی از اشتراک پریمیوم متریکت‌اند."
+
+#: includes/class-metricet-admin.php:476
+msgid "Plan status updated."
+msgstr "وضعیت اشتراک به‌روز شد."
+
+#: includes/class-metricet-api-client.php:205
+#: includes/class-metricet-api-client.php:229
+msgid "Metricet could not be reached. Please try again in a few minutes."
+msgstr "اتصال به متریکت برقرار نشد. چند دقیقه‌ی دیگر دوباره امتحان کنید."
+
+#: includes/class-metricet-api-client.php:220
+msgid "This site was disconnected from Metricet. Please connect again."
+msgstr "اتصال این سایت به متریکت قطع شده. لطفاً دوباره وصل شوید."
+
+#: includes/class-metricet-api-client.php:223
+msgid "This needs a Metricet premium plan."
+msgstr "این کار به اشتراک پریمیوم متریکت نیاز دارد."
+
+#: includes/class-metricet-api-client.php:226
+msgid "Too many requests to Metricet. Please wait a minute."
+msgstr "درخواست‌ها به متریکت زیاد شده. یک دقیقه صبر کنید."
+
+#: includes/class-metricet-api-client.php:234
+msgid "Metricet did not accept the request."
+msgstr "متریکت این درخواست را نپذیرفت."
+
+#: includes/class-metricet-connect.php:90
+#: includes/class-metricet-connect.php:126
+msgid "Connected to Metricet. One last step: turn tracking on below."
+msgstr "به متریکت وصل شدید. یک قدم مانده: ردیابی را در پایین روشن کنید."
+
+#: includes/class-metricet-connect.php:104
+msgid "The connection link expired or did not come from this site. Please press \"Connect to Metricet\" again."
+msgstr "لینک اتصال منقضی شده یا از این سایت نیامده. لطفاً دوباره «اتصال به متریکت» را بزنید."
+
+#: includes/class-metricet-connect.php:112
+msgid "Metricet did not return a key. Please try again."
+msgstr "متریکت کلیدی برنگرداند. دوباره امتحان کنید."
+
+#: includes/class-metricet-connect.php:137
+msgid "That does not look like a Metricet plugin key. It starts with mtk_ and is 40 characters long."
+msgstr "این شبیه کلید افزونه‌ی متریکت نیست. کلید با mtk_ شروع می‌شود و ۴۰ نویسه دارد."
+
+#: includes/class-metricet-connect.php:145
+msgid "Metricet did not accept this key. Make a new one in the Metricet panel and try again."
+msgstr "متریکت این کلید را نپذیرفت. در پنل متریکت یک کلید تازه بسازید و دوباره امتحان کنید."
+
+#: includes/class-metricet-connect.php:163
+msgid "Tracking is on. Visits will show in Metricet within a few minutes."
+msgstr "ردیابی روشن شد. بازدیدها تا چند دقیقه‌ی دیگر در متریکت دیده می‌شوند."
+
+#: includes/class-metricet-connect.php:163
+msgid "Tracking is off."
+msgstr "ردیابی خاموش است."
+
+#: includes/class-metricet-connect.php:178
+msgid "Disconnected from Metricet. Tracking is off."
+msgstr "اتصال به متریکت قطع شد و ردیابی خاموش است."
+
+#: includes/class-metricet-admin.php
+msgid "Store prices are in"
+msgstr "قیمت‌های فروشگاه به"
+
+#. translators: %s: currency unit detected from WooCommerce, e.g. "Rial"
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "Automatic (%s)"
+msgstr "خودکار (%s)"
+
+#: includes/class-metricet-admin.php
+msgid "Sales are shown in Metricet in toman. Change this only if the automatic choice is wrong, for example when your prices are in toman but WooCommerce is set to rial."
+msgstr "فروش‌ها در متریکت به تومان نمایش داده می‌شوند. این گزینه را فقط وقتی عوض کنید که انتخاب خودکار درست نیست؛ مثلاً قیمت‌هایتان به تومان است ولی واحد پول ووکامرس روی ریال تنظیم شده."
+
+#: includes/class-metricet-currency.php
+msgid "Rial"
+msgstr "ریال"
+
+#: includes/class-metricet-currency.php
+msgid "Toman"
+msgstr "تومان"
+
+#: includes/class-metricet-currency.php
+msgid "Thousand rial"
+msgstr "هزار ریال"
+
+#: includes/class-metricet-currency.php
+msgid "Thousand toman"
+msgstr "هزار تومان"
+
+#: includes/class-metricet-admin.php
+msgid "on the site right now"
+msgstr "نفر همین حالا روی سایت"
+
+#: includes/class-metricet-admin.php
+msgid "Visits over time"
+msgstr "روند بازدید"
+
+#: includes/class-metricet-admin.php
+msgid "Each point is one day. The solid line is visits (each time someone comes to the site); the dashed line is visitors (different people). Move the pointer over the chart to see a day."
+msgstr "هر نقطه یک روز است. خط پر «بازدید» است (هر بار ورود به سایت) و خط‌چین «بازدیدکننده» (افراد متفاوت). موس یا انگشت را روی نمودار ببرید تا عدد هر روز را ببینید."
+
+#: includes/class-metricet-admin.php
+msgid "Where visitors come from"
+msgstr "از کجا آمده‌اند"
+
+#: includes/class-metricet-admin.php
+msgid "How visitors reached the site. \"Direct\" means they typed the address or came from somewhere that does not pass it on, like Telegram."
+msgstr "بازدیدکننده‌ها از چه راهی به سایت رسیده‌اند. «ورود مستقیم» یعنی آدرس را تایپ کرده‌اند یا از جایی آمده‌اند که نشانی‌اش معلوم نیست، مثل تلگرام."
+
+#: includes/class-metricet-admin.php
+msgid "Sources"
+msgstr "منبع ورودی"
+
+#: includes/class-metricet-admin.php
+msgid "share of visits"
+msgstr "سهم از کل بازدید"
+
+#: includes/class-metricet-admin.php
+msgid "Most visited pages"
+msgstr "پربازدیدترین صفحه‌ها"
+
+#: includes/class-metricet-admin.php
+msgid "Pages with the most visits in this period."
+msgstr "صفحه‌هایی که در این بازه بیشترین بازدید را داشته‌اند."
+
+#: includes/class-metricet-admin.php
+msgid "Pages"
+msgstr "صفحه‌ها"
+
+#: includes/class-metricet-admin.php
+msgid "visits"
+msgstr "بازدید"
+
+#: includes/class-metricet-admin.php
+msgid "See exactly where your visitors click"
+msgstr "ببینید کاربرها دقیقاً کجا کلیک می‌کنند"
+
+#: includes/class-metricet-admin.php
+msgid "Heatmaps, session recordings, a 90-day range and smart reports come with Metricet premium."
+msgstr "نقشه‌ی حرارتی، ضبط نشست، بازه‌ی ۹۰ روزه و گزارش هوشمند با اشتراک پریمیوم متریکت."
+
+#: includes/class-metricet-admin.php
+msgid "See the plans"
+msgstr "مشاهده‌ی اشتراک‌ها"
+
+#: includes/class-metricet-admin.php
+msgid "Close"
+msgstr "بستن"
+
+#: includes/class-metricet-admin.php
+msgid "Where visitors click and how far they scroll on each page, in colour."
+msgstr "کلیک‌ها و اسکرول کاربرها روی هر صفحه، به‌صورت رنگی."
+
+#: includes/class-metricet-admin.php
+msgid "Watch a visit like a video. Passwords and payment fields are never recorded."
+msgstr "حرکت کاربر در سایت را مثل یک ویدیو ببینید. رمزها و فیلدهای پرداخت هرگز ضبط نمی‌شوند."
+
+#: includes/class-metricet-admin.php
+msgid "Your own visits and your team's would skew the numbers. Logged-in users with these roles are not counted."
+msgstr "بازدید خودتان و همکارانتان آمار را خراب می‌کند. کاربرهای واردشده با این نقش‌ها شمرده نمی‌شوند."
+
+#: includes/class-metricet-admin.php
+msgid "Metricet checks that the tracking code is on your pages and that visits are arriving."
+msgstr "متریکت بررسی می‌کند که کد ردیابی روی صفحه‌ها باشد و بازدیدها برسند."
+
+#: includes/class-metricet-admin.php
+msgid "Status"
+msgstr "وضعیت"
+
+#: includes/class-metricet-admin.php
+msgid "Connected"
+msgstr "وصل"
+
+#: includes/class-metricet-admin.php
+msgid "Site"
+msgstr "سایت"
+
+#: includes/class-metricet-admin.php
+msgid "Connected since"
+msgstr "وصل از"
+
+#: includes/class-metricet-admin.php
+msgid "Plan"
+msgstr "پلن"
+
+#: includes/class-metricet-admin.php
+msgid "Visits stop being recorded. Numbers already in Metricet stay there."
+msgstr "ثبت بازدیدها متوقف می‌شود. آمار قبلی در متریکت می‌ماند."
+
+#: includes/class-metricet-admin.php
+msgid "Free · Persian · No code"
+msgstr "رایگان · فارسی · بدون کدنویسی"
+
+#: includes/class-metricet-admin.php
+msgid "See who comes to your site and what they do"
+msgstr "ببینید چه کسانی به سایتتان می‌آیند و چه می‌کنند"
+
+#: includes/class-metricet-admin.php
+msgid "Visits, where visitors come from, popular pages and WooCommerce sales, right here in your WordPress dashboard. Connecting takes about a minute."
+msgstr "بازدیدها، منبع ورودی، صفحه‌های پرطرفدار و فروش ووکامرس، همین‌جا در پیشخوان وردپرس. اتصال حدود یک دقیقه طول می‌کشد."
+
+#: includes/class-metricet-admin.php
+msgid "No account? You sign up on the same page with your mobile number."
+msgstr "حساب ندارید؟ در همان صفحه با شماره موبایل ثبت‌نام می‌کنید."
+
+#: includes/class-metricet-admin.php
+msgid "Does not slow your site down"
+msgstr "سرعت سایت کم نمی‌شود"
+
+#: includes/class-metricet-admin.php
+msgid "Nothing is stored in your site's database"
+msgstr "چیزی در دیتابیس سایت ذخیره نمی‌شود"
+
+#: includes/class-metricet-admin.php
+msgid "Nothing is sent until you allow it"
+msgstr "تا اجازه ندهید چیزی فرستاده نمی‌شود"
+
+#: includes/class-metricet-admin.php
+msgid "Sales"
+msgstr "فروش"
+
+#: includes/class-metricet-admin.php
+msgid "42% from Google"
+msgstr "۴۲٪ از گوگل"
+
+#: includes/class-metricet-admin.php
+msgid "3 sales today"
+msgstr "۳ خرید امروز"
+
+#: includes/class-metricet-admin.php
+msgid "Click \"Connect to Metricet\""
+msgstr "روی «اتصال به متریکت» بزنید"
+
+#: includes/class-metricet-admin.php
+msgid "You go to the Metricet page, and after connecting you come straight back here."
+msgstr "به صفحه‌ی متریکت می‌روید و بعد از اتصال، خودکار به همین‌جا برمی‌گردید."
+
+#: includes/class-metricet-admin.php
+msgid "Log in and pick your site"
+msgstr "وارد شوید و سایت را انتخاب کنید"
+
+#: includes/class-metricet-admin.php
+msgid "With your mobile number and a text-message code. No account yet? It is created right there, and your site is added for you."
+msgstr "با شماره موبایل و کد پیامکی. اگر حساب ندارید همان‌جا ساخته می‌شود و سایت خودکار اضافه می‌شود."
+
+#: includes/class-metricet-admin.php
+msgid "You are back here, done"
+msgstr "خودکار برمی‌گردید و تمام"
+
+#: includes/class-metricet-admin.php
+msgid "The plugin is connected; just turn tracking on. The first numbers show up here a few minutes later."
+msgstr "افزونه وصل شده و فقط کافی است «ثبت بازدید» را روشن کنید. اولین آمار چند دقیقه بعد همین‌جا دیده می‌شود."
+
+#: includes/class-metricet-admin.php
+msgid "Is it free?"
+msgstr "رایگان است؟"
+
+#: includes/class-metricet-admin.php
+msgid "Yes. The free plan includes the visit summary, sources, pages and WooCommerce sales, up to a daily visit limit. Heatmaps and session recordings are premium."
+msgstr "بله. پلن رایگان خلاصه‌ی بازدید، منبع ورودی، صفحه‌ها و فروش ووکامرس را تا سقف بازدید روزانه دارد. نقشه‌ی حرارتی و ضبط نشست در پریمیوم هستند."
+
+#: includes/class-metricet-admin.php
+msgid "Will my site get slower?"
+msgstr "سایتم کند می‌شود؟"
+
+#: includes/class-metricet-admin.php
+msgid "No. The Metricet script loads after your page and separately from it, and works with the common caching plugins."
+msgstr "نه. اسکریپت متریکت بعد از بارگذاری صفحه و جدا از آن اجرا می‌شود و با افزونه‌های کش رایج هماهنگ است."
+
+#: includes/class-metricet-admin.php
+msgid "Where is the data stored?"
+msgstr "دیتا کجا ذخیره می‌شود؟"
+
+#: includes/class-metricet-admin.php
+msgid "On Metricet's servers, not your host. Nothing is sent before you turn tracking on."
+msgstr "روی سرورهای متریکت، نه هاست شما. تا ردیابی را روشن نکنید چیزی فرستاده نمی‌شود."
+
+#: includes/class-metricet-admin.php
+msgid "If connecting does not work, make a key in the Metricet panel (tracking code page, \"WordPress plugin\") and paste it here."
+msgstr "اگر اتصال انجام نشد، در پنل متریکت (صفحه‌ی کد رهگیری، بخش «افزونه‌ی وردپرس») یک کلید بسازید و این‌جا بگذارید."
+
+#: includes/class-metricet-admin.php
+msgid "Open in Metricet"
+msgstr "باز کردن در متریکت"
+
+#: includes/class-metricet-admin.php
+msgid "What does this mean?"
+msgstr "این یعنی چه؟"
+
+#: includes/class-metricet-admin.php
+msgid "Each time someone comes to the site is one visit, however many pages they see. Coming back after 30 minutes of nothing starts a new visit."
+msgstr "هر بار که کسی وارد سایت می‌شود یک بازدید است، هر چند صفحه که ببیند. اگر ۳۰ دقیقه کاری نکند و برگردد، بازدید تازه حساب می‌شود."
+
+#: includes/class-metricet-admin.php
+msgid "Different people (strictly: different browsers). Someone who comes three times is one visitor and three visits."
+msgstr "تعداد افراد متفاوت (دقیق‌تر: مرورگرهای متفاوت). کسی که سه بار بیاید یک بازدیدکننده و سه بازدید است."
+
+#: includes/class-metricet-admin.php
+msgid "All pages opened. Many pages per visit means people look around your site."
+msgstr "جمع همه‌ی صفحه‌هایی که باز شده‌اند. صفحه‌ی بیشتر در هر بازدید یعنی کاربرها در سایت می‌گردند."
+
+#: includes/class-metricet-admin.php
+msgid "Visits that saw one page and left. Lower is better; under 50% is good for a shop."
+msgstr "درصد بازدیدهایی که فقط یک صفحه دیدند و رفتند. کمتر بهتر است؛ برای فروشگاه زیر ۵۰٪ خوب است."
+
+#: includes/class-metricet-admin.php
+msgid "The free plan records a set number of page views a day. After that, new visits are not recorded until tomorrow."
+msgstr "پلن رایگان روزانه تا سقف مشخصی بازدید ثبت می‌کند. بعد از آن، بازدیدهای تازه تا فردا ثبت نمی‌شوند."
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "Previous period: %s"
+msgstr "دوره‌ی قبل: %s"
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "%s pages per visit"
+msgstr "%s صفحه در هر بازدید"
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "Average visit %s"
+msgstr "میانگین بازدید %s"
+
+#: includes/class-metricet-admin.php
+msgid "right now"
+msgstr "همین حالا"
+
+#: includes/class-metricet-admin.php
+msgid "vs. the day before"
+msgstr "نسبت به روز قبل"
+
+#: includes/class-metricet-admin.php
+msgid "The day-by-day chart starts from the 7-day range."
+msgstr "نمودار روزبه‌روز از بازه‌ی ۷ روزه نمایش داده می‌شود."
+
+#: includes/class-metricet-admin.php
+msgid "Visits per day"
+msgstr "بازدید روزانه"
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "%1$s visits, %2$s of all"
+msgstr "%1$s بازدید، %2$s از کل"
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "%1$s to %2$s"
+msgstr "%1$s تا %2$s"
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "Updated at %s"
+msgstr "به‌روزرسانی: %s"
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "Premium, %s days left"
+msgstr "پریمیوم، %s روز مانده"
+
+#: includes/class-metricet-admin.php
+msgid "Everything works"
+msgstr "همه‌چیز درست کار می‌کند"
+
+#: includes/class-metricet-admin.php
+msgid "No visits yet"
+msgstr "هنوز بازدیدی نرسیده"
+
+#: includes/class-metricet-admin.php
+msgid "Tracking is off"
+msgstr "ردیابی خاموش است"
+
+#: includes/class-metricet-admin.php
+msgid "Today's free limit is reached"
+msgstr "سقف رایگان امروز پر شده"
+
+#: includes/class-metricet-admin.php
+msgid "Could not check right now"
+msgstr "الان بررسی ممکن نشد"
+
+#: includes/class-metricet-admin.php
+msgid "Visits have stopped"
+msgstr "بازدیدها قطع شده"
+
+#: includes/class-metricet-admin.php
+msgid "The tracking code is on the page twice"
+msgstr "کد ردیابی دو بار روی صفحه است"
+
+#: includes/class-metricet-admin.php
+msgid "The tracking code is on your home page"
+msgstr "کد ردیابی روی صفحه‌ی اصلی هست"
+
+#: includes/class-metricet-admin.php
+msgid "The tracking code was not found on your home page (clear your cache)"
+msgstr "کد ردیابی روی صفحه‌ی اصلی پیدا نشد (کش سایت را پاک کنید)"
+
+#: includes/class-metricet-admin.php
+msgid "Another copy of the code is in your theme"
+msgstr "یک نسخه‌ی دیگر از کد در قالب هست"
+
+#: includes/class-metricet-admin.php
+msgid "WordPress could not open your home page to check it"
+msgstr "وردپرس نتوانست صفحه‌ی اصلی را برای بررسی باز کند"
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "Last visit: %s"
+msgstr "آخرین بازدید: %s"
+
+#: includes/class-metricet-admin.php
+msgid "Buy premium"
+msgstr "خرید پریمیوم"
+
+#: includes/class-metricet-admin.php
+msgid "Renew"
+msgstr "تمدید"
+
+#. translators: 1: plan name, 2: days
+#, php-format
+#: includes/class-metricet-admin.php
+msgid "%1$s · %2$s days left"
+msgstr "%1$s · %2$s روز مانده"
+
+#: includes/class-metricet-admin.php
+msgid "Previous month"
+msgstr "ماه قبل"
+
+#: includes/class-metricet-admin.php
+msgid "Next month"
+msgstr "ماه بعد"
+
+#: includes/class-metricet-admin.php
+msgid "This month"
+msgstr "این ماه"
+
+#: includes/class-metricet-admin.php
+msgid "Last month"
+msgstr "ماه گذشته"
+
+#: includes/class-metricet-admin.php
+msgid "Pick the first day"
+msgstr "روز شروع را انتخاب کنید"
+
+#: includes/class-metricet-admin.php
+msgid "Now pick the last day"
+msgstr "حالا روز پایان را انتخاب کنید"
+
+#: includes/class-metricet-admin.php
+msgid "A range can be at most one year"
+msgstr "بازه حداکثر می‌تواند یک سال باشد"
+
+#: includes/class-metricet-admin.php
+msgid "Apply"
+msgstr "اعمال"
+
+#: includes/class-metricet-admin.php
+msgid "Cancel"
+msgstr "انصراف"
+
+#: includes/class-metricet-admin.php
+msgid "vs. the hour before"
+msgstr "نسبت به ساعت قبل"
+
+#: includes/class-metricet-admin.php
+msgid "The hourly chart fills in as the day goes on."
+msgstr "نمودار ساعتی با گذشت روز پر می‌شود."
+
+#: includes/class-metricet-admin.php
+msgid "refreshed a moment ago; showing that copy"
+msgstr "همین چند لحظه پیش به‌روز شد؛ همان نسخه نمایش داده می‌شود"
+
+#: includes/class-metricet-admin.php
+msgid "Choose a start and an end date."
+msgstr "تاریخ شروع و پایان را انتخاب کنید."
+
+#: includes/class-metricet-admin.php
+msgid "Get the latest numbers"
+msgstr "گرفتن تازه‌ترین آمار"
+
+#: includes/class-metricet-admin.php
+msgid "Refresh"
+msgstr "به‌روزرسانی"
+
+#: includes/class-metricet-admin.php
+msgid "Each point is one day; for Today, one hour. The solid line is visits (each time someone comes to the site); the dashed line is visitors (different people). Move the pointer over the chart to see the details."
+msgstr "هر نقطه یک روز است؛ در «امروز» هر نقطه یک ساعت. خط پر، بازدیدها (هر بار که کسی به سایت می‌آید) و خط‌چین، بازدیدکننده‌ها (آدم‌های متفاوت) است. نشانگر را روی نمودار ببرید تا جزئیات را ببینید."
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Farvardin"
+msgstr "فروردین"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Ordibehesht"
+msgstr "اردیبهشت"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Khordad"
+msgstr "خرداد"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Tir"
+msgstr "تیر"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Mordad"
+msgstr "مرداد"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Shahrivar"
+msgstr "شهریور"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Mehr"
+msgstr "مهر"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Aban"
+msgstr "آبان"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Azar"
+msgstr "آذر"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Dey"
+msgstr "دی"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Bahman"
+msgstr "بهمن"
+
+#: includes/class-metricet-admin.php
+msgctxt "Jalali month"
+msgid "Esfand"
+msgstr "اسفند"
+
+#: includes/class-metricet-admin.php
+msgctxt "weekday, short"
+msgid "Sa"
+msgstr "ش"
+
+#: includes/class-metricet-admin.php
+msgctxt "weekday, short"
+msgid "Su"
+msgstr "ی"
+
+#: includes/class-metricet-admin.php
+msgctxt "weekday, short"
+msgid "Mo"
+msgstr "د"
+
+#: includes/class-metricet-admin.php
+msgctxt "weekday, short"
+msgid "Tu"
+msgstr "س"
+
+#: includes/class-metricet-admin.php
+msgctxt "weekday, short"
+msgid "We"
+msgstr "چ"
+
+#: includes/class-metricet-admin.php
+msgctxt "weekday, short"
+msgid "Th"
+msgstr "پ"
+
+#: includes/class-metricet-admin.php
+msgctxt "weekday, short"
+msgid "Fr"
+msgstr "ج"
+
+#: includes/class-metricet-admin.php
+msgid "vs. the week before"
+msgstr "نسبت به هفته‌ی قبل"
+
+#: includes/class-metricet-admin.php
+msgid "A few minutes later the first visits show up in this dashboard."
+msgstr "چند دقیقه بعد اولین بازدیدها در همین پیشخوان دیده می‌شوند."
+
+#: includes/class-metricet-admin.php
+msgid "A header/footer plugin (Insert Headers and Footers, WPCode, Head & Footer Code…): delete the Metricet code there."
+msgstr "افزونه‌ی هدر و فوتر (Insert Headers and Footers، WPCode، Head & Footer Code و …): کد متریکت را آن‌جا پاک کنید."
+
+#: includes/class-metricet-admin.php
+msgid "An older copy of the Metricet code is on your site"
+msgstr "یک نسخه‌ی قدیمی از کد متریکت روی سایت شماست"
+
+#: includes/class-metricet-admin.php
+msgid "An older copy of the Metricet code is still on your site."
+msgstr "یک نسخه‌ی قدیمی از کد متریکت هنوز روی سایت شماست."
+
+#: includes/class-metricet-admin.php
+msgid "At the bottom of that page, in \"WordPress plugin\", press \"Create plugin key\"."
+msgstr "پایین همان صفحه، در بخش «افزونه‌ی وردپرس»، «ساخت کلید افزونه» را بزنید."
+
+#: includes/class-metricet-admin.php
+msgid "Back here, on the settings page. Until you do, nothing is collected: this is your permission."
+msgstr "برمی‌گردید همین‌جا، صفحه‌ی تنظیمات. تا روشنش نکنید هیچ آماری جمع نمی‌شود؛ این اجازه‌ی شماست."
+
+#: includes/class-metricet-admin.php
+msgid "Bring a key from your Metricet panel"
+msgstr "کلید را از پنل متریکت بیاورید"
+
+#: includes/class-metricet-admin.php
+msgid "Confirm or create this site"
+msgstr "تأیید یا ساخت همین سایت"
+
+#: includes/class-metricet-admin.php
+msgid "Connect this WordPress to Metricet"
+msgstr "اتصال این وردپرس به متریکت"
+
+#: includes/class-metricet-admin.php
+msgid "Connect with one click"
+msgstr "اتصال با یک کلیک"
+
+#: includes/class-metricet-admin.php
+msgid "Contact Metricet"
+msgstr "تماس با متریکت"
+
+#: includes/class-metricet-admin.php
+msgid "Copy the key (it starts with mtk_), paste it below and press \"Connect with this key\"."
+msgstr "کلید را (با mtk_ شروع می‌شود) کپی کنید، پایین بچسبانید و «اتصال با این کلید» را بزنید."
+
+#: includes/class-metricet-admin.php
+msgid "Did you add the Metricet code to this site before, by hand or with Google Tag Manager?"
+msgstr "قبلاً کد متریکت را دستی یا با Google Tag Manager روی این سایت گذاشته‌اید؟"
+
+#: includes/class-metricet-admin.php
+msgid "Five short steps, about a minute. This is the whole way:"
+msgstr "پنج قدم کوتاه، حدود یک دقیقه. کل مسیر همین است:"
+
+#: includes/class-metricet-admin.php
+msgid "Google Tag Manager: turn off the Metricet tag."
+msgstr "Google Tag Manager: تگ متریکت را غیرفعال کنید."
+
+#: includes/class-metricet-admin.php
+msgid "If this site is already in your Metricet account, confirm it and its past numbers stay. If not, it is created for you."
+msgstr "اگر این سایت از قبل در حساب متریکت شماست، تأییدش کنید و آمار قبلی‌اش می‌ماند. اگر نیست، برایتان ساخته می‌شود."
+
+#: includes/class-metricet-admin.php
+msgid "Log in to Metricet"
+msgstr "ورود به متریکت"
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "Log in to the Metricet panel at %s."
+msgstr "در %s وارد پنل متریکت شوید."
+
+#: includes/class-metricet-admin.php
+msgid "Metricet is connected but is not collecting anything yet."
+msgstr "متریکت وصل است، ولی هنوز هیچ آماری جمع نمی‌کند."
+
+#: includes/class-metricet-admin.php
+msgid "Need more help?"
+msgstr "راهنمایی بیشتری لازم دارید؟"
+
+#: includes/class-metricet-admin.php
+msgid "Open \"Sites\" and press \"Tracking code\" next to this site. (No site for it yet? Add it there first.)"
+msgstr "«سایت‌ها» را باز کنید و «کد رهگیری» کنار همین سایت را بزنید. (اگر هنوز سایتی برایش نساخته‌اید، اول همان‌جا اضافه‌اش کنید.)"
+
+#: includes/class-metricet-admin.php
+msgid "Remove that copy: the plugin adds the code itself from now on, and your past numbers stay. A copy in the theme is found on its own; one in Google Tag Manager cannot be seen from here, so turn that tag off in Tag Manager."
+msgstr "آن نسخه را بردارید: از این به بعد خود افزونه کد را می‌گذارد و آمار قبلی‌تان می‌ماند. نسخه‌ای که در قالب باشد خودکار پیدا می‌شود؛ ولی نسخه‌ی Google Tag Manager از این‌جا دیده نمی‌شود، پس آن تگ را در Tag Manager غیرفعال کنید."
+
+#: includes/class-metricet-admin.php
+msgid "See your numbers here"
+msgstr "دیدن آمار همین‌جا"
+
+#: includes/class-metricet-admin.php
+msgid "Show me how"
+msgstr "نشانم بده چطور"
+
+#: includes/class-metricet-admin.php
+msgid "Tell us where you are stuck and we will walk you through it."
+msgstr "بگویید کجا گیر کرده‌اید تا قدم‌به‌قدم کمکتان کنیم."
+
+#: includes/class-metricet-admin.php
+msgid "The WordPress plugin is not open for your Metricet account yet. Contact Metricet to try it."
+msgstr "افزونه‌ی وردپرس هنوز برای حساب متریکت شما باز نیست. برای امتحانش با متریکت تماس بگیرید."
+
+#: includes/class-metricet-admin.php
+msgid "The button just below. You go to the Metricet page in this same tab."
+msgstr "همین دکمه‌ی پایین. در همین تب به صفحه‌ی متریکت می‌روید."
+
+#: includes/class-metricet-admin.php
+msgid "The older copy is gone. The plugin now adds the code itself; nothing was lost."
+msgstr "نسخه‌ی قدیمی برداشته شد. حالا خود افزونه کد را می‌گذارد؛ چیزی از دست نرفت."
+
+#: includes/class-metricet-admin.php
+msgid "The older copy of the code is still on your home page. If you removed it, clear your site's cache and check again."
+msgstr "نسخه‌ی قدیمی کد هنوز در صفحه‌ی اول سایت است. اگر برش داشته‌اید، کش سایت را پاک کنید و دوباره بررسی کنید."
+
+#: includes/class-metricet-admin.php
+msgid "The plugin waits until you remove it, so no visit is counted twice. Your numbers are safe meanwhile."
+msgstr "افزونه صبر می‌کند تا آن را بردارید، تا هیچ بازدیدی دو بار شمرده نشود. آمارتان در این مدت سالم است."
+
+#: includes/class-metricet-admin.php
+msgid "Then clear your site's cache and press \"Check again\"."
+msgstr "بعد کش سایت را پاک کنید و «بررسی دوباره» را بزنید."
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "This key belongs to another site (%s). Make a key for this site in the Metricet panel, or use \"Connect to Metricet\"."
+msgstr "این کلید مال سایت دیگری است (%s). در پنل متریکت برای همین سایت کلید بسازید، یا از «اتصال به متریکت» استفاده کنید."
+
+#: includes/class-metricet-admin.php
+msgid "Tracking is on, but an older copy of the Metricet code is still on your site. Remove it as shown below; until then visits are counted by that copy."
+msgstr "ردیابی روشن شد، ولی یک نسخه‌ی قدیمی از کد متریکت هنوز روی سایت است. طبق راهنمای پایین برش دارید؛ تا آن موقع بازدیدها با همان نسخه شمرده می‌شوند."
+
+#: includes/class-metricet-admin.php
+msgid "Turn on \"Send visits\""
+msgstr "روشن کردن «ارسال بازدیدها»"
+
+#: includes/class-metricet-admin.php
+msgid "Two ways to connect; pick one"
+msgstr "دو راه برای اتصال؛ یکی را انتخاب کنید"
+
+#: includes/class-metricet-admin.php
+msgid "Until you remove it, the plugin does not add its own code, so no visit is counted twice. That copy keeps counting meanwhile: nothing is lost, and your past numbers stay. Where to look:"
+msgstr "تا آن را برندارید، افزونه کد خودش را نمی‌گذارد تا هیچ بازدیدی دو بار شمرده نشود. در این مدت همان نسخه می‌شمارد: چیزی از دست نمی‌رود و آمار قبلی‌تان می‌ماند. کجا را نگاه کنید:"
+
+#: includes/class-metricet-admin.php
+msgid "Useful if the button does not work for you, or someone else manages your Metricet account."
+msgstr "به درد وقتی می‌خورد که دکمه برایتان کار نکند، یا حساب متریکت دست کس دیگری باشد."
+
+#: includes/class-metricet-admin.php
+msgid "Way 1 · recommended"
+msgstr "راه ۱ · پیشنهادی"
+
+#: includes/class-metricet-admin.php
+msgid "Way 2 · with a connection key"
+msgstr "راه ۲ · با کلید اتصال"
+
+#: includes/class-metricet-admin.php
+msgid "With your mobile number and a text-message code. No account yet? You sign up on the same page."
+msgstr "با شماره‌ی موبایل و کد پیامکی. حساب ندارید؟ در همان صفحه ثبت‌نام می‌کنید."
+
+#: includes/class-metricet-admin.php
+msgid "WordPress could not open your home page to check it. Try again in a minute."
+msgstr "وردپرس نتوانست صفحه‌ی اول سایت را برای بررسی باز کند. یک دقیقه دیگر دوباره امتحان کنید."
+
+#: includes/class-metricet-admin.php
+msgid "You have not turned on \"Send visits\". Until you do, no visit to your site is recorded."
+msgstr "هنوز «ارسال بازدیدها» را روشن نکرده‌اید. تا روشنش نکنید، هیچ بازدیدی از سایتتان ثبت نمی‌شود."
+
+#: includes/class-metricet-admin.php
+msgid "You log in to Metricet, confirm this site, and come straight back here. Steps 1 to 3 above happen on their own."
+msgstr "وارد متریکت می‌شوید، همین سایت را تأیید می‌کنید و مستقیم برمی‌گردید همین‌جا. قدم‌های ۱ تا ۳ خودشان انجام می‌شوند."
+
+#: includes/class-metricet-admin.php
+msgid "Your theme: Appearance → Theme File Editor → header.php (or the theme's \"custom code\" setting)."
+msgstr "قالب: نمایش ← ویرایشگر فایل پوسته ← header.php (یا تنظیم «کد سفارشی» خود قالب)."
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "Metricet %1$s is available (you have %2$s)."
+msgstr "نسخه‌ی %1$s متریکت آمده است (نسخه‌ی شما: %2$s)."
+
+#: includes/class-metricet-admin.php
+msgid "Automatic updates are on, so WordPress will install it by itself within a few hours."
+msgstr "به‌روزرسانی خودکار روشن است؛ وردپرس تا چند ساعت دیگر خودش نصبش می‌کند."
+
+#: includes/class-metricet-admin.php
+msgid "Your settings and numbers stay as they are."
+msgstr "تنظیمات و آمارتان همان‌طور می‌ماند."
+
+#: includes/class-metricet-admin.php
+msgid "Update now"
+msgstr "همین حالا به‌روزرسانی کن"
+
+#: includes/class-metricet-updater.php
+msgid "The Metricet update did not match its checksum, so it was not installed. Try again later."
+msgstr "فایل به‌روزرسانی متریکت با امضایش جور نبود، برای همین نصب نشد. بعداً دوباره امتحان کنید."
+
+#: includes/class-metricet-admin.php
+msgid "Metricet has paused: this site is on a new address."
+msgstr "متریکت متوقف شده است: این سایت روی آدرس تازه‌ای است."
+
+#: includes/class-metricet-admin.php
+#, php-format
+msgid "It was connected at %1$s and is now at %2$s. If this is a copy (staging, local, backup), its visits and orders must not mix with the real site, so nothing is sent until you choose."
+msgstr "این سایت روی %1$s وصل شده بود و الان روی %2$s است. اگر این یک کپی است (staging، لوکال یا پشتیبان)، بازدیدها و سفارش‌هایش نباید با سایت اصلی قاطی شود؛ برای همین تا شما انتخاب نکنید چیزی فرستاده نمی‌شود."
+
+#: includes/class-metricet-admin.php
+msgid "This is the real site now: keep tracking"
+msgstr "این همان سایت اصلی است: ردیابی ادامه پیدا کند"
+
+#: includes/class-metricet-admin.php
+msgid "This is a copy: disconnect it here only"
+msgstr "این یک کپی است: فقط همین‌جا قطع شود"
+
+#: includes/class-metricet-connect.php
+msgid "Got it: tracking goes on at this address."
+msgstr "باشد؛ ردیابی روی همین آدرس ادامه پیدا می‌کند."
+
+#: includes/class-metricet-connect.php
+msgid "This copy is no longer connected. Your real site keeps working as before."
+msgstr "این کپی دیگر وصل نیست. سایت اصلی‌تان مثل قبل کار می‌کند."
+
+#: includes/class-metricet-connect.php
+#, php-format
+msgid "Cleared the page cache of: %s."
+msgstr "کش صفحه‌های این افزونه‌ها پاک شد: %s."
+
+#: includes/class-metricet-connect.php
+msgid "If your site uses a cache or a CDN (Cloudflare, ArvanCloud), clear it so every page gets the change."
+msgstr "اگر سایتتان کش یا CDN (کلودفلر، ابر آروان) دارد، آن را پاک کنید تا همه‌ی صفحه‌ها تغییر را بگیرند."
