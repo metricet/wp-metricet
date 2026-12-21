@@ -1,5 +1,5 @@
 === Metricet ===
-Contributors: metricet
+Contributors: shahab96
 Tags: analytics, statistics, heatmap, session recording, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
@@ -74,7 +74,7 @@ Deactivating stops tracking and keeps the connection, so reactivating continues 
 
 = Does it work with my cookie banner? =
 
-Yes, if the banner supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/). The plugin then waits for consent to statistics cookies, stops when the visitor withdraws it, and sends orders of visitors who did not agree without anything about the buyer. Without the WP Consent API, visitors are tracked as soon as you turn tracking on, so check what the law asks of you.
+Yes, if the banner supports the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/). The visitor's browser then loads nothing from Metricet and sends nothing until the visitor agrees to statistics cookies, and stops when they withdraw it. The plugin sends orders of visitors who did not agree without anything about the buyer. Without the WP Consent API, visitors are tracked as soon as you turn tracking on, so check what the law asks of you.
 
 = Does it help with privacy requests? =
 
@@ -104,6 +104,10 @@ Administrators, and any roles you choose in Metricet → Settings.
 * Fixed: deleting the plugin now also removes its scheduled tasks and its data on WooCommerce orders, on every site of a network.
 * Fixed: a malformed cookie could cause a PHP warning at checkout.
 * Fixed: unusual characters in a product or category name could break the page on older WordPress versions.
+* Fixed: page addresses no longer include the key of an order.
+* Fixed: a finished order no longer counts as one more abandoned cart.
+* Fixed: a product or category with "&" in its name is counted under one name, not two.
+* Fixed: "Open in Metricet" opens your site's dashboard.
 * Fixed: the screens no longer keep loading forever when Metricet cannot be reached.
 
 = 1.0.1 =

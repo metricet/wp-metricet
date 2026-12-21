@@ -244,4 +244,44 @@ class OrdersTest extends WP_UnitTestCase {
 		$this->assertEquals( 50000, $commands[0][4] );
 		$this->assertStringContainsString( 'id="metricet-cart"', Metricet_Woo::cart_element() );
 	}
+
+	public function test_names_are_spelled_the_same_everywhere() {
+		$term  = wp_insert_term( 'Shoes & Bags', 'product_cat' );
+		$order = $this->order();
+		$id    = wc_get_product_id_by_sku( 'SAF-1' );
+		wp_set_object_terms( $id, array( $term['term_id'] ), 'product_cat' );
+		// How WordPress keeps a name typed by someone who may not write HTML.
+		wp_update_post(
+			array(
+				'ID'         => $id,
+				'post_title' => 'Salt &amp; Pepper',
+			)
+		);
+		foreach ( $order->get_items() as $item ) {
+			$item->set_name( 'Salt &amp; Pepper' );
+			$item->save();
+		}
+
+		$this->go_to( get_permalink( $id ) );
+		$this->assertSame( array( 'Salt & Pepper', 'Shoes & Bags' ), array_slice( ( new Metricet_Woo() )->page_commands( array() )[0], 2, 2 ) );
+		$this->go_to( get_term_link( $term['term_id'], 'product_cat' ) );
+		$this->assertSame( 'Shoes & Bags', ( new Metricet_Woo() )->page_commands( array() )[0][3] );
+
+		wc_load_cart();
+		WC()->cart->add_to_cart( $id );
+		$this->assertSame( array( 'Salt & Pepper', 'Shoes & Bags' ), array_slice( Metricet_Woo::cart()['items'][0], 1, 2 ) );
+		WC()->cart->empty_cart();
+
+		$sent = Metricet_Woo::payload( wc_get_order( $order->get_id() ) )['items'][0];
+		$this->assertSame( array( 'Salt & Pepper', 'Shoes & Bags' ), array( $sent['name'], $sent['category'] ) );
+	}
+
+	public function test_a_finished_order_is_not_an_emptied_cart() {
+		$this->go_to( home_url( '/' ) );
+		$forget = "sessionStorage.removeItem('metricet_cart')";
+		$this->assertStringNotContainsString( $forget, get_echo( array( new Metricet_Woo(), 'print_cart_sync' ) ) );
+
+		add_filter( 'woocommerce_is_order_received_page', '__return_true' );
+		$this->assertStringContainsString( $forget, get_echo( array( new Metricet_Woo(), 'print_cart_sync' ) ) );
+	}
 }

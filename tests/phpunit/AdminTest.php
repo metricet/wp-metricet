@@ -68,6 +68,19 @@ class AdminTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_links_lead_to_pages_the_panel_has() {
+		$html = get_echo( array( $this->admin, 'render_full' ) );
+		$this->assertStringContainsString( 'href="https://metricet.test/panel/sites"', $html, 'Where a key is made.' );
+
+		$this->connect();
+		$html = get_echo( array( $this->admin, 'render_settings' ) );
+		$this->assertStringContainsString( 'href="https://metricet.test/panel/matomo/dashboard?site_id=5"', $html, 'This very site, not the one last opened in the panel.' );
+		$this->assertStringNotContainsString( '/panel"', $html, 'There is no such page.' );
+
+		Metricet_Options::save_connection( array(), self::key() );
+		$this->assertSame( 'https://metricet.test/panel/dashboard', Metricet_Api_Client::panel_url() );
+	}
+
 	public function test_the_full_dashboard_is_only_framed_from_metricet() {
 		if ( ! class_exists( 'Metricet_Embed' ) ) {
 			$this->markTestSkipped( 'Not in this build.' );

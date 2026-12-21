@@ -274,7 +274,7 @@ class Metricet_Admin {
 			<div class="mtp-card mtp-pad">
 				<h2><?php esc_html_e( 'Your full dashboard is on metricet.com', 'metricet' ); ?></h2>
 				<p><?php esc_html_e( 'Audience, acquisition, behaviour, goals, ecommerce, heatmaps, session recordings, events, funnels and insight reports. It opens in a new tab; log in with your Metricet account if you are asked to.', 'metricet' ); ?></p>
-				<p><a class="mtp-btn mtp-btn-primary" href="<?php echo esc_url( Metricet_Api_Client::base() . '/panel' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open in Metricet', 'metricet' ); ?></a></p>
+				<p><a class="mtp-btn mtp-btn-primary" href="<?php echo esc_url( Metricet_Api_Client::panel_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open in Metricet', 'metricet' ); ?></a></p>
 			</div>
 			<?php
 		}
@@ -448,7 +448,7 @@ class Metricet_Admin {
 			),
 			array(
 				__( 'Log in to Metricet', 'metricet' ),
-				__( 'With your mobile number and a text-message code. No account yet? You sign up on the same page.', 'metricet' ),
+				__( 'With your mobile number or username. No account yet? You sign up on the same page.', 'metricet' ),
 				'<rect x="62" y="10" width="96" height="86" rx="12" class="f-surface"/><rect x="76" y="20" width="68" height="7" rx="3.5" class="f-line"/><rect x="74" y="36" width="72" height="14" rx="5" class="f-canvas"/><rect x="74" y="58" width="15" height="15" rx="4" class="f-soft"/><rect x="93" y="58" width="15" height="15" rx="4" class="f-soft"/><rect x="112" y="58" width="15" height="15" rx="4" class="f-soft"/><rect x="131" y="58" width="15" height="15" rx="4" class="f-canvas"/><rect x="74" y="79" width="72" height="10" rx="5" class="f-accent"/>',
 			),
 			array(
@@ -469,8 +469,8 @@ class Metricet_Admin {
 		);
 		$key_steps = array(
 			/* translators: %s: Metricet address */
-			sprintf( __( 'Log in to the Metricet panel at %s.', 'metricet' ), '<a href="' . esc_url( $base . '/panel' ) . '" target="_blank" rel="noopener" dir="ltr">' . esc_html( (string) wp_parse_url( $base, PHP_URL_HOST ) ) . '</a>' ),
-			esc_html__( 'Open "Sites" and press "Tracking code" next to this site. (No site for it yet? Add it there first.)', 'metricet' ),
+			sprintf( __( 'Log in to the Metricet panel at %s.', 'metricet' ), '<a href="' . esc_url( $base . '/panel/sites' ) . '" target="_blank" rel="noopener" dir="ltr">' . esc_html( (string) wp_parse_url( $base, PHP_URL_HOST ) ) . '</a>' ),
+			esc_html__( 'Open "My sites" ("Edit sites" in the menu) and press "Install code" next to this site. (No site for it yet? Add it there first.)', 'metricet' ),
 			esc_html__( 'At the bottom of that page, in "WordPress plugin", press "Create plugin key".', 'metricet' ),
 			esc_html__( 'Copy the key (it starts with mtk_), paste it below and press "Connect with this key".', 'metricet' ),
 		);
@@ -506,7 +506,7 @@ class Metricet_Admin {
 						<?php wp_nonce_field( 'metricet_connect' ); ?>
 						<?php submit_button( __( 'Connect to Metricet', 'metricet' ), 'mtp-btn mtp-btn-primary mtp-btn-lg hero', 'submit', false ); ?>
 					</form>
-					<p class="mtp-hint"><?php esc_html_e( 'No account? You sign up on the same page with your mobile number.', 'metricet' ); ?></p>
+					<p class="mtp-hint"><?php esc_html_e( 'No account? You sign up on the same page.', 'metricet' ); ?></p>
 				</div>
 				<div class="mtp-card mtp-pad mtp-way">
 					<span class="mtp-way-tag"><?php esc_html_e( 'Way 2 · with a connection key', 'metricet' ); ?></span>
@@ -795,7 +795,7 @@ class Metricet_Admin {
 				?>
 				<span class="mtp-spacer"></span>
 				<?php if ( $connected ) : ?>
-					<a class="mtp-btn mtp-btn-ghost" href="<?php echo esc_url( Metricet_Api_Client::base() . '/panel' ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><?php esc_html_e( 'Open in Metricet', 'metricet' ); ?></a>
+					<a class="mtp-btn mtp-btn-ghost" href="<?php echo esc_url( Metricet_Api_Client::panel_url() ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><?php esc_html_e( 'Open in Metricet', 'metricet' ); ?></a>
 				<?php endif; ?>
 			</div>
 			<?php if ( $connected && $tab ) : ?>

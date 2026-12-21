@@ -41,7 +41,7 @@
 			"@putenv METRICET_TEST_CONSENT=1",
 			"phpunit"
 		],
-		"test:js": "node --test tests/js/calendar.test.js",
+		"test:js": "node --test tests/js/*.test.js",
 		"dist": "bash bin/build-zip.sh --target=wporg",
 		"gate": [
 			"@lint",

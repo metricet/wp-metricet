@@ -95,12 +95,12 @@ class Metricet_Woo {
 		if ( function_exists( 'is_product' ) && is_product() ) {
 			$product = function_exists( 'wc_get_product' ) ? wc_get_product( get_queried_object_id() ) : null;
 			if ( $product ) {
-				$commands[] = array( 'setEcommerceView', self::sku( $product ), $product->get_name(), self::category( $product->get_id() ), Metricet_Currency::to_toman( $product->get_price() ) );
+				$commands[] = array( 'setEcommerceView', self::sku( $product ), self::plain( $product->get_name() ), self::category( $product->get_id() ), Metricet_Currency::to_toman( $product->get_price() ) );
 			}
 		} elseif ( function_exists( 'is_product_category' ) && is_product_category() ) {
 			$term = get_queried_object();
 			if ( $term && isset( $term->name ) ) {
-				$commands[] = array( 'setEcommerceView', false, false, $term->name );
+				$commands[] = array( 'setEcommerceView', false, false, self::plain( $term->name ) );
 			}
 		} elseif ( function_exists( 'is_checkout' ) && is_checkout() && ! ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) ) {
 			$cart       = self::cart();
@@ -129,7 +129,7 @@ class Metricet_Woo {
 				continue;
 			}
 			$qty            = max( 1, (int) $line['quantity'] );
-			$out['items'][] = array( self::sku( $product ), $product->get_name(), self::category( $product->get_parent_id() ? $product->get_parent_id() : $product->get_id() ), Metricet_Currency::to_toman( (float) $line['line_total'] / $qty ), $qty );
+			$out['items'][] = array( self::sku( $product ), self::plain( $product->get_name() ), self::category( $product->get_parent_id() ? $product->get_parent_id() : $product->get_id() ), Metricet_Currency::to_toman( (float) $line['line_total'] / $qty ), $qty );
 		}
 		$out['total'] = Metricet_Currency::to_toman( WC()->cart->get_cart_contents_total() );
 		return $out;
@@ -162,8 +162,10 @@ class Metricet_Woo {
 			return;
 		}
 		echo self::cart_element(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr in cart_element().
+		// The order emptied the cart, not the buyer: reported, it would count as one more abandoned cart.
+		$bought = function_exists( 'is_order_received_page' ) && is_order_received_page();
 		wp_print_inline_script_tag(
-			self::cart_script(),
+			( $bought ? "try{sessionStorage.removeItem('metricet_cart');}catch(e){}" : '' ) . self::cart_script(),
 			array(
 				'id'               => 'metricet-cart-sync',
 				'data-no-optimize' => '1',
@@ -278,7 +280,7 @@ class Metricet_Woo {
 			$qty     = max( 1, (int) $item->get_quantity() );
 			$items[] = array(
 				'sku'      => $product ? self::sku( $product ) : (string) $item->get_product_id(),
-				'name'     => (string) $item->get_name(),
+				'name'     => self::plain( $item->get_name() ),
 				'category' => self::category( (int) $item->get_product_id() ),
 				'price'    => Metricet_Currency::to_toman( (float) $item->get_total() / $qty, $currency ),
 				'quantity' => $qty,
@@ -330,6 +332,16 @@ class Metricet_Woo {
 	 */
 	private static function category( $product_id ) {
 		$terms = get_the_terms( (int) $product_id, 'product_cat' );
-		return is_array( $terms ) && $terms ? (string) reset( $terms )->name : '';
+		return is_array( $terms ) && $terms ? self::plain( reset( $terms )->name ) : '';
+	}
+
+	/**
+	 * A name as people read it. WordPress keeps "Shoes & Bags" as
+	 * "Shoes &amp; Bags"; sent like that, it counts as another category.
+	 *
+	 * @param string $name Product or category name.
+	 */
+	private static function plain( $name ) {
+		return html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' );
 	}
 }

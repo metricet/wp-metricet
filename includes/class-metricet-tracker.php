@@ -95,11 +95,13 @@ class Metricet_Tracker {
 		$user = Metricet_Identity::current();
 
 		return array_merge(
-			// Nothing is sent and no cookie is set until Metricet_Privacy::consent_script() says yes.
+			// Nothing is loaded or sent and no cookie is set until Metricet_Privacy::consent_script() says yes.
 			Metricet_Privacy::has_consent_api() ? array( array( 'requireConsent' ) ) : array(),
 			'' !== $user ? array( array( 'setUserId', $user ) ) : array(),
 			array_values( array_filter( $extra, 'is_array' ) ),
 			array(
+				// ?key= opens an order (name, address) or resets a password: not in a page address, nor in a referrer.
+				array( 'setExcludedQueryParams', array( 'key' ) ),
 				array( 'trackPageView' ),
 				array( 'enableLinkTracking' ),
 				array( 'alwaysUseSendBeacon' ),
@@ -117,16 +119,13 @@ class Metricet_Tracker {
 		foreach ( self::commands() as $command ) {
 			$js .= '_paq.push(' . wp_json_encode( array_values( $command ), JSON_HEX_TAG ) . ");\n";
 		}
-		if ( Metricet_Privacy::has_consent_api() ) {
-			$js .= Metricet_Privacy::consent_script() . "\n";
-		}
-		$js .= '(function(){var u=' . wp_json_encode( $base, JSON_HEX_TAG ) . ";\n"
+		$load = '(function(){var u=' . wp_json_encode( $base, JSON_HEX_TAG ) . ";\n"
 			. "_paq.push(['setTrackerUrl', u+'matomo.php']);\n"
 			. '_paq.push([\'setSiteId\', ' . wp_json_encode( (string) (int) $c['matomo_site_id'] ) . "]);\n"
 			. "var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];\n"
 			. "g.async=true; g.defer=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);})();";
 
-		return $js;
+		return $js . ( Metricet_Privacy::has_consent_api() ? Metricet_Privacy::consent_script( $load ) : $load );
 	}
 
 	/**

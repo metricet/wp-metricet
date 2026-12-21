@@ -112,12 +112,19 @@ class TrackerTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( '<', Metricet_Tracker::script() );
 	}
 
+	public function test_order_keys_stay_out_of_page_addresses() {
+		$this->connect();
+		$this->assertContains( array( 'setExcludedQueryParams', array( 'key' ) ), Metricet_Tracker::commands() );
+	}
+
 	public function test_consent_commands_follow_the_consent_api() {
 		$this->connect();
 		$first = Metricet_Tracker::commands()[0];
 		if ( Metricet_Privacy::has_consent_api() ) {
 			$this->assertSame( array( 'requireConsent' ), $first, 'Must come before anything is sent.' );
-			$this->assertStringContainsString( 'window.metricetConsent', $this->printed() );
+			$js = $this->printed();
+			$this->assertStringContainsString( 'window.metricetConsent', $js );
+			$this->assertStringContainsString( 'loaded=true;(function(){var u=', $js, 'Loading matomo.js is a request too: only after a yes.' );
 		} else {
 			$this->assertNotSame( array( 'requireConsent' ), $first, 'Nobody would ever give it.' );
 			$this->assertStringNotContainsString( 'metricetConsent=', $this->printed() );

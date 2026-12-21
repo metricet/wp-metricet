@@ -68,6 +68,18 @@ class ConnectTest extends WP_UnitTestCase {
 		$this->assertFalse( Metricet_Options::is_connected() );
 	}
 
+	public function test_a_refused_code_says_what_to_do() {
+		set_transient(
+			'metricet_connect_' . get_current_user_id(),
+			array(
+				'state'    => 'right',
+				'verifier' => 'v',
+			)
+		);
+		$this->answers = array( 'connect/exchange' => array( 400, array( 'error' => 'invalid_request' ) ) );
+		$this->assertStringContainsString( 'Connect to Metricet', $this->connect->finish( 'code', 'right' )->get_error_message() );
+	}
+
 	public function test_a_key_is_checked_before_it_is_saved() {
 		$this->assertSame( 'metricet_key_format', $this->connect->connect_with_key( 'mtk_short' )->get_error_code() );
 		$this->assertSame( array(), $this->requests );

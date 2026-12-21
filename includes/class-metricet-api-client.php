@@ -68,6 +68,12 @@ class Metricet_Api_Client {
 		return self::base() . '/' . ltrim( $path, '/' );
 	}
 
+	/** This site's dashboard in the Metricet panel. */
+	public static function panel_url() {
+		$c = Metricet_Options::connection();
+		return self::url( empty( $c['site_id'] ) ? 'panel/dashboard' : 'panel/matomo/dashboard?site_id=' . (int) $c['site_id'] );
+	}
+
 	/**
 	 * GET /status, cached.
 	 *

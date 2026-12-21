@@ -48,14 +48,18 @@ class Metricet_Privacy {
 
 	/**
 	 * The browser's side of consent. Decided there and not in PHP, so a page
-	 * from a page cache follows the visitor who opens it. The tracker holds
-	 * every request (requireConsent) until this says yes.
+	 * from a page cache follows the visitor who opens it. Matomo's script is
+	 * loaded only after a yes: loading it is a request too, and when it runs
+	 * before it hears the yes it deletes the visitor's cookies, which makes
+	 * every page a new visitor.
 	 *
+	 * @param string $load JavaScript that loads the tracker.
 	 * @return string JavaScript.
 	 */
-	public static function consent_script() {
-		return "window.metricetConsent=function(){return typeof window.wp_has_consent==='function'&&window.wp_has_consent('" . self::CATEGORY . "');};\n"
-			. "(function(){var given=false;function sync(){var ok=window.metricetConsent();if(ok===given)return;given=ok;window._paq.push([ok?'setConsentGiven':'forgetConsentGiven']);}\n"
+	public static function consent_script( $load ) {
+		// waitfor_consent_hook: the banner is still finding out which rules apply to this visitor.
+		return "window.metricetConsent=function(){return !(window.waitfor_consent_hook&&!window.wp_consent_type)&&typeof window.wp_has_consent==='function'&&window.wp_has_consent('" . self::CATEGORY . "');};\n"
+			. "(function(){var given=false,loaded=false;function sync(){var ok=window.metricetConsent();if(ok===given)return;given=ok;window._paq.push([ok?'setConsentGiven':'forgetConsentGiven']);if(ok&&!loaded){loaded=true;" . $load . "}}\n"
 			. "document.addEventListener('DOMContentLoaded',sync);['wp_listen_for_consent_change','wp_consent_type_defined'].forEach(function(n){document.addEventListener(n,function(){setTimeout(sync,0);});});})();";
 	}
 

@@ -131,13 +131,15 @@ class Metricet_Connect {
 		$saved = get_transient( self::state_key() );
 		delete_transient( self::state_key() );
 
+		$expired = new WP_Error( 'metricet_state', __( 'The connection link expired or did not come from this site. Please press "Connect to Metricet" again.', 'metricet' ) );
 		if ( ! is_array( $saved ) || empty( $saved['state'] ) || ! hash_equals( (string) $saved['state'], (string) $state ) ) {
-			return new WP_Error( 'metricet_state', __( 'The connection link expired or did not come from this site. Please press "Connect to Metricet" again.', 'metricet' ) );
+			return $expired;
 		}
 
 		$result = Metricet_Api_Client::exchange( $code, $saved['verifier'] );
 		if ( is_wp_error( $result ) ) {
-			return $result;
+			// Metricet refuses a code that is used, old or made up.
+			return 'metricet_bad_request' === $result->get_error_code() ? $expired : $result;
 		}
 		if ( empty( $result['plugin_key'] ) ) {
 			return new WP_Error( 'metricet_exchange', __( 'Metricet did not return a key. Please try again.', 'metricet' ) );

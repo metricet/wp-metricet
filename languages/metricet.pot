@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T07:57:52+00:00\n"
+"POT-Creation-Date: 2026-12-21T08:49:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: metricet\n"
@@ -18,8 +18,8 @@ msgstr ""
 #. Author of the plugin
 #: metricet.php
 #: includes/class-metricet-admin.php:59
-#: includes/class-metricet-admin.php:791
-#: includes/class-metricet-admin.php:806
+#: includes/class-metricet-admin.php:787
+#: includes/class-metricet-admin.php:802
 #: includes/class-metricet-dashboard-widget.php:34
 msgid "Metricet"
 msgstr ""
@@ -40,1017 +40,1017 @@ msgid "https://www.metricet.com"
 msgstr ""
 
 #: includes/class-metricet-admin.php:60
-#: includes/class-metricet-admin.php:781
+#: includes/class-metricet-admin.php:777
 #: includes/class-metricet-dashboard-widget.php:59
 msgid "Summary"
 msgstr ""
 
 #: includes/class-metricet-admin.php:61
-#: includes/class-metricet-admin.php:782
-#: includes/class-metricet-admin.php:911
+#: includes/class-metricet-admin.php:778
+#: includes/class-metricet-admin.php:907
 #: includes/class-metricet-dashboard-widget.php:60
 msgid "Full dashboard"
 msgstr ""
 
 #: includes/class-metricet-admin.php:62
-#: includes/class-metricet-admin.php:783
+#: includes/class-metricet-admin.php:779
 #: includes/class-metricet-plugin.php:85
 msgid "Settings"
 msgstr ""
 
-#: includes/class-metricet-admin.php:138
+#: includes/class-metricet-admin.php:134
 #: includes/class-metricet-health.php:150
 msgid "Metricet has paused: this site is on a new address."
 msgstr ""
 
 #. translators: 1: address when connected, 2: address now
-#: includes/class-metricet-admin.php:142
+#: includes/class-metricet-admin.php:138
 #, php-format
 msgid "It was connected at %1$s and is now at %2$s. If this is a copy (staging, local, backup), its visits and orders must not mix with the real site, so nothing is sent until you choose."
 msgstr ""
 
-#: includes/class-metricet-admin.php:147
+#: includes/class-metricet-admin.php:143
 msgid "This is the real site now: keep tracking"
 msgstr ""
 
-#: includes/class-metricet-admin.php:148
+#: includes/class-metricet-admin.php:144
 msgid "This is a copy: disconnect it here only"
 msgstr ""
 
-#: includes/class-metricet-admin.php:164
+#: includes/class-metricet-admin.php:160
 msgid "Metricet is connected but is not collecting anything yet."
 msgstr ""
 
-#: includes/class-metricet-admin.php:165
+#: includes/class-metricet-admin.php:161
 msgid "You have not turned on \"Send visits\". Until you do, no visit to your site is recorded."
 msgstr ""
 
-#: includes/class-metricet-admin.php:167
-#: includes/class-metricet-admin.php:464
+#: includes/class-metricet-admin.php:163
+#: includes/class-metricet-admin.php:460
 msgid "Turn on \"Send visits\""
 msgstr ""
 
-#: includes/class-metricet-admin.php:173
+#: includes/class-metricet-admin.php:169
 msgid "An older copy of the Metricet code is still on your site."
 msgstr ""
 
-#: includes/class-metricet-admin.php:174
+#: includes/class-metricet-admin.php:170
 msgid "The plugin waits until you remove it, so no visit is counted twice. Your numbers are safe meanwhile."
 msgstr ""
 
-#: includes/class-metricet-admin.php:176
+#: includes/class-metricet-admin.php:172
 msgid "Show me how"
 msgstr ""
 
-#: includes/class-metricet-admin.php:192
+#: includes/class-metricet-admin.php:188
 msgid "Metricet summary"
 msgstr ""
 
-#: includes/class-metricet-admin.php:196
+#: includes/class-metricet-admin.php:192
 msgid "Date range"
 msgstr ""
 
-#: includes/class-metricet-admin.php:197
+#: includes/class-metricet-admin.php:193
 msgid "Today"
 msgstr ""
 
-#: includes/class-metricet-admin.php:198
+#: includes/class-metricet-admin.php:194
 msgid "Last 7 days"
 msgstr ""
 
-#: includes/class-metricet-admin.php:199
+#: includes/class-metricet-admin.php:195
 msgid "Last 30 days"
 msgstr ""
 
-#: includes/class-metricet-admin.php:200
+#: includes/class-metricet-admin.php:196
 msgid "Last 90 days"
 msgstr ""
 
-#: includes/class-metricet-admin.php:201
-#: includes/class-metricet-admin.php:203
-#: includes/class-metricet-admin.php:971
+#: includes/class-metricet-admin.php:197
+#: includes/class-metricet-admin.php:199
+#: includes/class-metricet-admin.php:967
 msgid "Custom range"
 msgstr ""
 
-#: includes/class-metricet-admin.php:204
+#: includes/class-metricet-admin.php:200
 msgid "on the site right now"
 msgstr ""
 
-#: includes/class-metricet-admin.php:206
+#: includes/class-metricet-admin.php:202
 msgid "Get the latest numbers"
 msgstr ""
 
-#: includes/class-metricet-admin.php:206
+#: includes/class-metricet-admin.php:202
 msgid "Refresh"
 msgstr ""
 
-#: includes/class-metricet-admin.php:218
-#: includes/class-metricet-admin.php:219
+#: includes/class-metricet-admin.php:214
+#: includes/class-metricet-admin.php:215
 msgid "Visits over time"
 msgstr ""
 
-#: includes/class-metricet-admin.php:219
+#: includes/class-metricet-admin.php:215
 msgid "Each point is one day; for Today, one hour. The solid line is visits (each time someone comes to the site); the dashed line is visitors (different people). Move the pointer over the chart to see the details."
 msgstr ""
 
-#: includes/class-metricet-admin.php:220
-#: includes/class-metricet-admin.php:893
+#: includes/class-metricet-admin.php:216
+#: includes/class-metricet-admin.php:889
 msgid "Visits"
 msgstr ""
 
-#: includes/class-metricet-admin.php:220
-#: includes/class-metricet-admin.php:894
+#: includes/class-metricet-admin.php:216
+#: includes/class-metricet-admin.php:890
 msgid "Visitors"
 msgstr ""
 
-#: includes/class-metricet-admin.php:227
+#: includes/class-metricet-admin.php:223
 msgid "Where visitors come from"
 msgstr ""
 
-#: includes/class-metricet-admin.php:228
+#: includes/class-metricet-admin.php:224
 msgid "How visitors reached the site. \"Direct\" means they typed the address or came from somewhere that does not pass it on, like Telegram."
 msgstr ""
 
-#: includes/class-metricet-admin.php:228
+#: includes/class-metricet-admin.php:224
 msgid "Sources"
 msgstr ""
 
-#: includes/class-metricet-admin.php:229
+#: includes/class-metricet-admin.php:225
 msgid "share of visits"
 msgstr ""
 
-#: includes/class-metricet-admin.php:233
+#: includes/class-metricet-admin.php:229
 msgid "Most visited pages"
 msgstr ""
 
-#: includes/class-metricet-admin.php:234
+#: includes/class-metricet-admin.php:230
 msgid "Pages with the most visits in this period."
 msgstr ""
 
-#: includes/class-metricet-admin.php:234
+#: includes/class-metricet-admin.php:230
 msgid "Pages"
 msgstr ""
 
-#: includes/class-metricet-admin.php:235
+#: includes/class-metricet-admin.php:231
 msgid "visits"
 msgstr ""
 
-#: includes/class-metricet-admin.php:243
+#: includes/class-metricet-admin.php:239
 msgid "See exactly where your visitors click"
 msgstr ""
 
-#: includes/class-metricet-admin.php:244
+#: includes/class-metricet-admin.php:240
 msgid "Heatmaps, session recordings, a 90-day range and smart reports come with Metricet premium."
 msgstr ""
 
-#: includes/class-metricet-admin.php:247
+#: includes/class-metricet-admin.php:243
 msgid "See the plans"
 msgstr ""
 
-#: includes/class-metricet-admin.php:248
+#: includes/class-metricet-admin.php:244
 msgid "Close"
 msgstr ""
 
-#: includes/class-metricet-admin.php:253
+#: includes/class-metricet-admin.php:249
 msgid "Open the full dashboard"
 msgstr ""
 
-#: includes/class-metricet-admin.php:254
+#: includes/class-metricet-admin.php:250
 msgid "Refresh plan status"
 msgstr ""
 
-#: includes/class-metricet-admin.php:270
+#: includes/class-metricet-admin.php:266
 #: includes/class-metricet-embed.php:73
 msgid "Metricet dashboard"
 msgstr ""
 
-#: includes/class-metricet-admin.php:279
+#: includes/class-metricet-admin.php:275
 msgid "Your full dashboard is on metricet.com"
 msgstr ""
 
-#: includes/class-metricet-admin.php:280
+#: includes/class-metricet-admin.php:276
 msgid "Audience, acquisition, behaviour, goals, ecommerce, heatmaps, session recordings, events, funnels and insight reports. It opens in a new tab; log in with your Metricet account if you are asked to."
 msgstr ""
 
-#: includes/class-metricet-admin.php:281
-#: includes/class-metricet-admin.php:802
+#: includes/class-metricet-admin.php:277
+#: includes/class-metricet-admin.php:798
 msgid "Open in Metricet"
 msgstr ""
 
-#: includes/class-metricet-admin.php:293
-#: includes/class-metricet-admin.php:567
-#: includes/class-metricet-admin.php:688
-#: includes/class-metricet-connect.php:314
+#: includes/class-metricet-admin.php:289
+#: includes/class-metricet-admin.php:563
+#: includes/class-metricet-admin.php:684
+#: includes/class-metricet-connect.php:316
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-metricet-admin.php:302
+#: includes/class-metricet-admin.php:298
 msgid "Metricet settings"
 msgstr ""
 
-#: includes/class-metricet-admin.php:308
+#: includes/class-metricet-admin.php:304
 msgid "Tracking"
 msgstr ""
 
-#: includes/class-metricet-admin.php:314
+#: includes/class-metricet-admin.php:310
 msgid "Send this site's visits to Metricet"
 msgstr ""
 
-#: includes/class-metricet-admin.php:315
+#: includes/class-metricet-admin.php:311
 msgid "When on, a small script on your pages sends page views (address, referrer, device, approximate location) to Metricet. Nothing is sent before you turn this on."
 msgstr ""
 
-#: includes/class-metricet-admin.php:316
-#: includes/class-metricet-admin.php:556
+#: includes/class-metricet-admin.php:312
+#: includes/class-metricet-admin.php:552
 msgid "Privacy policy"
 msgstr ""
 
-#: includes/class-metricet-admin.php:317
+#: includes/class-metricet-admin.php:313
 msgid "Did you add the Metricet code to this site before, by hand or with Google Tag Manager?"
 msgstr ""
 
-#: includes/class-metricet-admin.php:318
+#: includes/class-metricet-admin.php:314
 msgid "Remove that copy: the plugin adds the code itself from now on, and your past numbers stay. A copy in the theme is found on its own; one in Google Tag Manager cannot be seen from here, so turn that tag off in Tag Manager."
 msgstr ""
 
-#: includes/class-metricet-admin.php:322
-#: includes/class-metricet-admin.php:397
+#: includes/class-metricet-admin.php:318
+#: includes/class-metricet-admin.php:393
 msgid "Save"
 msgstr ""
 
-#: includes/class-metricet-admin.php:326
+#: includes/class-metricet-admin.php:322
 msgid "An older copy of the Metricet code is on your site"
 msgstr ""
 
-#: includes/class-metricet-admin.php:327
+#: includes/class-metricet-admin.php:323
 msgid "Until you remove it, the plugin does not add its own code, so no visit is counted twice. That copy keeps counting meanwhile: nothing is lost, and your past numbers stay. Where to look:"
 msgstr ""
 
-#: includes/class-metricet-admin.php:329
+#: includes/class-metricet-admin.php:325
 msgid "A header/footer plugin (Insert Headers and Footers, WPCode, Head & Footer Code…): delete the Metricet code there."
 msgstr ""
 
-#: includes/class-metricet-admin.php:330
+#: includes/class-metricet-admin.php:326
 msgid "Your theme: Appearance → Theme File Editor → header.php (or the theme's \"custom code\" setting)."
 msgstr ""
 
-#: includes/class-metricet-admin.php:331
+#: includes/class-metricet-admin.php:327
 msgid "Google Tag Manager: turn off the Metricet tag."
 msgstr ""
 
-#: includes/class-metricet-admin.php:332
+#: includes/class-metricet-admin.php:328
 msgid "Then clear your site's cache and press \"Check again\"."
 msgstr ""
 
-#: includes/class-metricet-admin.php:337
-#: includes/class-metricet-admin.php:408
+#: includes/class-metricet-admin.php:333
+#: includes/class-metricet-admin.php:404
 msgid "Check again"
 msgstr ""
 
-#: includes/class-metricet-admin.php:343
+#: includes/class-metricet-admin.php:339
 msgid "Heatmaps"
 msgstr ""
 
-#: includes/class-metricet-admin.php:343
-#: includes/class-metricet-admin.php:350
-#: includes/class-metricet-admin.php:837
-#: includes/class-metricet-admin.php:904
+#: includes/class-metricet-admin.php:339
+#: includes/class-metricet-admin.php:346
+#: includes/class-metricet-admin.php:833
+#: includes/class-metricet-admin.php:900
 msgid "Premium"
 msgstr ""
 
-#: includes/class-metricet-admin.php:344
+#: includes/class-metricet-admin.php:340
 msgid "Where visitors click and how far they scroll on each page, in colour."
 msgstr ""
 
-#: includes/class-metricet-admin.php:350
+#: includes/class-metricet-admin.php:346
 msgid "Session recordings"
 msgstr ""
 
-#: includes/class-metricet-admin.php:351
+#: includes/class-metricet-admin.php:347
 msgid "Watch a visit like a video. Passwords and payment fields are never recorded."
 msgstr ""
 
-#: includes/class-metricet-admin.php:359
+#: includes/class-metricet-admin.php:355
 msgid "Who is counted and who can see the numbers"
 msgstr ""
 
-#: includes/class-metricet-admin.php:363
-#: includes/class-metricet-admin.php:365
+#: includes/class-metricet-admin.php:359
+#: includes/class-metricet-admin.php:361
 msgid "Do not track these roles"
 msgstr ""
 
-#: includes/class-metricet-admin.php:364
+#: includes/class-metricet-admin.php:360
 msgid "Your own visits and your team's would skew the numbers. Logged-in users with these roles are not counted."
 msgstr ""
 
-#: includes/class-metricet-admin.php:370
-#: includes/class-metricet-admin.php:371
+#: includes/class-metricet-admin.php:366
+#: includes/class-metricet-admin.php:367
 msgid "Can see Metricet (besides administrators)"
 msgstr ""
 
-#: includes/class-metricet-admin.php:383
+#: includes/class-metricet-admin.php:379
 msgid "Store prices are in"
 msgstr ""
 
-#: includes/class-metricet-admin.php:384
+#: includes/class-metricet-admin.php:380
 msgid "Sales are shown in Metricet in toman. Change this only if the automatic choice is wrong, for example when your prices are in toman but WooCommerce is set to rial."
 msgstr ""
 
 #. translators: %s: currency unit detected from WooCommerce, e.g. "Rial"
-#: includes/class-metricet-admin.php:389
+#: includes/class-metricet-admin.php:385
 #, php-format
 msgid "Automatic (%s)"
 msgstr ""
 
-#: includes/class-metricet-admin.php:404
+#: includes/class-metricet-admin.php:400
 msgid "Health"
 msgstr ""
 
-#: includes/class-metricet-admin.php:405
+#: includes/class-metricet-admin.php:401
 msgid "Metricet checks that the tracking code is on your pages and that visits are arriving."
 msgstr ""
 
-#: includes/class-metricet-admin.php:412
+#: includes/class-metricet-admin.php:408
 msgid "Connection"
 msgstr ""
 
-#: includes/class-metricet-admin.php:414
+#: includes/class-metricet-admin.php:410
 msgid "Status"
 msgstr ""
 
-#: includes/class-metricet-admin.php:414
+#: includes/class-metricet-admin.php:410
 msgid "Connected"
 msgstr ""
 
-#: includes/class-metricet-admin.php:415
+#: includes/class-metricet-admin.php:411
 msgid "Site"
 msgstr ""
 
-#: includes/class-metricet-admin.php:416
+#: includes/class-metricet-admin.php:412
 msgid "Connected since"
 msgstr ""
 
-#: includes/class-metricet-admin.php:417
+#: includes/class-metricet-admin.php:413
 msgid "Plan"
 msgstr ""
 
-#: includes/class-metricet-admin.php:419
+#: includes/class-metricet-admin.php:415
 msgid "Support"
 msgstr ""
 
-#: includes/class-metricet-admin.php:423
-#: includes/class-metricet-admin.php:428
+#: includes/class-metricet-admin.php:419
+#: includes/class-metricet-admin.php:424
 msgid "Disconnect"
 msgstr ""
 
-#: includes/class-metricet-admin.php:424
+#: includes/class-metricet-admin.php:420
 msgid "Visits stop being recorded. Numbers already in Metricet stay there."
 msgstr ""
 
-#: includes/class-metricet-admin.php:425
+#: includes/class-metricet-admin.php:421
 msgid "Disconnect from Metricet? Visits will stop being recorded."
 msgstr ""
 
-#: includes/class-metricet-admin.php:440
-#: includes/class-metricet-admin.php:511
+#: includes/class-metricet-admin.php:436
+#: includes/class-metricet-admin.php:507
 #: includes/class-metricet-dashboard-widget.php:44
 msgid "Connect to Metricet"
 msgstr ""
 
-#: includes/class-metricet-admin.php:442
+#: includes/class-metricet-admin.php:438
 msgid "An administrator needs to connect this site to Metricet first."
 msgstr ""
 
-#: includes/class-metricet-admin.php:449
+#: includes/class-metricet-admin.php:445
 msgid "Click \"Connect to Metricet\""
 msgstr ""
 
-#: includes/class-metricet-admin.php:450
+#: includes/class-metricet-admin.php:446
 msgid "The button just below. You go to the Metricet page in this same tab."
 msgstr ""
 
-#: includes/class-metricet-admin.php:454
+#: includes/class-metricet-admin.php:450
 msgid "Log in to Metricet"
 msgstr ""
 
-#: includes/class-metricet-admin.php:455
-msgid "With your mobile number and a text-message code. No account yet? You sign up on the same page."
+#: includes/class-metricet-admin.php:451
+msgid "With your mobile number or username. No account yet? You sign up on the same page."
 msgstr ""
 
-#: includes/class-metricet-admin.php:459
+#: includes/class-metricet-admin.php:455
 msgid "Confirm or create this site"
 msgstr ""
 
-#: includes/class-metricet-admin.php:460
+#: includes/class-metricet-admin.php:456
 msgid "If this site is already in your Metricet account, confirm it and its past numbers stay. If not, it is created for you."
 msgstr ""
 
-#: includes/class-metricet-admin.php:465
+#: includes/class-metricet-admin.php:461
 msgid "Back here, on the settings page. Until you do, nothing is collected: this is your permission."
 msgstr ""
 
-#: includes/class-metricet-admin.php:469
+#: includes/class-metricet-admin.php:465
 msgid "See your numbers here"
 msgstr ""
 
-#: includes/class-metricet-admin.php:470
+#: includes/class-metricet-admin.php:466
 msgid "A few minutes later the first visits show up in this dashboard."
 msgstr ""
 
 #. translators: %s: Metricet address
-#: includes/class-metricet-admin.php:476
+#: includes/class-metricet-admin.php:472
 #, php-format
 msgid "Log in to the Metricet panel at %s."
 msgstr ""
 
-#: includes/class-metricet-admin.php:477
-msgid "Open \"Sites\" and press \"Tracking code\" next to this site. (No site for it yet? Add it there first.)"
+#: includes/class-metricet-admin.php:473
+msgid "Open \"My sites\" (\"Edit sites\" in the menu) and press \"Install code\" next to this site. (No site for it yet? Add it there first.)"
 msgstr ""
 
-#: includes/class-metricet-admin.php:478
+#: includes/class-metricet-admin.php:474
 msgid "At the bottom of that page, in \"WordPress plugin\", press \"Create plugin key\"."
 msgstr ""
 
-#: includes/class-metricet-admin.php:479
+#: includes/class-metricet-admin.php:475
 msgid "Copy the key (it starts with mtk_), paste it below and press \"Connect with this key\"."
 msgstr ""
 
-#: includes/class-metricet-admin.php:484
+#: includes/class-metricet-admin.php:480
 msgid "This site was disconnected from Metricet (the key was removed in the Metricet panel, or the site was deleted), so visits are not being recorded."
 msgstr ""
 
-#: includes/class-metricet-admin.php:488
+#: includes/class-metricet-admin.php:484
 msgid "Connect this WordPress to Metricet"
 msgstr ""
 
-#: includes/class-metricet-admin.php:489
+#: includes/class-metricet-admin.php:485
 msgid "Five short steps, about a minute. This is the whole way:"
 msgstr ""
 
-#: includes/class-metricet-admin.php:502
+#: includes/class-metricet-admin.php:498
 msgid "Two ways to connect; pick one"
 msgstr ""
 
-#: includes/class-metricet-admin.php:505
+#: includes/class-metricet-admin.php:501
 msgid "Way 1 · recommended"
 msgstr ""
 
-#: includes/class-metricet-admin.php:506
+#: includes/class-metricet-admin.php:502
 msgid "Connect with one click"
 msgstr ""
 
-#: includes/class-metricet-admin.php:507
+#: includes/class-metricet-admin.php:503
 msgid "You log in to Metricet, confirm this site, and come straight back here. Steps 1 to 3 above happen on their own."
 msgstr ""
 
-#: includes/class-metricet-admin.php:513
-msgid "No account? You sign up on the same page with your mobile number."
+#: includes/class-metricet-admin.php:509
+msgid "No account? You sign up on the same page."
 msgstr ""
 
-#: includes/class-metricet-admin.php:516
+#: includes/class-metricet-admin.php:512
 msgid "Way 2 · with a connection key"
 msgstr ""
 
-#: includes/class-metricet-admin.php:517
+#: includes/class-metricet-admin.php:513
 msgid "Bring a key from your Metricet panel"
 msgstr ""
 
-#: includes/class-metricet-admin.php:518
+#: includes/class-metricet-admin.php:514
 msgid "Useful if the button does not work for you, or someone else manages your Metricet account."
 msgstr ""
 
-#: includes/class-metricet-admin.php:541
+#: includes/class-metricet-admin.php:537
 msgid "Plugin key from the Metricet panel (tracking code page)"
 msgstr ""
 
-#: includes/class-metricet-admin.php:543
+#: includes/class-metricet-admin.php:539
 msgid "Connect with this key"
 msgstr ""
 
-#: includes/class-metricet-admin.php:550
+#: includes/class-metricet-admin.php:546
 msgid "Need more help?"
 msgstr ""
 
-#: includes/class-metricet-admin.php:551
+#: includes/class-metricet-admin.php:547
 msgid "Tell us where you are stuck and we will walk you through it."
 msgstr ""
 
-#: includes/class-metricet-admin.php:553
+#: includes/class-metricet-admin.php:549
 msgid "Contact Metricet"
 msgstr ""
 
-#: includes/class-metricet-admin.php:555
+#: includes/class-metricet-admin.php:551
 msgid "Metricet is an external service: connecting sends this site's address to metricet.com."
 msgstr ""
 
-#: includes/class-metricet-admin.php:586
+#: includes/class-metricet-admin.php:582
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-metricet-admin.php:684
+#: includes/class-metricet-admin.php:680
 msgid "Your session expired. Reload the page."
 msgstr ""
 
-#: includes/class-metricet-admin.php:694
-#: includes/class-metricet-api-client.php:291
+#: includes/class-metricet-admin.php:690
+#: includes/class-metricet-api-client.php:297
 #: includes/class-metricet-health.php:146
 msgid "This site is not connected to Metricet yet."
 msgstr ""
 
 #. translators: 1: plan name, 2: days
-#: includes/class-metricet-admin.php:838
-#: includes/class-metricet-admin.php:946
+#: includes/class-metricet-admin.php:834
+#: includes/class-metricet-admin.php:942
 #, php-format
 msgid "%1$s · %2$s days left"
 msgstr ""
 
-#: includes/class-metricet-admin.php:841
-#: includes/class-metricet-admin.php:903
+#: includes/class-metricet-admin.php:837
+#: includes/class-metricet-admin.php:899
 msgid "Free plan"
 msgstr ""
 
-#: includes/class-metricet-admin.php:845
-#: includes/class-metricet-admin.php:948
+#: includes/class-metricet-admin.php:841
+#: includes/class-metricet-admin.php:944
 msgid "Renew"
 msgstr ""
 
-#: includes/class-metricet-admin.php:845
-#: includes/class-metricet-admin.php:947
+#: includes/class-metricet-admin.php:841
+#: includes/class-metricet-admin.php:943
 msgid "Buy premium"
 msgstr ""
 
-#: includes/class-metricet-admin.php:869
-#: includes/class-metricet-admin.php:920
+#: includes/class-metricet-admin.php:865
+#: includes/class-metricet-admin.php:916
 msgid "What does this mean?"
 msgstr ""
 
-#: includes/class-metricet-admin.php:869
-#: includes/class-metricet-admin.php:921
+#: includes/class-metricet-admin.php:865
+#: includes/class-metricet-admin.php:917
 msgctxt "help button"
 msgid "?"
 msgstr ""
 
-#: includes/class-metricet-admin.php:895
+#: includes/class-metricet-admin.php:891
 msgid "Page views"
 msgstr ""
 
-#: includes/class-metricet-admin.php:896
+#: includes/class-metricet-admin.php:892
 msgid "Online now"
 msgstr ""
 
-#: includes/class-metricet-admin.php:897
+#: includes/class-metricet-admin.php:893
 msgid "Bounce rate"
 msgstr ""
 
-#: includes/class-metricet-admin.php:898
+#: includes/class-metricet-admin.php:894
 msgid "Avg. visit"
 msgstr ""
 
-#: includes/class-metricet-admin.php:899
+#: includes/class-metricet-admin.php:895
 msgid "vs. previous period"
 msgstr ""
 
-#: includes/class-metricet-admin.php:900
+#: includes/class-metricet-admin.php:896
 msgid "No visits yet."
 msgstr ""
 
-#: includes/class-metricet-admin.php:901
+#: includes/class-metricet-admin.php:897
 msgid "Metricet is not answering; showing the last numbers we have."
 msgstr ""
 
-#: includes/class-metricet-admin.php:902
+#: includes/class-metricet-admin.php:898
 msgid "Could not load numbers from Metricet."
 msgstr ""
 
 #. translators: 1: page views used today, 2: daily limit
-#: includes/class-metricet-admin.php:906
+#: includes/class-metricet-admin.php:902
 #, php-format
 msgid "%1$s of %2$s visits today"
 msgstr ""
 
-#: includes/class-metricet-admin.php:907
+#: includes/class-metricet-admin.php:903
 msgid "No visit limit"
 msgstr ""
 
-#: includes/class-metricet-admin.php:908
+#: includes/class-metricet-admin.php:904
 msgid "Today's free limit is reached; new visits are not recorded until tomorrow."
 msgstr ""
 
-#: includes/class-metricet-admin.php:909
+#: includes/class-metricet-admin.php:905
 msgid "Upgrade"
 msgstr ""
 
-#: includes/class-metricet-admin.php:910
+#: includes/class-metricet-admin.php:906
 msgid "Premium feature"
 msgstr ""
 
-#: includes/class-metricet-admin.php:912
+#: includes/class-metricet-admin.php:908
 #: includes/class-metricet-dashboard-widget.php:42
 msgid "Connect this site to Metricet to see its numbers here."
 msgstr ""
 
-#: includes/class-metricet-admin.php:913
+#: includes/class-metricet-admin.php:909
 #: includes/class-metricet-plugin.php:85
 msgid "Connect"
 msgstr ""
 
 #. translators: %s: minutes until the change reaches the site
-#: includes/class-metricet-admin.php:915
+#: includes/class-metricet-admin.php:911
 #, php-format
 msgid "Saved. It can take up to %s minutes to apply on your site."
 msgstr ""
 
 #. translators: %s: date and time of the last check
-#: includes/class-metricet-admin.php:917
+#: includes/class-metricet-admin.php:913
 #, php-format
 msgid "Last checked: %s"
 msgstr ""
 
-#: includes/class-metricet-admin.php:918
+#: includes/class-metricet-admin.php:914
 msgid "Heatmaps and session recordings are part of Metricet premium."
 msgstr ""
 
-#: includes/class-metricet-admin.php:919
+#: includes/class-metricet-admin.php:915
 msgid "Plan status updated."
 msgstr ""
 
-#: includes/class-metricet-admin.php:922
+#: includes/class-metricet-admin.php:918
 msgid "Each time someone comes to the site is one visit, however many pages they see. Coming back after 30 minutes of nothing starts a new visit."
 msgstr ""
 
-#: includes/class-metricet-admin.php:923
+#: includes/class-metricet-admin.php:919
 msgid "Different people (strictly: different browsers). Someone who comes three times is one visitor and three visits."
 msgstr ""
 
-#: includes/class-metricet-admin.php:924
+#: includes/class-metricet-admin.php:920
 msgid "All pages opened. Many pages per visit means people look around your site."
 msgstr ""
 
-#: includes/class-metricet-admin.php:925
+#: includes/class-metricet-admin.php:921
 msgid "Visits that saw one page and left. Lower is better; under 50% is good for a shop."
 msgstr ""
 
-#: includes/class-metricet-admin.php:926
+#: includes/class-metricet-admin.php:922
 msgid "The free plan records a set number of page views a day. After that, new visits are not recorded until tomorrow."
 msgstr ""
 
 #. translators: %s: the number in the previous period
-#: includes/class-metricet-admin.php:928
+#: includes/class-metricet-admin.php:924
 #, php-format
 msgid "Previous period: %s"
 msgstr ""
 
 #. translators: %s: page views per visit, e.g. 2.7
-#: includes/class-metricet-admin.php:930
+#: includes/class-metricet-admin.php:926
 #, php-format
 msgid "%s pages per visit"
 msgstr ""
 
 #. translators: %s: average visit length, mm:ss
-#: includes/class-metricet-admin.php:932
+#: includes/class-metricet-admin.php:928
 #, php-format
 msgid "Average visit %s"
 msgstr ""
 
-#: includes/class-metricet-admin.php:933
+#: includes/class-metricet-admin.php:929
 msgid "right now"
 msgstr ""
 
-#: includes/class-metricet-admin.php:934
+#: includes/class-metricet-admin.php:930
 msgid "vs. the day before"
 msgstr ""
 
-#: includes/class-metricet-admin.php:935
+#: includes/class-metricet-admin.php:931
 msgid "The day-by-day chart starts from the 7-day range."
 msgstr ""
 
-#: includes/class-metricet-admin.php:936
+#: includes/class-metricet-admin.php:932
 msgid "Visits per day"
 msgstr ""
 
 #. translators: 1: number of visits, 2: share, e.g. 42%
-#: includes/class-metricet-admin.php:938
+#: includes/class-metricet-admin.php:934
 #, php-format
 msgid "%1$s visits, %2$s of all"
 msgstr ""
 
 #. translators: 1: first day, 2: last day
-#: includes/class-metricet-admin.php:940
+#: includes/class-metricet-admin.php:936
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
 #. translators: %s: time
-#: includes/class-metricet-admin.php:942
+#: includes/class-metricet-admin.php:938
 #, php-format
 msgid "Updated at %s"
 msgstr ""
 
 #. translators: %s: days left
-#: includes/class-metricet-admin.php:944
+#: includes/class-metricet-admin.php:940
 #, php-format
 msgid "Premium, %s days left"
 msgstr ""
 
-#: includes/class-metricet-admin.php:949
+#: includes/class-metricet-admin.php:945
 msgid "Everything works"
 msgstr ""
 
-#: includes/class-metricet-admin.php:950
+#: includes/class-metricet-admin.php:946
 msgid "No visits yet"
 msgstr ""
 
-#: includes/class-metricet-admin.php:951
+#: includes/class-metricet-admin.php:947
 msgid "Tracking is off"
 msgstr ""
 
-#: includes/class-metricet-admin.php:952
+#: includes/class-metricet-admin.php:948
 msgid "Today's free limit is reached"
 msgstr ""
 
-#: includes/class-metricet-admin.php:953
+#: includes/class-metricet-admin.php:949
 msgid "Could not check right now"
 msgstr ""
 
-#: includes/class-metricet-admin.php:954
+#: includes/class-metricet-admin.php:950
 msgid "Visits have stopped"
 msgstr ""
 
-#: includes/class-metricet-admin.php:955
+#: includes/class-metricet-admin.php:951
 msgid "The tracking code is on the page twice"
 msgstr ""
 
-#: includes/class-metricet-admin.php:956
+#: includes/class-metricet-admin.php:952
 msgid "The tracking code is on your home page"
 msgstr ""
 
-#: includes/class-metricet-admin.php:957
+#: includes/class-metricet-admin.php:953
 msgid "The tracking code was not found on your home page (clear your cache)"
 msgstr ""
 
-#: includes/class-metricet-admin.php:958
+#: includes/class-metricet-admin.php:954
 msgid "Another copy of the code is in your theme"
 msgstr ""
 
-#: includes/class-metricet-admin.php:959
+#: includes/class-metricet-admin.php:955
 msgid "WordPress could not open your home page to check it"
 msgstr ""
 
 #. translators: %s: date and time
-#: includes/class-metricet-admin.php:961
+#: includes/class-metricet-admin.php:957
 #, php-format
 msgid "Last visit: %s"
 msgstr ""
 
-#: includes/class-metricet-admin.php:962
+#: includes/class-metricet-admin.php:958
 msgid "Previous month"
 msgstr ""
 
-#: includes/class-metricet-admin.php:963
+#: includes/class-metricet-admin.php:959
 msgid "Next month"
 msgstr ""
 
-#: includes/class-metricet-admin.php:964
+#: includes/class-metricet-admin.php:960
 msgid "This month"
 msgstr ""
 
-#: includes/class-metricet-admin.php:965
+#: includes/class-metricet-admin.php:961
 msgid "Last month"
 msgstr ""
 
-#: includes/class-metricet-admin.php:966
+#: includes/class-metricet-admin.php:962
 msgid "Pick the first day"
 msgstr ""
 
-#: includes/class-metricet-admin.php:967
+#: includes/class-metricet-admin.php:963
 msgid "Now pick the last day"
 msgstr ""
 
-#: includes/class-metricet-admin.php:968
+#: includes/class-metricet-admin.php:964
 msgid "A range can be at most one year"
 msgstr ""
 
-#: includes/class-metricet-admin.php:969
+#: includes/class-metricet-admin.php:965
 msgid "Apply"
 msgstr ""
 
-#: includes/class-metricet-admin.php:970
+#: includes/class-metricet-admin.php:966
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-metricet-admin.php:972
+#: includes/class-metricet-admin.php:968
 msgid "vs. the hour before"
 msgstr ""
 
-#: includes/class-metricet-admin.php:973
+#: includes/class-metricet-admin.php:969
 msgid "vs. the week before"
 msgstr ""
 
-#: includes/class-metricet-admin.php:974
+#: includes/class-metricet-admin.php:970
 msgid "The hourly chart fills in as the day goes on."
 msgstr ""
 
-#: includes/class-metricet-admin.php:975
+#: includes/class-metricet-admin.php:971
 msgid "refreshed a moment ago; showing that copy"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Farvardin"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Ordibehesht"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Khordad"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Tir"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Mordad"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Shahrivar"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Mehr"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Aban"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Azar"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Dey"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Bahman"
 msgstr ""
 
-#: includes/class-metricet-admin.php:976
+#: includes/class-metricet-admin.php:972
 msgctxt "Jalali month"
 msgid "Esfand"
 msgstr ""
 
-#: includes/class-metricet-admin.php:977
+#: includes/class-metricet-admin.php:973
 msgctxt "weekday, short"
 msgid "Su"
 msgstr ""
 
-#: includes/class-metricet-admin.php:977
+#: includes/class-metricet-admin.php:973
 msgctxt "weekday, short"
 msgid "Mo"
 msgstr ""
 
-#: includes/class-metricet-admin.php:977
+#: includes/class-metricet-admin.php:973
 msgctxt "weekday, short"
 msgid "Tu"
 msgstr ""
 
-#: includes/class-metricet-admin.php:977
+#: includes/class-metricet-admin.php:973
 msgctxt "weekday, short"
 msgid "We"
 msgstr ""
 
-#: includes/class-metricet-admin.php:977
+#: includes/class-metricet-admin.php:973
 msgctxt "weekday, short"
 msgid "Th"
 msgstr ""
 
-#: includes/class-metricet-admin.php:977
+#: includes/class-metricet-admin.php:973
 msgctxt "weekday, short"
 msgid "Fr"
 msgstr ""
 
-#: includes/class-metricet-admin.php:977
+#: includes/class-metricet-admin.php:973
 msgctxt "weekday, short"
 msgid "Sa"
 msgstr ""
 
-#: includes/class-metricet-api-client.php:97
+#: includes/class-metricet-api-client.php:103
 msgid "Choose a start and an end date."
 msgstr ""
 
-#: includes/class-metricet-api-client.php:325
-#: includes/class-metricet-api-client.php:359
+#: includes/class-metricet-api-client.php:331
+#: includes/class-metricet-api-client.php:365
 msgid "Metricet could not be reached. Please try again in a few minutes."
 msgstr ""
 
-#: includes/class-metricet-api-client.php:340
+#: includes/class-metricet-api-client.php:346
 msgid "This site was disconnected from Metricet. Please connect again."
 msgstr ""
 
-#: includes/class-metricet-api-client.php:343
+#: includes/class-metricet-api-client.php:349
 msgid "The WordPress plugin is not open for your Metricet account yet. Contact Metricet to try it."
 msgstr ""
 
 #. translators: %s: the domain the key belongs to
-#: includes/class-metricet-api-client.php:349
+#: includes/class-metricet-api-client.php:355
 #, php-format
 msgid "This key belongs to another site (%s). Make a key for this site in the Metricet panel, or use \"Connect to Metricet\"."
 msgstr ""
 
-#: includes/class-metricet-api-client.php:353
+#: includes/class-metricet-api-client.php:359
 msgid "This needs a Metricet premium plan."
 msgstr ""
 
-#: includes/class-metricet-api-client.php:356
+#: includes/class-metricet-api-client.php:362
 msgid "Too many requests to Metricet. Please wait a minute."
 msgstr ""
 
-#: includes/class-metricet-api-client.php:364
+#: includes/class-metricet-api-client.php:370
 msgid "Metricet did not accept the request."
 msgstr ""
 
-#: includes/class-metricet-connect.php:135
+#: includes/class-metricet-connect.php:134
 msgid "The connection link expired or did not come from this site. Please press \"Connect to Metricet\" again."
 msgstr ""
 
-#: includes/class-metricet-connect.php:143
+#: includes/class-metricet-connect.php:145
 msgid "Metricet did not return a key. Please try again."
 msgstr ""
 
-#: includes/class-metricet-connect.php:166
+#: includes/class-metricet-connect.php:168
 msgid "Connected to Metricet. Tracking is on."
 msgstr ""
 
-#: includes/class-metricet-connect.php:167
+#: includes/class-metricet-connect.php:169
 msgid "Connected to Metricet. One last step: turn tracking on below."
 msgstr ""
 
-#: includes/class-metricet-connect.php:193
+#: includes/class-metricet-connect.php:195
 msgid "That does not look like a Metricet plugin key. It starts with mtk_ and is 40 characters long."
 msgstr ""
 
-#: includes/class-metricet-connect.php:201
+#: includes/class-metricet-connect.php:203
 msgid "Metricet did not accept this key. Make a new one in the Metricet panel and try again."
 msgstr ""
 
-#: includes/class-metricet-connect.php:218
+#: includes/class-metricet-connect.php:220
 msgid "WordPress could not open your home page to check it. Try again in a minute."
 msgstr ""
 
-#: includes/class-metricet-connect.php:220
+#: includes/class-metricet-connect.php:222
 msgid "The older copy of the code is still on your home page. If you removed it, clear your site's cache and check again."
 msgstr ""
 
-#: includes/class-metricet-connect.php:222
+#: includes/class-metricet-connect.php:224
 msgid "The older copy is gone. The plugin now adds the code itself; nothing was lost."
 msgstr ""
 
-#: includes/class-metricet-connect.php:241
+#: includes/class-metricet-connect.php:243
 msgid "Tracking is on, but an older copy of the Metricet code is still on your site. Remove it as shown below; until then visits are counted by that copy."
 msgstr ""
 
-#: includes/class-metricet-connect.php:245
+#: includes/class-metricet-connect.php:247
 msgid "Tracking is on. Visits will show in Metricet within a few minutes."
 msgstr ""
 
-#: includes/class-metricet-connect.php:245
+#: includes/class-metricet-connect.php:247
 msgid "Tracking is off."
 msgstr ""
 
-#: includes/class-metricet-connect.php:256
+#: includes/class-metricet-connect.php:258
 msgid "Got it: tracking goes on at this address."
 msgstr ""
 
-#: includes/class-metricet-connect.php:270
+#: includes/class-metricet-connect.php:272
 msgid "This copy is no longer connected. Your real site keeps working as before."
 msgstr ""
 
 #. translators: %s: cache plugin names, comma-separated
-#: includes/class-metricet-connect.php:283
+#: includes/class-metricet-connect.php:285
 #, php-format
 msgid "Cleared the page cache of: %s."
 msgstr ""
 
-#: includes/class-metricet-connect.php:285
+#: includes/class-metricet-connect.php:287
 msgid "If your site uses a cache or a CDN (Cloudflare, ArvanCloud), clear it so every page gets the change."
 msgstr ""
 
-#: includes/class-metricet-connect.php:302
+#: includes/class-metricet-connect.php:304
 msgid "Disconnected from Metricet. Tracking is off."
 msgstr ""
 
@@ -1074,76 +1074,76 @@ msgstr ""
 msgid "The dashboard could not be opened."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:69
+#: includes/class-metricet-privacy.php:73
 msgid "13 months"
 msgstr ""
 
-#: includes/class-metricet-privacy.php:69
+#: includes/class-metricet-privacy.php:73
 msgid "Recognises a returning visitor by a random id."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:69
+#: includes/class-metricet-privacy.php:73
 msgid "A random visitor id"
 msgstr ""
 
-#: includes/class-metricet-privacy.php:70
+#: includes/class-metricet-privacy.php:74
 msgid "30 minutes"
 msgstr ""
 
-#: includes/class-metricet-privacy.php:70
+#: includes/class-metricet-privacy.php:74
 msgid "Keeps the pages of one visit together."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:78
+#: includes/class-metricet-privacy.php:82
 msgid "We use Metricet to see how our site is used. When you open a page, your browser sends Metricet the page address and title, the page you came from, your browser, device, screen size and language, and a random visitor id kept in a cookie. Metricet works out your approximate location from your IP address."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:79
+#: includes/class-metricet-privacy.php:83
 msgid "If you are logged in, an id made from your account number is sent as well. It does not contain your name or e-mail address."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:80
+#: includes/class-metricet-privacy.php:84
 msgid "If heatmaps or session recordings are on, your clicks, scrolling and movements on the page are sent too."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:83
+#: includes/class-metricet-privacy.php:87
 msgid "When you buy something, our server sends Metricet the order number, the items and amounts, the time, and, to connect the order to your visit, your IP address, your browser and an id made from your account, e-mail address or phone number. Your name, address, e-mail address and phone number themselves are not sent."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:85
+#: includes/class-metricet-privacy.php:89
 msgid "Change this text to match how you use Metricet: whether you ask for consent, and whether heatmaps and session recordings are on."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:89
+#: includes/class-metricet-privacy.php:93
 msgid "Metricet privacy policy"
 msgstr ""
 
-#: includes/class-metricet-privacy.php:102
+#: includes/class-metricet-privacy.php:106
 msgid "Metricet visitor id"
 msgstr ""
 
-#: includes/class-metricet-privacy.php:103
+#: includes/class-metricet-privacy.php:107
 msgid "Metricet buyer id"
 msgstr ""
 
-#: includes/class-metricet-updater.php:265
+#: includes/class-metricet-updater.php:266
 msgid "The Metricet update did not match its checksum, so it was not installed. Try again later."
 msgstr ""
 
 #. translators: 1: new version, 2: installed version
-#: includes/class-metricet-updater.php:309
+#: includes/class-metricet-updater.php:311
 #, php-format
 msgid "Metricet %1$s is available (you have %2$s)."
 msgstr ""
 
-#: includes/class-metricet-updater.php:310
+#: includes/class-metricet-updater.php:312
 msgid "Automatic updates are on, so WordPress will install it by itself within a few hours."
 msgstr ""
 
-#: includes/class-metricet-updater.php:310
+#: includes/class-metricet-updater.php:312
 msgid "Your settings and numbers stay as they are."
 msgstr ""
 
-#: includes/class-metricet-updater.php:313
+#: includes/class-metricet-updater.php:315
 msgid "Update now"
 msgstr ""
