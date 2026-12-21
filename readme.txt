@@ -1,5 +1,5 @@
 === Metricet ===
-Contributors: shahab96
+Contributors: shahab-safari
 Tags: analytics, statistics, heatmap, session recording, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
