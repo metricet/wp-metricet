@@ -64,7 +64,7 @@ class Metricet_Privacy {
 	}
 
 	/**
-	 * Tells consent plugins which cookies the tracker sets.
+	 * Tells consent plugins what the tracker keeps in the browser.
 	 */
 	public function describe_cookies() {
 		if ( ! function_exists( 'wp_add_cookie_info' ) ) {
@@ -72,6 +72,9 @@ class Metricet_Privacy {
 		}
 		wp_add_cookie_info( '_pk_id.*', 'Metricet', self::CATEGORY, __( '13 months', 'metricet' ), __( 'Recognises a returning visitor by a random id.', 'metricet' ), __( 'A random visitor id', 'metricet' ) );
 		wp_add_cookie_info( '_pk_ses.*', 'Metricet', self::CATEGORY, __( '30 minutes', 'metricet' ), __( 'Keeps the pages of one visit together.', 'metricet' ), '' );
+		wp_add_cookie_info( '_pk_ref.*', 'Metricet', self::CATEGORY, __( '6 months', 'metricet' ), __( 'Remembers which site or campaign the visitor came from.', 'metricet' ), '' );
+		wp_add_cookie_info( 'mtm_consent_removed', 'Metricet', 'functional', __( '30 years, or the longest the browser allows', 'metricet' ), __( 'Remembers that the visitor withdrew consent.', 'metricet' ), '' );
+		wp_add_cookie_info( 'metricet_*', 'Metricet', self::CATEGORY, __( 'Until the browser data is cleared', 'metricet' ), __( 'Recognises a returning visitor by a random id, and keeps what is not sent yet.', 'metricet' ), __( 'A random visitor id', 'metricet' ), false, false, 'LOCALSTORAGE' );
 	}
 
 	/**
@@ -79,9 +82,9 @@ class Metricet_Privacy {
 	 */
 	public function policy_text() {
 		$paragraphs = array(
-			__( 'We use Metricet to see how our site is used. When you open a page, your browser sends Metricet the page address and title, the page you came from, your browser, device, screen size and language, and a random visitor id kept in a cookie. Metricet works out your approximate location from your IP address.', 'metricet' ),
+			__( 'We use Metricet to see how our site is used. When you open a page, your browser sends Metricet the page address and title, the page you came from, your browser, device, screen size and language, and random visitor ids kept in a cookie and in the storage of your browser. Metricet works out your approximate location from your IP address.', 'metricet' ),
 			__( 'If you are logged in, an id made from your account number is sent as well. It does not contain your name or e-mail address.', 'metricet' ),
-			__( 'If heatmaps or session recordings are on, your clicks, scrolling and movements on the page are sent too.', 'metricet' ),
+			__( 'If heatmaps or session recordings are on, your clicks, scrolling and movements on the page are sent too, with what the page shows and what you type on it, except passwords.', 'metricet' ),
 		);
 		if ( Metricet_Woo::woo_active() ) {
 			$paragraphs[] = __( 'When you buy something, our server sends Metricet the order number, the items and amounts, the time, and, to connect the order to your visit, your IP address, your browser and an id made from your account, e-mail address or phone number. Your name, address, e-mail address and phone number themselves are not sent.', 'metricet' );

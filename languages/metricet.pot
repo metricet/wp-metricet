@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T11:58:46+00:00\n"
+"POT-Creation-Date: 2026-12-21T12:41:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: metricet\n"
@@ -327,7 +327,7 @@ msgid "Session recordings"
 msgstr ""
 
 #: includes/class-metricet-admin.php:352
-msgid "Watch a visit like a video. Passwords and payment fields are never recorded."
+msgid "Watch a visit like a video. Passwords are hidden; anything else visitors type on the page can be seen."
 msgstr ""
 
 #: includes/class-metricet-admin.php:360
@@ -1087,6 +1087,7 @@ msgid "Recognises a returning visitor by a random id."
 msgstr ""
 
 #: includes/class-metricet-privacy.php:73
+#: includes/class-metricet-privacy.php:77
 msgid "A random visitor id"
 msgstr ""
 
@@ -1098,35 +1099,59 @@ msgstr ""
 msgid "Keeps the pages of one visit together."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:82
-msgid "We use Metricet to see how our site is used. When you open a page, your browser sends Metricet the page address and title, the page you came from, your browser, device, screen size and language, and a random visitor id kept in a cookie. Metricet works out your approximate location from your IP address."
+#: includes/class-metricet-privacy.php:75
+msgid "6 months"
 msgstr ""
 
-#: includes/class-metricet-privacy.php:83
+#: includes/class-metricet-privacy.php:75
+msgid "Remembers which site or campaign the visitor came from."
+msgstr ""
+
+#: includes/class-metricet-privacy.php:76
+msgid "30 years, or the longest the browser allows"
+msgstr ""
+
+#: includes/class-metricet-privacy.php:76
+msgid "Remembers that the visitor withdrew consent."
+msgstr ""
+
+#: includes/class-metricet-privacy.php:77
+msgid "Until the browser data is cleared"
+msgstr ""
+
+#: includes/class-metricet-privacy.php:77
+msgid "Recognises a returning visitor by a random id, and keeps what is not sent yet."
+msgstr ""
+
+#: includes/class-metricet-privacy.php:85
+msgid "We use Metricet to see how our site is used. When you open a page, your browser sends Metricet the page address and title, the page you came from, your browser, device, screen size and language, and random visitor ids kept in a cookie and in the storage of your browser. Metricet works out your approximate location from your IP address."
+msgstr ""
+
+#: includes/class-metricet-privacy.php:86
 msgid "If you are logged in, an id made from your account number is sent as well. It does not contain your name or e-mail address."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:84
-msgid "If heatmaps or session recordings are on, your clicks, scrolling and movements on the page are sent too."
+#: includes/class-metricet-privacy.php:87
+msgid "If heatmaps or session recordings are on, your clicks, scrolling and movements on the page are sent too, with what the page shows and what you type on it, except passwords."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:87
+#: includes/class-metricet-privacy.php:90
 msgid "When you buy something, our server sends Metricet the order number, the items and amounts, the time, and, to connect the order to your visit, your IP address, your browser and an id made from your account, e-mail address or phone number. Your name, address, e-mail address and phone number themselves are not sent."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:89
+#: includes/class-metricet-privacy.php:92
 msgid "Change this text to match how you use Metricet: whether you ask for consent, and whether heatmaps and session recordings are on."
 msgstr ""
 
-#: includes/class-metricet-privacy.php:93
+#: includes/class-metricet-privacy.php:96
 msgid "Metricet privacy policy"
 msgstr ""
 
-#: includes/class-metricet-privacy.php:106
+#: includes/class-metricet-privacy.php:109
 msgid "Metricet visitor id"
 msgstr ""
 
-#: includes/class-metricet-privacy.php:107
+#: includes/class-metricet-privacy.php:110
 msgid "Metricet buyer id"
 msgstr ""
 

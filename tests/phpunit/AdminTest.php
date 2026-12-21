@@ -76,6 +76,7 @@ class AdminTest extends WP_UnitTestCase {
 		$html = get_echo( array( $this->admin, 'render_settings' ) );
 		$this->assertStringContainsString( 'href="https://metricet.test/panel/matomo/dashboard?site_id=5"', $html, 'This very site, not the one last opened in the panel.' );
 		$this->assertStringNotContainsString( '/panel"', $html, 'There is no such page.' );
+		$this->assertStringContainsString( 'href="https://wp.metricet.com/support/"', $html, 'Help in English.' );
 
 		Metricet_Options::save_connection( array(), self::key() );
 		$this->assertSame( 'https://metricet.test/panel/dashboard', Metricet_Api_Client::panel_url() );
@@ -157,6 +158,32 @@ class AdminTest extends WP_UnitTestCase {
 		do_action( 'admin_init' );
 		$texts = wp_list_pluck( WP_Privacy_Policy_Content::get_suggested_policy_text(), 'policy_text', 'plugin_name' );
 		$this->assertStringContainsString( 'https://wp.metricet.com/privacy/', $texts['Metricet'] );
+		$this->assertStringContainsString( 'storage', $texts['Metricet'], 'Funnels keep a second id there.' );
+		$this->assertStringContainsString( 'what you type on it, except passwords', $texts['Metricet'] );
+	}
+
+	/**
+	 * Metricet's recorder hides passwords only.
+	 */
+	public function test_nothing_promises_that_payment_fields_are_not_recorded() {
+		$this->connect();
+		$html = get_echo( array( $this->admin, 'render_settings' ) );
+		$this->assertStringContainsString( 'Passwords are hidden', $html );
+		$this->assertStringNotContainsString( 'payment fields', $html );
+	}
+
+	public function test_consent_plugins_hear_about_everything_kept_in_the_browser() {
+		if ( ! function_exists( 'wp_get_cookie_info' ) ) {
+			$this->markTestSkipped( 'Needs the WP Consent API.' );
+		}
+		( new Metricet_Privacy() )->describe_cookies();
+		$kept = wp_get_cookie_info();
+		$this->assertSame( 'LOCALSTORAGE', $kept['metricet_*']['type'] );
+		$this->assertSame( Metricet_Privacy::CATEGORY, $kept['metricet_*']['category'] );
+		foreach ( array( '_pk_id.*', '_pk_ses.*', '_pk_ref.*', 'mtm_consent_removed' ) as $cookie ) {
+			$this->assertArrayHasKey( $cookie, $kept );
+		}
+		$this->assertSame( 'functional', $kept['mtm_consent_removed']['category'], 'Set by a refusal, so it cannot need a yes.' );
 	}
 
 	public function test_the_logo_is_the_one_of_metricet() {
@@ -216,8 +243,13 @@ class AdminTest extends WP_UnitTestCase {
 		set_site_transient(
 			Metricet_Updater::CACHE,
 			array(
-				'version'   => '9.9.9',
-				'changelog' => array( 'en' => array( '<script>new' ) ),
+				'version'      => '9.9.9',
+				'package'      => 'https://metricet.test/m.zip',
+				'requires'     => '6.0',
+				'requires_php' => '7.4',
+				'tested'       => '6.9',
+				'released'     => '2026-12-21',
+				'changelog'    => array( 'en' => array( '<script>new' ) ),
 			)
 		);
 		$offer = array( Metricet_Updater::plugin_file() => (object) array( 'new_version' => '9.9.9' ) );
@@ -231,6 +263,8 @@ class AdminTest extends WP_UnitTestCase {
 		$ours  = $shown( $admin, 'toplevel_page_metricet' );
 		$this->assertStringContainsString( '9.9.9', $ours );
 		$this->assertStringContainsString( '&lt;script&gt;new', $ours );
+		$details = ( new Metricet_Updater() )->details( false, 'plugin_information', (object) array( 'slug' => 'metricet' ) );
+		$this->assertSame( 'https://wp.metricet.com/', $details->homepage );
 		$this->assertSame( '', $shown( $admin, 'dashboard' ) );
 		$this->assertSame( '', $shown( self::factory()->user->create( array( 'role' => 'editor' ) ), 'toplevel_page_metricet' ) );
 	}
