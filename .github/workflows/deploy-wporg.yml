@@ -22,6 +22,8 @@ jobs:
     needs: ci
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      SLUG: metricet
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - run: sudo apt-get install -y -qq gettext subversion rsync
@@ -38,12 +40,22 @@ jobs:
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # v2.3.0
+      # Until the plugin is approved there is no folder to send it to.
+      - name: Only if WordPress.org has the plugin
+        id: check
+        run: |
+          status="$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' "https://plugins.svn.wordpress.org/$SLUG/")"
+          case "$status" in
+            200) echo "send=yes" >> "$GITHUB_OUTPUT" ;;
+            404) echo "::notice::Nothing sent. WordPress.org has not approved $SLUG yet." ;;
+            *) echo "::error::WordPress.org answered $status."; exit 1 ;;
+          esac
+      - if: steps.check.outputs.send == 'yes'
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # v2.3.0
         with:
           dry-run: ${{ github.event_name != 'release' }}
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: metricet
           VERSION: ${{ steps.version.outputs.version }}
           BUILD_DIR: dist/wporg/metricet
