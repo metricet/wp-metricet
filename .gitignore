@@ -4,6 +4,7 @@
 /node_modules/
 .phpunit.result.cache
 /tests/.wordpress/
-# Owner checklist, local only
+# Owner checklists, local only
 /WHAT-I-NEED-FROM-YOU.md
+/METRICET-PANEL-FIXES.md
 /.playwright-mcp/
