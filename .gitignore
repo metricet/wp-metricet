@@ -1,1 +1,9 @@
 .DS_Store
+/vendor/
+/dist/
+/node_modules/
+.phpunit.result.cache
+/tests/.wordpress/
+# Owner checklist, local only
+/WHAT-I-NEED-FROM-YOU.md
+/.playwright-mcp/

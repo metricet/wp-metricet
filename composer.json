@@ -1,0 +1,62 @@
+{
+	"name": "metricet/metricet-wordpress",
+	"description": "Metricet for WordPress: development tools. The plugin itself has no Composer dependencies.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4"
+	},
+	"require-dev": {
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"php-stubs/woocommerce-stubs": "^9.0 || ^10.0",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"phpstan/phpstan": "^2.1",
+		"phpunit/phpunit": "^9.6",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"wp-coding-standards/wpcs": "^3.1",
+		"wp-phpunit/wp-phpunit": "^6.0 || ^7.0",
+		"yoast/phpunit-polyfills": "^2.0 || ^3.0 || ^4.0"
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"analyse": "phpstan analyse --memory-limit=1G",
+		"test": [
+			"@test:single",
+			"@test:network",
+			"@test:consent",
+			"@test:js"
+		],
+		"test:single": [
+			"@putenv WP_MULTISITE=0",
+			"@putenv METRICET_TEST_CONSENT=0",
+			"phpunit"
+		],
+		"test:network": [
+			"@putenv WP_MULTISITE=1",
+			"@putenv METRICET_TEST_CONSENT=0",
+			"phpunit"
+		],
+		"test:consent": [
+			"@putenv WP_MULTISITE=0",
+			"@putenv METRICET_TEST_CONSENT=1",
+			"phpunit"
+		],
+		"test:js": "node --test tests/js/calendar.test.js",
+		"dist": "bash bin/build-zip.sh --target=wporg",
+		"gate": [
+			"@lint",
+			"@analyse",
+			"@test",
+			"@dist"
+		]
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "7.4.33"
+		},
+		"sort-packages": true
+	}
+}

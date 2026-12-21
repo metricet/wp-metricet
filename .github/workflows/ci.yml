@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  standards:
+    name: Coding standards and static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc # v2.37.1
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: composer lint
+      - run: composer analyse
+      - run: composer test:js
+
+  tests:
+    name: Tests (PHP ${{ matrix.php }}, WordPress ${{ matrix.wp }}, WooCommerce ${{ matrix.wc }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest versions readme.txt promises, and the newest.
+          - { php: '7.4', wp: '6.0', wc: '7.5.1', consent: '1.0.7', testlib: '6.0.*' }
+          - { php: '8.4', wp: 'latest', wc: 'latest', consent: 'latest', testlib: '' }
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: metricet_tests
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      # WooCommerce and WP Consent API must sit next to the plugin.
+      PLUGINS: ${{ github.workspace }}/plugins
+      WP_TESTS_CORE: ${{ github.workspace }}/wordpress
+    defaults:
+      run:
+        working-directory: plugins/metricet
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: plugins/metricet
+      - uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc # v2.37.1
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, intl
+          tools: composer:v2, wp-cli
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: Use the test library of the older WordPress
+        if: matrix.testlib != ''
+        run: composer require --dev --no-interaction --no-progress "wp-phpunit/wp-phpunit:${{ matrix.testlib }}"
+      - name: Download WordPress, WooCommerce and WP Consent API
+        run: |
+          wp core download --path="$WP_TESTS_CORE" --version="${{ matrix.wp }}"
+          get() {
+            [ "$2" = latest ] && file="$1.latest-stable.zip" || file="$1.$2.zip"
+            curl -sSfL --retry 3 "https://downloads.wordpress.org/plugin/$file" -o "$RUNNER_TEMP/$1.zip"
+            unzip -q "$RUNNER_TEMP/$1.zip" -d "$PLUGINS"
+          }
+          get woocommerce "${{ matrix.wc }}"
+          get wp-consent-api "${{ matrix.consent }}"
+      - run: composer test:single
+      - run: composer test:network
+      - run: composer test:consent
+
+  package:
+    name: Build and Plugin Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - run: sudo apt-get install -y -qq gettext
+      - run: bash bin/build-zip.sh --target=wporg
+      - run: bash bin/build-zip.sh --target=site
+      # The folder must be named after the slug, or the text domain check is wrong.
+      - uses: WordPress/plugin-check-action@18573eb38f13543484a1f095672dae3849a4fbb0 # v1.1.6
+        with:
+          build-dir: dist/wporg/metricet
+          slug: metricet
+          strict: true
