@@ -1,9 +1,9 @@
 <?php
 /**
- * The wp-admin pages and AJAX (wordpress-plugin/docs/wordpress-plugin.md §9.4).
+ * The wp-admin pages and AJAX.
  *
  * - Metricet → Summary: cards, 30-day chart, top sources/pages, plan bar.
- * - Metricet → Full dashboard: the Metricet panel in an iframe (§8).
+ * - Metricet → Full dashboard: the Metricet panel (Metricet_Embed, or a link in the wordpress.org build).
  * - Metricet → Settings: connection, consent, roles, heatmap/recording, health.
  *
  * Every number and every lock comes from Metricet's API through the server;
@@ -14,28 +14,43 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * The admin pages and their AJAX calls.
+ */
 class Metricet_Admin {
 
 	const SUMMARY_SLUG  = 'metricet';
 	const FULL_SLUG     = 'metricet-full';
 	const SETTINGS_SLUG = 'metricet-settings';
 
-	/** Pages of the embedded panel (EmbedSession::PAGES on the server). */
-	const EMBED_PAGES = array( 'dashboard', 'heatmaps', 'recordings', 'events', 'funnels', 'insights', 'ecommerce', 'links' );
-
+	/**
+	 * Hooks into the admin.
+	 */
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'menus' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_notices', array( $this, 'notices' ) );
 		add_action( 'admin_post_metricet_save_settings', array( $this, 'save_settings' ) );
 
-		foreach ( array( 'summary', 'embed_token', 'refresh_status', 'health', 'toggle' ) as $action ) {
+		foreach ( array( 'summary', 'refresh_status', 'health', 'toggle' ) as $action ) {
 			add_action( 'wp_ajax_metricet_' . $action, array( $this, 'ajax_' . $action ) );
+		}
+		if ( class_exists( 'Metricet_Embed' ) ) {
+			add_action(
+				'wp_ajax_metricet_embed_token',
+				function () {
+					$this->ajax_guard( false );
+					Metricet_Embed::ajax();
+				}
+			);
 		}
 	}
 
 	// ---------------------------------------------------------------- menus
 
+	/**
+	 * Adds the menu and its pages.
+	 */
 	public function menus() {
 		if ( ! Metricet_Options::current_user_can_view() ) {
 			return;
@@ -47,6 +62,11 @@ class Metricet_Admin {
 		add_submenu_page( self::SUMMARY_SLUG, __( 'Settings', 'metricet' ), __( 'Settings', 'metricet' ), 'manage_options', self::SETTINGS_SLUG, array( $this, 'render_settings' ) );
 	}
 
+	/**
+	 * Loads the styles and the script on our pages.
+	 *
+	 * @param string $hook Hook suffix of the admin page.
+	 */
 	public function assets( $hook ) {
 		$ours = false !== strpos( (string) $hook, 'metricet' ) || 'index.php' === $hook;
 		if ( ! $ours || ! Metricet_Options::current_user_can_view() ) {
@@ -67,6 +87,9 @@ class Metricet_Admin {
 		);
 	}
 
+	/**
+	 * Shows our notices.
+	 */
 	public function notices() {
 		$notice = Metricet_Connect::pull_notice();
 		if ( $notice ) {
@@ -76,20 +99,7 @@ class Metricet_Admin {
 				esc_html( $notice['message'] )
 			);
 		}
-		// "Disconnected" only on our own pages: no site-wide nags (wordpress.org guideline 11).
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		self::tracking_alerts( $screen );
-		if ( $screen && false !== strpos( (string) $screen->id, 'metricet' ) ) {
-			echo self::update_box_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
-		}
-		if ( $screen && false !== strpos( (string) $screen->id, 'metricet' ) && Metricet_Options::is_disconnected_remotely() && current_user_can( 'manage_options' ) ) {
-			printf(
-				'<div class="notice notice-warning"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
-				esc_html__( 'This site was disconnected from Metricet, so visits are not being recorded.', 'metricet' ),
-				esc_url( Metricet_Connect::page_url() ),
-				esc_html__( 'Connect again', 'metricet' )
-			);
-		}
+		self::tracking_alerts( function_exists( 'get_current_screen' ) ? get_current_screen() : null );
 	}
 
 	/**
@@ -97,6 +107,8 @@ class Metricet_Admin {
 	 * Metricet page and the plugins screen (where you land after installing);
 	 * on the WordPress dashboard the Metricet widget says it. Not on every
 	 * admin page: wordpress.org asks plugins not to nag site-wide (guideline 11).
+	 *
+	 * @param WP_Screen|null $screen The current admin screen.
 	 */
 	public static function tracking_alerts( $screen ) {
 		if ( ! current_user_can( 'manage_options' ) || ! Metricet_Options::is_connected() ) {
@@ -107,48 +119,6 @@ class Metricet_Admin {
 			return;
 		}
 		echo self::tracking_alert_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
-	}
-
-	/**
-	 * "Version x is out" on Metricet's own pages (WP-65), from the same list
-	 * WordPress uses for the plugins screen, so the button here and the one
-	 * there always agree. '' when up to date or the user cannot update.
-	 */
-	public static function update_box_html() {
-		if ( ! class_exists( 'Metricet_Updater' ) || ! current_user_can( 'update_plugins' ) ) {
-			return '';
-		}
-		$file    = Metricet_Updater::plugin_file();
-		$updates = get_site_transient( 'update_plugins' );
-		if ( ! is_object( $updates ) || empty( $updates->response[ $file ] ) ) {
-			return '';
-		}
-		$offer   = (object) $updates->response[ $file ];
-		$version = isset( $offer->new_version ) ? (string) $offer->new_version : '';
-		if ( '' === $version || ! version_compare( $version, METRICET_VERSION, '>' ) ) {
-			return '';
-		}
-
-		$info  = Metricet_Updater::latest();
-		$items = ( $info && $info['version'] === $version ) ? array_slice( Metricet_Updater::changelog( $info ), 0, 5 ) : array();
-		$list  = '';
-		foreach ( $items as $item ) {
-			$list .= '<li>' . esc_html( $item ) . '</li>';
-		}
-
-		$auto = function_exists( 'wp_is_auto_update_enabled_for_type' ) && wp_is_auto_update_enabled_for_type( 'plugin' )
-			&& in_array( $file, (array) get_site_option( 'auto_update_plugins', array() ), true );
-		$url  = wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . rawurlencode( $file ) ), 'upgrade-plugin_' . $file );
-
-		return sprintf(
-			'<div class="notice notice-info metricet-update"><p><strong>%1$s</strong> %2$s</p>%3$s<p><a class="button button-primary" href="%4$s">%5$s</a></p></div>',
-			/* translators: 1: new version, 2: installed version */
-			esc_html( sprintf( __( 'Metricet %1$s is available (you have %2$s).', 'metricet' ), $version, METRICET_VERSION ) ),
-			esc_html( $auto ? __( 'Automatic updates are on, so WordPress will install it by itself within a few hours.', 'metricet' ) : __( 'Your settings and numbers stay as they are.', 'metricet' ) ),
-			$list ? '<ul class="metricet-update-log">' . $list . '</ul>' : '',
-			esc_url( $url ),
-			esc_html__( 'Update now', 'metricet' )
-		);
 	}
 
 	/** WP-97: the site is on another address than when it was connected. */
@@ -207,6 +177,9 @@ class Metricet_Admin {
 
 	// ---------------------------------------------------------------- pages
 
+	/**
+	 * The summary page.
+	 */
 	public function render_summary() {
 		if ( ! Metricet_Options::is_connected() ) {
 			$this->render_connect();
@@ -282,42 +255,35 @@ class Metricet_Admin {
 		$this->close();
 	}
 
+	/**
+	 * The full dashboard page.
+	 */
 	public function render_full() {
 		if ( ! Metricet_Options::is_connected() ) {
 			$this->render_connect();
 			return;
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only page choice.
-		$page  = isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : 'dashboard';
-		$page  = in_array( $page, self::EMBED_PAGES, true ) ? $page : 'dashboard';
-		$token = ( new Metricet_Api_Client() )->embed_token( $page, self::wp_user_hash() );
-
 		$this->open( __( 'Metricet dashboard', 'metricet' ), 'full', 'metricet-full' );
-		echo '<div class="mtp-frame-wrap">';
-		if ( is_wp_error( $token ) || empty( $token['url'] ) ) {
-			echo '<div class="mtp-alert is-bad">' . esc_html( is_wp_error( $token ) ? $token->get_error_message() : __( 'The dashboard could not be opened.', 'metricet' ) ) . '</div>';
-		} elseif ( ! self::is_api_url( $token['url'] ) ) {
-			echo '<div class="mtp-alert is-bad">' . esc_html__( 'The dashboard could not be opened.', 'metricet' ) . '</div>';
-		} else {
-			// WP-100: an outline of the dashboard while it loads, instead of a blank frame.
-			echo '<div class="mtp-frame-stage is-loading" data-metricet-stage><div class="mtp-frame-skel" aria-hidden="true">';
-			echo '<span class="mtp-skel mtp-skel-lg"></span><div class="mtp-frame-skel-row">';
-			for ( $i = 0; $i < 4; $i++ ) {
-				echo '<span class="mtp-frame-skel-box"><span class="mtp-skel mtp-skel-sm"></span><span class="mtp-skel mtp-skel-lg"></span></span>';
-			}
-			echo '</div><span class="mtp-frame-skel-chart mtp-skel"></span></div>';
-			printf(
-				'<iframe class="metricet-frame" data-metricet-frame data-page="%1$s" src="%2$s" title="%3$s" style="height:700px" referrerpolicy="strict-origin-when-cross-origin"></iframe>',
-				esc_attr( $page ),
-				esc_url( $token['url'] ),
-				esc_attr__( 'Metricet dashboard', 'metricet' )
-			);
+		if ( class_exists( 'Metricet_Embed' ) ) {
+			echo '<div class="mtp-frame-wrap">';
+			Metricet_Embed::render();
 			echo '</div>';
+		} else {
+			// The wordpress.org build: no admin pages in iframes (guideline 8).
+			?>
+			<div class="mtp-card mtp-pad">
+				<h2><?php esc_html_e( 'Your full dashboard is on metricet.com', 'metricet' ); ?></h2>
+				<p><?php esc_html_e( 'Audience, acquisition, behaviour, goals, ecommerce, heatmaps, session recordings, events, funnels and insight reports. It opens in a new tab; log in with your Metricet account if you are asked to.', 'metricet' ); ?></p>
+				<p><a class="mtp-btn mtp-btn-primary" href="<?php echo esc_url( Metricet_Api_Client::base() . '/panel' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open in Metricet', 'metricet' ); ?></a></p>
+			</div>
+			<?php
 		}
-		echo '</div>';
 		$this->close();
 	}
 
+	/**
+	 * The settings page.
+	 */
 	public function render_settings() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'metricet' ), 403 );
@@ -511,7 +477,7 @@ class Metricet_Admin {
 		?>
 		<div class="mtp-body metricet-connect">
 			<?php if ( Metricet_Options::is_disconnected_remotely() ) : ?>
-				<div class="mtp-alert is-warn"><?php esc_html_e( 'This site was disconnected from Metricet (the key was removed in the Metricet panel, or the site was deleted).', 'metricet' ); ?></div>
+				<div class="mtp-alert is-warn"><?php esc_html_e( 'This site was disconnected from Metricet (the key was removed in the Metricet panel, or the site was deleted), so visits are not being recorded.', 'metricet' ); ?></div>
 			<?php endif; ?>
 
 			<div class="mtp-card mtp-pad mtp-intro">
@@ -584,12 +550,14 @@ class Metricet_Admin {
 			</div>
 			<p class="mtp-hint mtp-privacy"><?php esc_html_e( 'Metricet is an external service: connecting sends this site\'s address to metricet.com.', 'metricet' ); ?>
 				<a href="https://www.metricet.com/privacy-policy" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'metricet' ); ?></a></p>
-				<?php // A terms-of-service link goes here once metricet.com has that page (wordpress-plugin/docs/wordpress-plugin-tasks.md WP-51). ?>
 		</div>
 		<?php
 		$this->close();
 	}
 
+	/**
+	 * Saves the settings form.
+	 */
 	public function save_settings() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'metricet' ), 403 );
@@ -618,6 +586,9 @@ class Metricet_Admin {
 
 	// ---------------------------------------------------------------- AJAX
 
+	/**
+	 * AJAX: numbers of a period.
+	 */
 	public function ajax_summary() {
 		$this->ajax_guard( false );
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- checked in ajax_guard.
@@ -647,6 +618,9 @@ class Metricet_Admin {
 		);
 	}
 
+	/**
+	 * AJAX: asks Metricet for the current plan and status.
+	 */
 	public function ajax_refresh_status() {
 		$this->ajax_guard( false );
 		$status = ( new Metricet_Api_Client() )->status( true );
@@ -662,17 +636,9 @@ class Metricet_Admin {
 		wp_send_json_success( array( 'status' => self::public_status( $status ) ) );
 	}
 
-	public function ajax_embed_token() {
-		$this->ajax_guard( false );
-		$page  = isset( $_POST['page'] ) ? sanitize_key( wp_unslash( $_POST['page'] ) ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in ajax_guard.
-		$page  = in_array( $page, self::EMBED_PAGES, true ) ? $page : 'dashboard';
-		$token = ( new Metricet_Api_Client() )->embed_token( $page, self::wp_user_hash() );
-		if ( is_wp_error( $token ) || empty( $token['url'] ) || ! self::is_api_url( $token['url'] ) ) {
-			wp_send_json_error( array( 'message' => is_wp_error( $token ) ? $token->get_error_message() : '' ) );
-		}
-		wp_send_json_success( array( 'url' => esc_url_raw( $token['url'] ) ) );
-	}
-
+	/**
+	 * AJAX: runs the installation check.
+	 */
 	public function ajax_health() {
 		$this->ajax_guard( true );
 		$result = ( new Metricet_Health() )->run( true );
@@ -682,13 +648,16 @@ class Metricet_Admin {
 		wp_send_json_success( $result );
 	}
 
+	/**
+	 * AJAX: turns tracking on or off.
+	 */
 	public function ajax_toggle() {
 		$this->ajax_guard( true );
 		$field = isset( $_POST['field'] ) ? sanitize_key( wp_unslash( $_POST['field'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in ajax_guard.
 		if ( ! in_array( $field, array( 'heatmap_enabled', 'recording_enabled' ), true ) ) {
 			wp_send_json_error( array( 'message' => '' ), 400 );
 		}
-		$on     = ! empty( $_POST['on'] ) && '0' !== $_POST['on']; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$on     = isset( $_POST['on'] ) && '1' === sanitize_key( wp_unslash( $_POST['on'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in ajax_guard.
 		$result = ( new Metricet_Api_Client() )->settings( array( $field => $on ? '1' : '0' ) );
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error(
@@ -701,7 +670,11 @@ class Metricet_Admin {
 		wp_send_json_success( $result );
 	}
 
-	/** Viewer (or admin for $admin_only) with a valid nonce, or a JSON 403. */
+	/**
+	 * Viewer (or admin for $admin_only) with a valid nonce, or a JSON 403.
+	 *
+	 * @param bool $admin_only Only administrators may call it.
+	 */
 	private function ajax_guard( $admin_only ) {
 		if ( ! check_ajax_referer( 'metricet_ajax', 'nonce', false ) ) {
 			wp_send_json_error( array( 'message' => __( 'Your session expired. Reload the page.', 'metricet' ) ), 403 );
@@ -722,7 +695,11 @@ class Metricet_Admin {
 
 	// ---------------------------------------------------------------- helpers
 
-	/** The parts of /status the browser needs; never the key or tokens. */
+	/**
+	 * The parts of /status the browser needs; never the key or tokens.
+	 *
+	 * @param array $status Status from Metricet.
+	 */
 	public static function public_status( array $status ) {
 		return array(
 			'plan'        => isset( $status['plan'] ) ? $status['plan'] : array(),
@@ -734,7 +711,11 @@ class Metricet_Admin {
 		);
 	}
 
-	/** Only Metricet URLs may become iframe sources or links. */
+	/**
+	 * Only Metricet URLs may become iframe sources or links.
+	 *
+	 * @param string $url URL to check.
+	 */
 	public static function is_api_url( $url ) {
 		$api = wp_parse_url( Metricet_Api_Client::base() );
 		$got = wp_parse_url( (string) $url );
@@ -749,7 +730,8 @@ class Metricet_Admin {
 		};
 		return $strip( $host ) === $strip( $base )
 			&& ( isset( $got['port'] ) ? $got['port'] : null ) === ( isset( $api['port'] ) ? $api['port'] : null )
-			&& in_array( isset( $got['scheme'] ) ? $got['scheme'] : '', array( 'http', 'https' ), true );
+			// https, or whatever a developer's own server (METRICET_API_BASE) uses.
+			&& in_array( isset( $got['scheme'] ) ? strtolower( $got['scheme'] ) : '', array( 'https', $api['scheme'] ), true );
 	}
 
 	/** The scheme://host[:port] of the Metricet API: the only origin postMessage is accepted from. */
@@ -763,6 +745,11 @@ class Metricet_Admin {
 		return substr( hash_hmac( 'sha256', (string) get_current_user_id(), wp_salt( 'auth' ) ), 0, 32 );
 	}
 
+	/**
+	 * URL of the full dashboard page.
+	 *
+	 * @param string|null $view Panel page to open first.
+	 */
 	public static function full_url( $view = null ) {
 		return add_query_arg(
 			array_filter(
@@ -861,6 +848,9 @@ class Metricet_Admin {
 		);
 	}
 
+	/**
+	 * Closes the page wrapper.
+	 */
 	private function close() {
 		echo '</div></div>';
 	}
@@ -872,17 +862,23 @@ class Metricet_Admin {
 	 * @param string|null $title Bold first line.
 	 */
 	private static function tip( $text, $title = null ) {
-		echo '<span class="mtp-tip"><button type="button" aria-label="' . esc_attr__( 'What does this mean?', 'metricet' ) . '">؟</button><span class="mtp-tip-body" role="tooltip">';
+		echo '<span class="mtp-tip"><button type="button" aria-label="' . esc_attr__( 'What does this mean?', 'metricet' ) . '">' . esc_html_x( '?', 'help button', 'metricet' ) . '</button><span class="mtp-tip-body" role="tooltip">';
 		if ( $title ) {
 			echo '<b>' . esc_html( $title ) . '</b>';
 		}
 		echo esc_html( $text ) . '</span></span>';
 	}
 
+	/**
+	 * Lock icon.
+	 */
 	private static function lock_icon() {
 		return '<svg class="mtp-ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 	}
 
+	/**
+	 * Check mark icon.
+	 */
 	private static function check_icon() {
 		return '<svg class="mtp-ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 	}
@@ -918,6 +914,7 @@ class Metricet_Admin {
 			'toggleLocked'  => __( 'Heatmaps and session recordings are part of Metricet premium.', 'metricet' ),
 			'refreshed'     => __( 'Plan status updated.', 'metricet' ),
 			'whatIsThis'    => __( 'What does this mean?', 'metricet' ),
+			'helpMark'      => _x( '?', 'help button', 'metricet' ),
 			'tipVisits'     => __( 'Each time someone comes to the site is one visit, however many pages they see. Coming back after 30 minutes of nothing starts a new visit.', 'metricet' ),
 			'tipVisitors'   => __( 'Different people (strictly: different browsers). Someone who comes three times is one visitor and three visits.', 'metricet' ),
 			'tipPageviews'  => __( 'All pages opened. Many pages per visit means people look around your site.', 'metricet' ),
@@ -973,7 +970,8 @@ class Metricet_Admin {
 			'chartHourly'   => __( 'The hourly chart fills in as the day goes on.', 'metricet' ),
 			'justRefreshed' => __( 'refreshed a moment ago; showing that copy', 'metricet' ),
 			'jMonths'       => array( _x( 'Farvardin', 'Jalali month', 'metricet' ), _x( 'Ordibehesht', 'Jalali month', 'metricet' ), _x( 'Khordad', 'Jalali month', 'metricet' ), _x( 'Tir', 'Jalali month', 'metricet' ), _x( 'Mordad', 'Jalali month', 'metricet' ), _x( 'Shahrivar', 'Jalali month', 'metricet' ), _x( 'Mehr', 'Jalali month', 'metricet' ), _x( 'Aban', 'Jalali month', 'metricet' ), _x( 'Azar', 'Jalali month', 'metricet' ), _x( 'Dey', 'Jalali month', 'metricet' ), _x( 'Bahman', 'Jalali month', 'metricet' ), _x( 'Esfand', 'Jalali month', 'metricet' ) ),
-			'jWeekdays'     => array( _x( 'Sa', 'weekday, short', 'metricet' ), _x( 'Su', 'weekday, short', 'metricet' ), _x( 'Mo', 'weekday, short', 'metricet' ), _x( 'Tu', 'weekday, short', 'metricet' ), _x( 'We', 'weekday, short', 'metricet' ), _x( 'Th', 'weekday, short', 'metricet' ), _x( 'Fr', 'weekday, short', 'metricet' ) ),
+			'weekdays'      => array( _x( 'Su', 'weekday, short', 'metricet' ), _x( 'Mo', 'weekday, short', 'metricet' ), _x( 'Tu', 'weekday, short', 'metricet' ), _x( 'We', 'weekday, short', 'metricet' ), _x( 'Th', 'weekday, short', 'metricet' ), _x( 'Fr', 'weekday, short', 'metricet' ), _x( 'Sa', 'weekday, short', 'metricet' ) ),
+			'weekStart'     => (int) get_option( 'start_of_week', 0 ),
 		);
 	}
 }

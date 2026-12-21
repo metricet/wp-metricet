@@ -18,6 +18,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Hashes that stand in for WordPress users.
+ */
 class Metricet_Identity {
 
 	/** Option: the 32-byte secret, hex. Autoloaded: every tracked page view needs it. */
@@ -36,12 +39,21 @@ class Metricet_Identity {
 		return $secret;
 	}
 
-	/** A 32-hex-character hash of $kind:$value; never the value itself. */
+	/**
+	 * A 32-hex-character hash of $kind:$value; never the value itself.
+	 *
+	 * @param string $kind  What is hashed, so equal values of two kinds differ.
+	 * @param string $value Value to hash.
+	 */
 	private static function hash( $kind, $value ) {
 		return substr( hash_hmac( 'sha256', $kind . ':' . $value, self::secret() ), 0, 32 );
 	}
 
-	/** The hash for a WordPress user id; '' for no user. */
+	/**
+	 * The hash for a WordPress user id; '' for no user.
+	 *
+	 * @param int $user_id WordPress user id.
+	 */
 	public static function user_hash( $user_id ) {
 		$user_id = (int) $user_id;
 		return $user_id > 0 ? self::hash( 'u', (string) $user_id ) : '';

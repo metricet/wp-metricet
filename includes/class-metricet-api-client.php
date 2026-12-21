@@ -12,6 +12,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Calls to the Metricet API, from this server only.
+ */
 class Metricet_Api_Client {
 
 	const TIMEOUT = 5;
@@ -33,17 +36,34 @@ class Metricet_Api_Client {
 	/** How long a "last good" copy is kept to fall back on. */
 	const STALE_TTL = 604800; // 7 days
 
-	/** @var string|null Override for tests. */
+	/**
+	 * Override for tests.
+	 *
+	 * @var string|null Override for tests.
+	 */
 	private $key;
 
+	/**
+	 * Uses the saved key unless one is given.
+	 *
+	 * @param string|null $key Plugin key; null for the saved one.
+	 */
 	public function __construct( $key = null ) {
 		$this->key = $key;
 	}
 
+	/**
+	 * Address of Metricet, without a slash at the end.
+	 */
 	public static function base() {
 		return untrailingslashit( (string) METRICET_API_BASE );
 	}
 
+	/**
+	 * Full URL of an API path.
+	 *
+	 * @param string $path API path.
+	 */
 	public static function url( $path ) {
 		return self::base() . '/' . ltrim( $path, '/' );
 	}
@@ -89,7 +109,11 @@ class Metricet_Api_Client {
 		return $this->cached_get( $name, 'api/wp/v1/summary', $query, self::TTL['summary'], $fresh, array(), self::SUMMARY_TIMEOUT );
 	}
 
-	/** YYYY-MM-DD and a real date. */
+	/**
+	 * YYYY-MM-DD and a real date.
+	 *
+	 * @param mixed $value Date to check.
+	 */
 	public static function is_day( $value ) {
 		return is_string( $value ) && (bool) preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m ) && checkdate( (int) $m[2], (int) $m[3], (int) $m[1] );
 	}
@@ -99,6 +123,7 @@ class Metricet_Api_Client {
 	 *
 	 * @param string $tracker   injected | manual | off.
 	 * @param bool   $duplicate Snippet seen twice on the home page.
+	 * @param bool   $fresh     Skip the cached answer.
 	 * @return array|WP_Error
 	 */
 	public function health( $tracker, $duplicate, $fresh = false ) {
@@ -109,17 +134,31 @@ class Metricet_Api_Client {
 		return $this->cached_get( 'health', 'api/wp/v1/health', array(), self::TTL['health'], $fresh, $headers );
 	}
 
-	/** @return array|WP_Error */
+	/**
+	 * Does the key still work?
+	 *
+	 * @return array|WP_Error
+	 */
 	public function ping() {
 		return $this->request( 'GET', 'api/wp/v1/ping' );
 	}
 
-	/** @return array|WP_Error */
+	/**
+	 * Site, plan and tracking code of the key.
+	 *
+	 * @return array|WP_Error
+	 */
 	public function bootstrap() {
 		return $this->request( 'GET', 'api/wp/v1/bootstrap', array( 'wp_site_url' => home_url() ) );
 	}
 
-	/** @return array|WP_Error */
+	/**
+	 * One-time ticket for the panel frame.
+	 *
+	 * @param string $page         Panel page to open.
+	 * @param string $wp_user_hash Hash of the WordPress user.
+	 * @return array|WP_Error
+	 */
 	public function embed_token( $page, $wp_user_hash ) {
 		return $this->request(
 			'POST',
@@ -131,7 +170,12 @@ class Metricet_Api_Client {
 		);
 	}
 
-	/** @return array|WP_Error */
+	/**
+	 * Saves site settings at Metricet.
+	 *
+	 * @param array $changes Settings to change.
+	 * @return array|WP_Error
+	 */
 	public function settings( array $changes ) {
 		$result = $this->request( 'POST', 'api/wp/v1/settings', $changes );
 		if ( ! is_wp_error( $result ) ) {
@@ -140,7 +184,11 @@ class Metricet_Api_Client {
 		return $result;
 	}
 
-	/** @return array|WP_Error */
+	/**
+	 * Tells Metricet to stop accepting the key.
+	 *
+	 * @return array|WP_Error
+	 */
 	public function disconnect() {
 		return $this->request( 'POST', 'api/wp/v1/disconnect' );
 	}
@@ -148,6 +196,8 @@ class Metricet_Api_Client {
 	/**
 	 * Trades the connect code for a key. No key yet, so no Authorization.
 	 *
+	 * @param string $code     Connect code from Metricet.
+	 * @param string $verifier PKCE verifier kept on this site.
 	 * @return array|WP_Error
 	 */
 	public static function exchange( $code, $verifier ) {
@@ -185,6 +235,15 @@ class Metricet_Api_Client {
 	}
 
 	/**
+	 * GET with the answer kept in a transient.
+	 *
+	 * @param string   $name    Name of the cached answer.
+	 * @param string   $path    API path.
+	 * @param array    $query   Query parameters.
+	 * @param int      $ttl     Seconds to keep the answer.
+	 * @param bool     $fresh   Skip the cached answer.
+	 * @param array    $headers Extra request headers.
+	 * @param int|null $timeout Seconds to wait; null for the default.
 	 * @return array|WP_Error
 	 */
 	private function cached_get( $name, $path, array $query, $ttl, $fresh, array $headers = array(), $timeout = null ) {
@@ -218,6 +277,12 @@ class Metricet_Api_Client {
 	 * metricet_invalid_key, metricet_premium_required, metricet_rate_limited,
 	 * metricet_unavailable, metricet_bad_request.
 	 *
+	 * @param string   $method  HTTP method.
+	 * @param string   $path    API path.
+	 * @param array    $data    Query (GET) or JSON body.
+	 * @param array    $headers Extra request headers.
+	 * @param bool     $auth    Send the plugin key.
+	 * @param int|null $timeout Seconds to wait; null for the default.
 	 * @return array|WP_Error
 	 */
 	public function request( $method, $path, array $data = array(), array $headers = array(), $auth = true, $timeout = null ) {

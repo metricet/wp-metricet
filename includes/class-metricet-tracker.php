@@ -1,7 +1,7 @@
 <?php
 /**
  * Adds the Metricet tracker to every front-end page from wp_head, so a theme
- * change or update can no longer remove it (wordpress-plugin/docs/wordpress-plugin.md §9.2).
+ * change or update can no longer remove it.
  *
  * The snippet is built here from the Matomo address and site id (the same
  * template Metricet's panel shows), not printed from a string the server
@@ -13,6 +13,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Prints the Metricet tracking code.
+ */
 class Metricet_Tracker {
 
 	const SCRIPT_ID = 'metricet-tracker';
@@ -20,6 +23,9 @@ class Metricet_Tracker {
 	/** Query flags page builders use for their editing preview. */
 	const BUILDER_FLAGS = array( 'elementor-preview', 'fl_builder', 'et_fb', 'ct_builder', 'brizy-edit-iframe', 'vc_editable', 'tve', 'bricks' );
 
+	/**
+	 * Hooks into WordPress.
+	 */
 	public function register() {
 		add_action( 'wp_head', array( $this, 'print_tracker' ), 20 );
 		add_filter( 'wp_resource_hints', array( $this, 'resource_hints' ), 10, 2 );
@@ -89,6 +95,8 @@ class Metricet_Tracker {
 		$user = Metricet_Identity::current();
 
 		return array_merge(
+			// Nothing is sent and no cookie is set until Metricet_Privacy::consent_script() says yes.
+			Metricet_Privacy::has_consent_api() ? array( array( 'requireConsent' ) ) : array(),
 			'' !== $user ? array( array( 'setUserId', $user ) ) : array(),
 			array_values( array_filter( $extra, 'is_array' ) ),
 			array(
@@ -107,9 +115,12 @@ class Metricet_Tracker {
 		$base = trailingslashit( esc_url_raw( $c['matomo_url'] ) );
 		$js   = "var _paq = window._paq = window._paq || [];\n";
 		foreach ( self::commands() as $command ) {
-			$js .= '_paq.push(' . wp_json_encode( array_values( $command ) ) . ");\n";
+			$js .= '_paq.push(' . wp_json_encode( array_values( $command ), JSON_HEX_TAG ) . ");\n";
 		}
-		$js .= '(function(){var u=' . wp_json_encode( $base ) . ";\n"
+		if ( Metricet_Privacy::has_consent_api() ) {
+			$js .= Metricet_Privacy::consent_script() . "\n";
+		}
+		$js .= '(function(){var u=' . wp_json_encode( $base, JSON_HEX_TAG ) . ";\n"
 			. "_paq.push(['setTrackerUrl', u+'matomo.php']);\n"
 			. '_paq.push([\'setSiteId\', ' . wp_json_encode( (string) (int) $c['matomo_site_id'] ) . "]);\n"
 			. "var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];\n"
@@ -118,6 +129,9 @@ class Metricet_Tracker {
 		return $js;
 	}
 
+	/**
+	 * Prints the tracker in the page head, once.
+	 */
 	public function print_tracker() {
 		if ( ! self::should_track() ) {
 			return;
@@ -139,7 +153,12 @@ class Metricet_Tracker {
 		echo "<!-- End Metricet -->\n";
 	}
 
-	/** Adds dns-prefetch / preconnect for the Matomo host, the same hints the panel snippet has. */
+	/**
+	 * Adds dns-prefetch / preconnect for the Matomo host, the same hints the panel snippet has.
+	 *
+	 * @param array  $urls     URLs to hint.
+	 * @param string $relation Kind of hint, such as dns-prefetch.
+	 */
 	public function resource_hints( $urls, $relation ) {
 		if ( ! in_array( $relation, array( 'dns-prefetch', 'preconnect' ), true ) || ! self::should_track() ) {
 			return $urls;

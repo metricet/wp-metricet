@@ -1,5 +1,5 @@
 /*
- * Metricet admin (wordpress-plugin/docs/wordpress-plugin-tasks.md, phase V direction A; colours: WP-101).
+ * Metricet admin.
  * Colours are the Metricet panel's own (public/panel/assets/css/metricet-ui.css, "Brand").
  * The whole look comes from the --mtp-* tokens below: change them, not the rules.
  * Logical properties throughout, so the same file works LTR and RTL.

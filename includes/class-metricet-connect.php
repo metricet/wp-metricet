@@ -1,6 +1,6 @@
 <?php
 /**
- * Connecting this WordPress site to a Metricet site (wordpress-plugin/docs/wordpress-plugin.md §6).
+ * Connecting this WordPress site to a Metricet site.
  *
  * 1. "Connect to Metricet" (admin-post metricet_connect) makes a PKCE pair
  *    and sends the admin to Metricet's /wp/connect.
@@ -15,6 +15,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Connects the site to a Metricet account and disconnects it.
+ */
 class Metricet_Connect {
 
 	const PAGE          = 'metricet';
@@ -22,6 +25,9 @@ class Metricet_Connect {
 	const KEY_PATTERN   = '/^mtk_[A-Za-z0-9]{36}$/';
 	const NOTICE_PREFIX = 'metricet_notice_';
 
+	/**
+	 * Hooks the admin forms.
+	 */
 	public function register() {
 		add_action( 'admin_post_metricet_connect', array( $this, 'start' ) );
 		add_action( 'admin_post_metricet_paste_key', array( $this, 'paste_key' ) );
@@ -33,16 +39,31 @@ class Metricet_Connect {
 		add_action( 'admin_init', array( $this, 'maybe_finish' ) );
 	}
 
-	/** RFC 7636 S256. */
+	/**
+	 * RFC 7636 S256.
+	 *
+	 * @param string $verifier PKCE verifier kept on this site.
+	 */
 	public static function challenge( $verifier ) {
 		return rtrim( strtr( base64_encode( hash( 'sha256', $verifier, true ) ), '+/', '-_' ), '=' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- PKCE, not obfuscation.
 	}
 
+	/**
+	 * URL of the settings page.
+	 *
+	 * @param array $args Extra query parameters.
+	 */
 	public static function page_url( array $args = array() ) {
 		return add_query_arg( array_merge( array( 'page' => self::PAGE ), $args ), admin_url( 'admin.php' ) );
 	}
 
-	/** The Metricet URL the "Connect" button leads to, for this user. */
+	/**
+	 * The Metricet URL the "Connect" button leads to, for this user.
+	 *
+	 * @param string $state    State that belongs to this connect attempt.
+	 * @param string $verifier PKCE verifier kept on this site.
+	 * @param int[]  $found    Metricet site ids already on the page.
+	 */
 	public static function connect_url( $state, $verifier, array $found = array() ) {
 		$args = array(
 			'site_url'       => rawurlencode( home_url() ),
@@ -58,6 +79,9 @@ class Metricet_Connect {
 		return add_query_arg( $args, Metricet_Api_Client::url( 'wp/connect' ) );
 	}
 
+	/**
+	 * Sends the admin to Metricet to approve the connection.
+	 */
 	public function start() {
 		$this->guard( 'metricet_connect' );
 
@@ -93,13 +117,14 @@ class Metricet_Connect {
 		// phpcs:enable
 
 		$result = $this->finish( $code, $state );
-		self::notice( is_wp_error( $result ) ? 'error' : 'success', is_wp_error( $result ) ? $result->get_error_message() : __( 'Connected to Metricet. One last step: turn tracking on below.', 'metricet' ) );
-		// Connected: straight to the settings page, where the tracking switch is.
-		wp_safe_redirect( is_wp_error( $result ) ? self::page_url() : admin_url( 'admin.php?page=metricet-settings' ) );
-		exit;
+		$this->leave( $result );
 	}
 
 	/**
+	 * Ends the connect flow after Metricet sent the admin back.
+	 *
+	 * @param string $code  Connect code from Metricet.
+	 * @param string $state State that belongs to this connect attempt.
 	 * @return true|WP_Error
 	 */
 	public function finish( $code, $state ) {
@@ -123,19 +148,44 @@ class Metricet_Connect {
 		return true;
 	}
 
+	/**
+	 * Ends a connect attempt: says how it went and goes to the page for what comes next.
+	 *
+	 * @param true|WP_Error $result What the attempt gave.
+	 */
+	private function leave( $result ) {
+		if ( is_wp_error( $result ) ) {
+			self::notice( 'error', $result->get_error_message() );
+			wp_safe_redirect( self::page_url() );
+			exit;
+		}
+		// Someone reconnecting may have tracking on already.
+		self::notice(
+			'success',
+			Metricet_Options::settings()['tracking_enabled']
+				? __( 'Connected to Metricet. Tracking is on.', 'metricet' )
+				: __( 'Connected to Metricet. One last step: turn tracking on below.', 'metricet' )
+		);
+		wp_safe_redirect( admin_url( 'admin.php?page=metricet-settings' ) ); // where the tracking switch is.
+		exit;
+	}
+
+	/**
+	 * Handles the connection key form.
+	 */
 	public function paste_key() {
 		$this->guard( 'metricet_paste_key' );
 
 		$key    = isset( $_POST['metricet_key'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['metricet_key'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in guard() (check_admin_referer).
 		$result = $this->connect_with_key( $key );
 
-		self::notice( is_wp_error( $result ) ? 'error' : 'success', is_wp_error( $result ) ? $result->get_error_message() : __( 'Connected to Metricet. One last step: turn tracking on below.', 'metricet' ) );
-		// Connected: straight to the settings page, where the tracking switch is.
-		wp_safe_redirect( is_wp_error( $result ) ? self::page_url() : admin_url( 'admin.php?page=metricet-settings' ) );
-		exit;
+		$this->leave( $result );
 	}
 
 	/**
+	 * Connects with a key, once Metricet has accepted it.
+	 *
+	 * @param string $key Plugin key the admin pasted.
 	 * @return true|WP_Error
 	 */
 	public function connect_with_key( $key ) {
@@ -235,10 +285,14 @@ class Metricet_Connect {
 		return ' ' . __( 'If your site uses a cache or a CDN (Cloudflare, ArvanCloud), clear it so every page gets the change.', 'metricet' );
 	}
 
+	/**
+	 * Handles the Disconnect form.
+	 */
 	public function disconnect() {
 		$this->guard( 'metricet_disconnect' );
 
-		if ( Metricet_Options::plugin_key() ) {
+		// A copy (staging, local) shares the real site's key: forget it here, never revoke it.
+		if ( Metricet_Options::plugin_key() && ! Metricet_Options::address_changed() ) {
 			( new Metricet_Api_Client() )->disconnect(); // best effort; the key is forgotten either way.
 		}
 		Metricet_Options::forget_connection();
@@ -250,7 +304,11 @@ class Metricet_Connect {
 		exit;
 	}
 
-	/** Administrators only, with a valid nonce for this action. */
+	/**
+	 * Administrators only, with a valid nonce for this action.
+	 *
+	 * @param string $action Nonce action.
+	 */
 	private function guard( $action ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'metricet' ), 403 );
@@ -258,11 +316,19 @@ class Metricet_Connect {
 		check_admin_referer( $action );
 	}
 
+	/**
+	 * Transient that holds the connect attempt of the current user.
+	 */
 	private static function state_key() {
 		return 'metricet_connect_' . get_current_user_id();
 	}
 
-	/** One-shot admin notice for the current user. */
+	/**
+	 * One-shot admin notice for the current user.
+	 *
+	 * @param string $type    Notice type: success, error, warning or info.
+	 * @param string $message Notice text.
+	 */
 	public static function notice( $type, $message ) {
 		set_transient(
 			self::NOTICE_PREFIX . get_current_user_id(),
@@ -274,7 +340,11 @@ class Metricet_Connect {
 		);
 	}
 
-	/** @return array{type: string, message: string}|null */
+	/**
+	 * The notice kept for the current user; it is shown once.
+	 *
+	 * @return array{type: string, message: string}|null
+	 */
 	public static function pull_notice() {
 		$key    = self::NOTICE_PREFIX . get_current_user_id();
 		$notice = get_transient( $key );

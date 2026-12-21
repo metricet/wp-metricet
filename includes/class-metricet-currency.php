@@ -1,6 +1,6 @@
 <?php
 /**
- * Store currency → toman (wordpress-plugin/docs/wordpress-plugin-tasks.md, WP-93).
+ * Store currency → toman.
  *
  * Every amount Metricet receives from WooCommerce (product price, cart,
  * order) is converted to toman first, so a rial store and a toman store
@@ -21,6 +21,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Store amounts in the unit Metricet uses.
+ */
 class Metricet_Currency {
 
 	/** Units the admin can pick, and how many toman one of each is. */
@@ -87,6 +90,8 @@ class Metricet_Currency {
 	}
 
 	/**
+	 * The unit of an Iranian currency code, going by its symbol first.
+	 *
 	 * @param string $code An Iranian currency code.
 	 * @return string
 	 */
@@ -153,6 +158,8 @@ class Metricet_Currency {
 	}
 
 	/**
+	 * Currency code in capitals.
+	 *
 	 * @param string|null $code Explicit code, or null for the store currency.
 	 * @return string
 	 */

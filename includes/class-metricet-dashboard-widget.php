@@ -1,6 +1,6 @@
 <?php
 /**
- * The wp-admin Dashboard widget (wordpress-plugin/docs/wordpress-plugin.md §9.4): today,
+ * The wp-admin Dashboard widget: today,
  * last 7 days, online now, top source, plan bar. The part that keeps people
  * coming back, so it must be fast: the box renders empty and admin.js fills
  * it after the page has loaded.
@@ -10,14 +10,23 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * The Metricet box on the WordPress dashboard.
+ */
 class Metricet_Dashboard_Widget {
 
 	const ID = 'metricet_dashboard_widget';
 
+	/**
+	 * Hooks into WordPress.
+	 */
 	public function register() {
 		add_action( 'wp_dashboard_setup', array( $this, 'add' ) );
 	}
 
+	/**
+	 * Adds the box for users who may see the numbers.
+	 */
 	public function add() {
 		if ( ! Metricet_Options::current_user_can_view() ) {
 			return;
@@ -25,6 +34,9 @@ class Metricet_Dashboard_Widget {
 		wp_add_dashboard_widget( self::ID, __( 'Metricet', 'metricet' ), array( $this, 'render' ) );
 	}
 
+	/**
+	 * Prints the box; the numbers are loaded afterwards.
+	 */
 	public function render() {
 		if ( ! Metricet_Options::is_connected() ) {
 			echo '<p>' . esc_html__( 'Connect this site to Metricet to see its numbers here.', 'metricet' ) . '</p>';

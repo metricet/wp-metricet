@@ -11,6 +11,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Everything the plugin keeps in wp_options.
+ */
 class Metricet_Options {
 
 	const CONNECTION = 'metricet_connection';
@@ -20,13 +23,18 @@ class Metricet_Options {
 	const CACHE_PREFIX = 'metricet_cache_';
 
 	/**
-	 * @return array{plugin_key?: string, site_id?: int, matomo_site_id?: int, site_token?: string, tracking_code?: string, matomo_url?: string, connected_at?: int, status?: string}
+	 * The saved connection.
+	 *
+	 * @return array{plugin_key?: string, site_id?: int, matomo_site_id?: int, site_token?: string, tracking_code?: string, matomo_url?: string, connected_at?: int, status?: string, home?: string}
 	 */
 	public static function connection() {
 		$value = get_option( self::CONNECTION, array() );
 		return is_array( $value ) ? $value : array();
 	}
 
+	/**
+	 * Is there a connection with a working key?
+	 */
 	public static function is_connected() {
 		$c = self::connection();
 		return ! empty( $c['plugin_key'] ) && ( isset( $c['status'] ) ? 'connected' === $c['status'] : true );
@@ -38,6 +46,9 @@ class Metricet_Options {
 		return ! empty( $c['plugin_key'] ) && isset( $c['status'] ) && 'disconnected' === $c['status'];
 	}
 
+	/**
+	 * The saved plugin key, or an empty string.
+	 */
 	public static function plugin_key() {
 		$c = self::connection();
 		return isset( $c['plugin_key'] ) ? (string) $c['plugin_key'] : '';
@@ -63,7 +74,7 @@ class Metricet_Options {
 				'status'         => 'connected',
 				'home'           => self::address_key( home_url( '/' ) ),
 			),
-			false // not autoloaded: only admin pages and wp_head need it.
+			true // autoloaded: every front-end page reads it for the tracker.
 		);
 		self::flush_cache();
 	}
@@ -113,25 +124,33 @@ class Metricet_Options {
 		$c = self::connection();
 		if ( $c ) {
 			$c['home'] = self::address_key( home_url( '/' ) );
-			update_option( self::CONNECTION, $c, false );
+			update_option( self::CONNECTION, $c, true );
 		}
 	}
 
+	/**
+	 * Metricet refused the key: keep the connection but stop using it.
+	 */
 	public static function mark_disconnected() {
 		$c = self::connection();
 		if ( $c ) {
 			$c['status'] = 'disconnected';
-			update_option( self::CONNECTION, $c, false );
+			update_option( self::CONNECTION, $c, true );
 		}
 		self::flush_cache();
 	}
 
+	/**
+	 * Deletes the connection and the cached answers.
+	 */
 	public static function forget_connection() {
 		delete_option( self::CONNECTION );
 		self::flush_cache();
 	}
 
 	/**
+	 * The settings, with defaults filled in.
+	 *
 	 * @return array{tracking_enabled: bool, excluded_roles: string[], viewer_roles: string[], currency_unit: string}
 	 */
 	public static function settings() {
@@ -155,10 +174,18 @@ class Metricet_Options {
 		return $value;
 	}
 
+	/**
+	 * Saves some settings and keeps the others.
+	 *
+	 * @param array $changes Settings to change.
+	 */
 	public static function update_settings( array $changes ) {
-		update_option( self::SETTINGS, array_merge( self::settings(), $changes ), false );
+		update_option( self::SETTINGS, array_merge( self::settings(), $changes ), true );
 	}
 
+	/**
+	 * Deletes the cached answers of Metricet.
+	 */
 	public static function flush_cache() {
 		foreach ( array( 'status', 'summary_today', 'summary_7d', 'summary_30d', 'health' ) as $name ) {
 			foreach ( array( '', '_fa', '_en' ) as $lang ) {
@@ -184,7 +211,11 @@ class Metricet_Options {
 		return function_exists( 'get_locale' ) ? (string) get_locale() : 'en_US';
 	}
 
-	/** Transient key of a cached Metricet answer; per language, since the texts in it are. */
+	/**
+	 * Transient key of a cached Metricet answer; per language, since the texts in it are.
+	 *
+	 * @param string $name Name of the cached answer.
+	 */
 	public static function cache_key( $name ) {
 		return self::CACHE_PREFIX . $name . '_' . self::admin_lang();
 	}

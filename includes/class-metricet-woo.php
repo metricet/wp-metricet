@@ -1,6 +1,6 @@
 <?php
 /**
- * WooCommerce (wordpress-plugin/docs/wordpress-plugin.md §11, tasks WP-40 and WP-41).
+ * WooCommerce.
  *
  * In the browser: product and category views, and the cart after every
  * change (also the AJAX add-to-cart that does not reload the page).
@@ -17,6 +17,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * WooCommerce products, carts and orders.
+ */
 class Metricet_Woo {
 
 	const META_VISITOR  = '_metricet_visitor_id';
@@ -25,6 +28,9 @@ class Metricet_Woo {
 	const RETRY_HOOK    = 'metricet_retry_order';
 	const MAX_ATTEMPTS  = 5;
 	const CART_ID       = 'metricet-cart';
+
+	/** In place of the visitor id: the buyer did not agree, so the order goes without them. */
+	const NO_CONSENT = 'no-consent';
 
 	/** Declared before WooCommerce loads, so it must not wait for it. */
 	public static function declare_compatibility() {
@@ -39,10 +45,16 @@ class Metricet_Woo {
 		);
 	}
 
+	/**
+	 * Is WooCommerce running?
+	 */
 	public static function woo_active() {
 		return class_exists( 'WooCommerce' );
 	}
 
+	/**
+	 * Hooks into WooCommerce.
+	 */
 	public function register() {
 		if ( ! self::woo_active() ) {
 			return;
@@ -59,9 +71,14 @@ class Metricet_Woo {
 		add_action( self::RETRY_HOOK, array( $this, 'send_order' ) );
 	}
 
-	/** Orders are sent only for a connected site whose admin agreed to tracking. */
+	/**
+	 * Orders are sent only for a connected site whose admin agreed to tracking,
+	 * and never from a copy on another address (staging, local; WP-97).
+	 *
+	 * @return bool
+	 */
 	public static function enabled() {
-		return Metricet_Options::is_connected() && Metricet_Options::settings()['tracking_enabled'];
+		return Metricet_Options::is_connected() && Metricet_Options::settings()['tracking_enabled'] && ! Metricet_Options::address_changed();
 	}
 
 	// ------------------------------------------------------------ browser (WP-40)
@@ -125,7 +142,11 @@ class Metricet_Woo {
 		return '<div id="' . self::CART_ID . '" hidden data-hash="' . esc_attr( md5( (string) $json ) ) . '" data-cart="' . esc_attr( (string) $json ) . '"></div>';
 	}
 
-	/** WooCommerce replaces this element after AJAX cart changes. */
+	/**
+	 * WooCommerce replaces this element after AJAX cart changes.
+	 *
+	 * @param array $fragments HTML fragments by selector.
+	 */
 	public function cart_fragment( $fragments ) {
 		if ( self::enabled() ) {
 			$fragments[ 'div#' . self::CART_ID ] = self::cart_element();
@@ -133,6 +154,9 @@ class Metricet_Woo {
 		return $fragments;
 	}
 
+	/**
+	 * Prints the script that reports cart changes made without a page load.
+	 */
 	public function print_cart_sync() {
 		if ( ! Metricet_Tracker::should_track() ) {
 			return;
@@ -150,14 +174,14 @@ class Metricet_Woo {
 
 	/** Sends the cart to Matomo when it changed since the last time this browser tab saw it. */
 	public static function cart_script() {
-		return "(function(){function sync(){var el=document.getElementById('" . self::CART_ID . "');if(!el)return;"
+		return "(function(){function sync(){if(window.metricetConsent&&!window.metricetConsent())return;var el=document.getElementById('" . self::CART_ID . "');if(!el)return;"
 			. "var h=el.getAttribute('data-hash'),last=null;try{last=sessionStorage.getItem('metricet_cart');}catch(e){}"
 			. "if(h===last)return;var c;try{c=JSON.parse(el.getAttribute('data-cart'));}catch(e){return;}"
 			. "if(last===null&&!c.items.length){try{sessionStorage.setItem('metricet_cart',h);}catch(e){}return;}"
 			. "var q=window._paq=window._paq||[];q.push(['clearEcommerceCart']);"
 			. "c.items.forEach(function(i){q.push(['addEcommerceItem',i[0],i[1],i[2],i[3],i[4]]);});"
 			. "q.push(['trackEcommerceCartUpdate',c.total]);try{sessionStorage.setItem('metricet_cart',h);}catch(e){}}"
-			. "sync();if(window.jQuery){jQuery(document.body).on('added_to_cart removed_from_cart updated_cart_totals wc_fragments_refreshed',function(){setTimeout(sync,0);});}})();";
+			. "sync();document.addEventListener('DOMContentLoaded',sync);document.addEventListener('wp_listen_for_consent_change',function(){setTimeout(sync,0);});if(window.jQuery){jQuery(document.body).on('added_to_cart removed_from_cart updated_cart_totals wc_fragments_refreshed',function(){setTimeout(sync,0);});}})();";
 	}
 
 	// ------------------------------------------------------------ server (WP-41)
@@ -165,12 +189,22 @@ class Metricet_Woo {
 	/**
 	 * Saves the buyer's Matomo visitor id on the order, so the server-side
 	 * purchase joins their visit. Read from Matomo's own first-party cookie.
+	 * A buyer who refused statistics (WP Consent API) is remembered as that:
+	 * the order is sent later, from a gateway or wp-admin, where nobody can
+	 * be asked any more.
 	 *
 	 * @param WC_Order $order Order being created.
 	 */
 	public function remember_visitor( $order ) {
+		if ( ! self::enabled() ) {
+			return;
+		}
+		if ( ! Metricet_Privacy::visitor_agreed() ) {
+			$order->update_meta_data( self::META_VISITOR, self::NO_CONSENT );
+			return;
+		}
 		$id = self::visitor_id_from_cookies( $_COOKIE ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated as 16 hex chars inside.
-		if ( $id && is_object( $order ) && method_exists( $order, 'update_meta_data' ) ) {
+		if ( $id ) {
 			$order->update_meta_data( self::META_VISITOR, $id );
 		}
 	}
@@ -178,6 +212,8 @@ class Metricet_Woo {
 	/**
 	 * Matomo sets _pk_id.{idsite}.{hash} = "{16 hex}.{time}"; PHP turns the dots
 	 * of cookie names into underscores.
+	 *
+	 * @param array $cookies The request cookies.
 	 */
 	public static function visitor_id_from_cookies( array $cookies ) {
 		$site = (int) ( isset( Metricet_Options::connection()['matomo_site_id'] ) ? Metricet_Options::connection()['matomo_site_id'] : 0 );
@@ -185,7 +221,7 @@ class Metricet_Woo {
 			return null;
 		}
 		foreach ( $cookies as $name => $value ) {
-			if ( preg_match( '/^_pk_id[._]' . $site . '[._][0-9a-f]+$/', (string) $name ) && preg_match( '/^([0-9a-f]{16})\./', (string) $value, $m ) ) {
+			if ( preg_match( '/^_pk_id[._]' . $site . '[._][0-9a-f]+$/', (string) $name ) && is_string( $value ) && preg_match( '/^([0-9a-f]{16})\./', $value, $m ) ) {
 				return $m[1];
 			}
 		}
@@ -210,27 +246,35 @@ class Metricet_Woo {
 		$result = ( new Metricet_Api_Client() )->request( 'POST', 'api/wp/v1/ecommerce/order', self::payload( $order ) );
 
 		if ( ! is_wp_error( $result ) ) {
-			$order->update_meta_data( self::META_SENT, time() );
+			$order->update_meta_data( self::META_SENT, (string) time() );
 			$order->save();
 			return;
 		}
 
 		// A request Metricet refuses will not get better by repeating it.
 		$attempts = (int) $order->get_meta( self::META_ATTEMPTS ) + 1;
-		$order->update_meta_data( self::META_ATTEMPTS, $attempts );
+		$order->update_meta_data( self::META_ATTEMPTS, (string) $attempts );
 		$order->save();
 		if ( 'metricet_bad_request' !== $result->get_error_code() && 'metricet_invalid_key' !== $result->get_error_code() && $attempts < self::MAX_ATTEMPTS ) {
 			wp_schedule_single_event( time() + 600 * $attempts, self::RETRY_HOOK, array( (int) $order_id ) );
 		}
 	}
 
-	/** @param WC_Order $order */
+	/**
+	 * What Metricet gets about an order.
+	 *
+	 * @param WC_Order $order Paid order.
+	 * @return array
+	 */
 	public static function payload( $order ) {
 		// Amounts go to Metricet in toman, whatever the store (or this order) uses.
 		$currency = method_exists( $order, 'get_currency' ) ? (string) $order->get_currency() : null;
 		$items    = array();
 		foreach ( $order->get_items() as $item ) {
-			$product = method_exists( $item, 'get_product' ) ? $item->get_product() : null;
+			if ( ! $item instanceof WC_Order_Item_Product ) {
+				continue;
+			}
+			$product = $item->get_product();
 			$qty     = max( 1, (int) $item->get_quantity() );
 			$items[] = array(
 				'sku'      => $product ? self::sku( $product ) : (string) $item->get_product_id(),
@@ -241,6 +285,8 @@ class Metricet_Woo {
 			);
 		}
 		$created = $order->get_date_created();
+		$visitor = (string) $order->get_meta( self::META_VISITOR );
+		$agreed  = self::NO_CONSENT !== $visitor;
 
 		return array_filter(
 			array(
@@ -251,12 +297,12 @@ class Metricet_Woo {
 				'shipping'   => Metricet_Currency::to_toman( $order->get_shipping_total(), $currency ),
 				'discount'   => Metricet_Currency::to_toman( $order->get_discount_total(), $currency ),
 				'items'      => $items,
-				'visitor_id' => (string) $order->get_meta( self::META_VISITOR ),
+				'visitor_id' => $agreed ? $visitor : '',
 				// WP-94: the buyer as a hash made on this host; never name, e-mail or phone.
-				'user_id'    => Metricet_Identity::for_order( $order ),
+				'user_id'    => $agreed ? Metricet_Identity::for_order( $order ) : '',
 				// WP-99: the buyer's browser, so an order without a matching visit still has a device.
-				'user_agent' => method_exists( $order, 'get_customer_user_agent' ) ? substr( (string) $order->get_customer_user_agent(), 0, 500 ) : '',
-				'ip'         => (string) $order->get_customer_ip_address(),
+				'user_agent' => $agreed ? substr( (string) $order->get_customer_user_agent(), 0, 500 ) : '',
+				'ip'         => $agreed ? (string) $order->get_customer_ip_address() : '',
 				'created_at' => $created ? $created->getTimestamp() : null,
 				// Without ?key=: the order key opens the order (name, address) to anyone holding it.
 				'url'        => (string) remove_query_arg( 'key', $order->get_checkout_order_received_url() ),
@@ -267,11 +313,21 @@ class Metricet_Woo {
 		);
 	}
 
+	/**
+	 * SKU of a product, or its id.
+	 *
+	 * @param WC_Product $product A product.
+	 */
 	private static function sku( $product ) {
 		$sku = (string) $product->get_sku();
 		return '' !== $sku ? $sku : (string) $product->get_id();
 	}
 
+	/**
+	 * First category of a product.
+	 *
+	 * @param int $product_id Product id.
+	 */
 	private static function category( $product_id ) {
 		$terms = get_the_terms( (int) $product_id, 'product_cat' );
 		return is_array( $terms ) && $terms ? (string) reset( $terms )->name : '';

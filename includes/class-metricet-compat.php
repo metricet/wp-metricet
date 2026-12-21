@@ -1,7 +1,7 @@
 <?php
 /**
  * Keeps cache and optimisation plugins from combining, delaying or minifying
- * the tracker (wordpress-plugin/docs/wordpress-plugin.md §9.3). A delayed tracker misses
+ * the tracker. A delayed tracker misses
  * every visitor who leaves before interacting, which looks like "Metricet
  * shows almost no visits".
  *
@@ -15,11 +15,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Keeps cache and optimizer plugins from breaking the tracker.
+ */
 class Metricet_Compat {
 
 	/** Strings that identify the tracker in inline and external script lists. */
 	const PATTERNS = array( 'metricet-tracker', 'matomo.js', '_paq' );
 
+	/**
+	 * Hooks into the optimizer plugins.
+	 */
 	public function register() {
 		// WP Rocket.
 		add_filter( 'rocket_exclude_js', array( $this, 'add_patterns' ) );
@@ -43,6 +49,8 @@ class Metricet_Compat {
 	}
 
 	/**
+	 * Adds our patterns to a list of exclusions.
+	 *
 	 * @param mixed $patterns Array of exclusion patterns.
 	 * @return array
 	 */
@@ -52,6 +60,8 @@ class Metricet_Compat {
 	}
 
 	/**
+	 * Adds our patterns to a comma-separated list of exclusions.
+	 *
 	 * @param mixed $csv Comma-separated exclusion string.
 	 * @return string
 	 */
@@ -68,59 +78,48 @@ class Metricet_Compat {
 	 * @return string[] Names of the caches cleared.
 	 */
 	public static function purge_page_caches() {
-		$done  = array();
-		$calls = array(
-			'WP Rocket'        => function () {
-				return function_exists( 'rocket_clean_domain' ) ? ( rocket_clean_domain() || true ) : false;
-			},
-			'LiteSpeed Cache'  => function () {
-				return defined( 'LSCWP_V' ) ? ( do_action( 'litespeed_purge_all' ) || true ) : false;
-			},
-			'W3 Total Cache'   => function () {
-				return function_exists( 'w3tc_flush_all' ) ? ( w3tc_flush_all() || true ) : false;
-			},
-			'WP Super Cache'   => function () {
-				return function_exists( 'wp_cache_clear_cache' ) ? ( wp_cache_clear_cache() || true ) : false;
-			},
-			'WP Fastest Cache' => function () {
-				return class_exists( 'WpFastestCache' ) ? ( do_action( 'wpfc_clear_all_cache' ) || true ) : false;
-			},
-			'SiteGround'       => function () {
-				return function_exists( 'sg_cachepress_purge_cache' ) ? ( sg_cachepress_purge_cache() || true ) : false;
-			},
-			'WP-Optimize'      => function () {
-				return function_exists( 'wpo_cache_flush' ) ? ( wpo_cache_flush() || true ) : false;
-			},
-			'Cache Enabler'    => function () {
-				return class_exists( 'Cache_Enabler' ) ? ( do_action( 'cache_enabler_clear_complete_cache' ) || true ) : false;
-			},
-			'Breeze'           => function () {
-				return class_exists( 'Breeze_Admin' ) ? ( do_action( 'breeze_clear_all_cache' ) || true ) : false;
-			},
-			'Hummingbird'      => function () {
-				return class_exists( 'WP_Hummingbird' ) ? ( do_action( 'wphb_clear_page_cache' ) || true ) : false;
-			},
-			'Autoptimize'      => function () {
-				return class_exists( 'autoptimizeCache' ) && method_exists( 'autoptimizeCache', 'clearall' ) ? ( autoptimizeCache::clearall() || true ) : false;
-			},
-			'Nginx Helper'     => function () {
-				return class_exists( 'Nginx_Helper' ) ? ( do_action( 'rt_nginx_helper_purge_all' ) || true ) : false;
-			},
+		$functions = array(
+			'WP Rocket'      => 'rocket_clean_domain',
+			'W3 Total Cache' => 'w3tc_flush_all',
+			'WP Super Cache' => 'wp_cache_clear_cache',
+			'SiteGround'     => 'sg_cachepress_purge_cache',
+			'WP-Optimize'    => 'wpo_cache_flush',
+			'Autoptimize'    => array( 'autoptimizeCache', 'clearall' ),
 		);
-		foreach ( $calls as $name => $call ) {
+		// Plugins that listen to an action instead: is it active, and which action.
+		$actions = array(
+			'LiteSpeed Cache'  => array( defined( 'LSCWP_V' ), 'litespeed_purge_all' ),
+			'WP Fastest Cache' => array( class_exists( 'WpFastestCache' ), 'wpfc_clear_all_cache' ),
+			'Cache Enabler'    => array( class_exists( 'Cache_Enabler' ), 'cache_enabler_clear_complete_cache' ),
+			'Breeze'           => array( class_exists( 'Breeze_Admin' ), 'breeze_clear_all_cache' ),
+			'Hummingbird'      => array( class_exists( 'WP_Hummingbird' ), 'wphb_clear_page_cache' ),
+			'Nginx Helper'     => array( class_exists( 'Nginx_Helper' ), 'rt_nginx_helper_purge_all' ),
+		);
+
+		$done = array();
+		foreach ( $functions + $actions as $name => $purge ) {
 			try {
-				if ( $call() ) {
+				if ( isset( $functions[ $name ] ) && is_callable( $purge ) ) {
+					call_user_func( $purge );
+					$done[] = $name;
+				} elseif ( isset( $actions[ $name ] ) && $purge[0] ) {
+					do_action( $purge[1] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- The cache plugins' own actions, listed above.
 					$done[] = $name;
 				}
 			} catch ( \Throwable $e ) {
-				// A cache plugin failing must never break saving the setting.
-				unset( $e );
+				continue; // A cache plugin's failure must not break saving our settings.
 			}
 		}
 		return $done;
 	}
 
-	/** W3TC: leave our tag alone. */
+	/**
+	 * W3TC: leave our tag alone.
+	 *
+	 * @param bool   $minify     Would W3TC minify this script?.
+	 * @param string $script_tag The script tag.
+	 * @param string $file       The script file.
+	 */
 	public function w3tc_skip( $minify, $script_tag, $file ) {
 		unset( $file );
 		return false !== strpos( (string) $script_tag, 'metricet-tracker' ) ? false : $minify;
